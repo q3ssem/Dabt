@@ -18,8 +18,7 @@ def opened(a, seed, skin):  # the inside of a collar, and the far rim above it, 
     rgb = a[..., :3].astype(int); y, x = seed; l, _ = nd.label((np.abs(rgb - rgb[y, x]).sum(-1) < 70) & (a[..., 3] > 200)); m = nd.binary_dilation(l == l[y, x], iterations=3)
     if m.sum() > .12 * a.shape[0] * a.shape[1]: print('hole too big', file=sys.stderr); return a
     a[m] = [*skin, 255] if skin else [0, 0, 0, 0]
-    if skin: return a
-    for c in np.flatnonzero(m.any(0)): a[:np.flatnonzero(m[:, c]).max(), c, 3] = 0
+    for c in np.flatnonzero(m.any(0)): q = np.flatnonzero(m[:, c]); a[:(q.min() + 2 if skin else q.max()), c, 3] = 0
     return a
 HOLE = {('riwaa', 'f'): (.53, .03), ('nabdh', 'f'): (.52, .035), ('nabdh', 's'): (.53, .055)}
 SIZE = {'riwaa': dict(head=1.045, torso=1.075, shoe=1.03), 'nabdh': dict(head=1.06, torso=1.015, shoe=1.02)}  # widths on the two paintings, compared by hand
@@ -42,7 +41,7 @@ for n, d in B.items():
                 if e < best[0]: best = (e, k, p[0] * 2 + A0, p[1] * 2)
             e, k, px, py = best; print(n, w, part, 'fit', round(e), 'k', round(k, 2), file=sys.stderr)
             if (n, w) in HOLE and part == 'torso': hx, hy = HOLE[n, w]; a = opened(a, (int(a.shape[0] * hy), int(a.shape[1] * hx)), (249, 180, 116) if n == 'riwaa' else None)
-            if part == 'head': a[-16:, :, 3] = a[-16:, :, 3] * np.linspace(1, 0, 16)[:, None] ** .6
+            if part == 'head': a[-9:, :, 3] = 0; a[-14:-9, :, 3] = a[-14:-9, :, 3] * np.linspace(1, .2, 5)[:, None]
             z = k * K; W, H = round(a.shape[1] * z), round(a.shape[0] * z); Image.fromarray(a).resize((W, H), Image.LANCZOS).save(f'{OUT}/{n}_{w}_{part}.webp', quality=88, method=6)
             if part == 'head': foot = np.flatnonzero(a[-20, :, 3] > 128); jx, jy = foot.mean(), a.shape[0] - 16
             elif part == 'torso': jx, jy = a.shape[1] / 2, a.shape[0] * .36
