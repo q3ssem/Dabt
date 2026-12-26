@@ -1,5 +1,6 @@
-// The small picture on the front page.
-import { wood, hollow } from '../../engines/paint/1/kit.js';
-import { thing } from '../../engines/paint/1/things.js';
+// The small picture on the front page: two shelves of the painted cabinet, and one thing with a ring of doubt around it.
+import { props, thing, piece } from '../../engines/props/1.js';
 import { rr, line } from '../../engines/paint/1/play.js';
-export default ['house', (g, n, S) => { wood(g, -58, -44, 116, 92, '#8a5432', { r: 4 }); hollow(g, -51, -38, 102, 80, 3, '#5a3826'); for (const y of [0, 38]) wood(g, -51, y, 102, 5, '#a8693c', { r: 1, up: false }); thing(g, { k: 'cup', c: 'red' }, -28, -17, 32); thing(g, { k: 'dallah' }, 24, -17, 34); thing(g, { k: 'pot', c: 'teal' }, -28, 21, 34); thing(g, { k: 'crown' }, 24, 22, 32); rr(g, 5, -36, 38, 37, 7); g.setLineDash([5, 4]); line(g, 3.4, '#ffcf5c'); g.setLineDash([]); }];
+import { shade } from '../../engines/paint/1/kit.js';
+await props('thing_cup', 'thing_dallah', 'thing_pot', 'thing_crown', 'shelf'); const bg = new Image(); bg.src = new URL('./art/bg.webp', import.meta.url).href; await bg.decode();
+export default ['house', (g, n) => { g.imageSmoothingQuality = 'high'; g.drawImage(bg, 100, 300, 1200, 940, -66, -52, 132, 103.4); for (const y of [2, 43]) piece(g, 'shelf', 0, y + 4, 109, 6); for (const [k, c, x, y, s] of [['cup', 'red', -27, 2, 34], ['dallah', undefined, 25, 2, 36], ['pot', 'teal', -27, 43, 36], ['crown', undefined, 25, 43, 34]]) { shade(g, x, y, 13, 2.4, .5); thing(g, { k, c }, x, y - s / 2 + 1, s); } rr(g, 5, -35, 40, 38, 7); g.setLineDash([5, 4]); line(g, 3.4, '#ffcf5c'); g.setLineDash([]); }];
