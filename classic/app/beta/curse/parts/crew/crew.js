@@ -1,4 +1,4 @@
-// The crew as they were painted: each one stands in one picture, and walks from six: head, body, arms and legs, turning at the joints. Their looks are approved and are not to be changed.
+// The crew, for now in old pictures that will all be replaced: each one stands in one picture, and walks from six: head, body, arms and legs, turning at the joints.
 const IMG = {}, get = n => IMG[n] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => { IMG[n] = i; ok(i); }; i.onerror = () => { delete IMG[n]; no(Error(n)); }; i.src = new URL(`./art/${n}.webp`, import.meta.url).href; });
 const PARTS = ['head', 'torso', 'arm_l', 'arm_r', 'leg_l', 'leg_r'];
 // measured on the pictures themselves, the ground at zero. s: the size in a place. hip, neck and shoulder: how high. wide: half the way between two arms and two legs. chin: where the neck is in the head's picture. back: the hair hangs behind the body
