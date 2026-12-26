@@ -28,7 +28,7 @@ MOVES = { # gait: a round is chosen among all the rounds of these; once: this pi
     'laugh': dict(round=('79_70', .95, 4), secs=(1.5, 2.6)),
     'sad': dict(gait=[('82_10', .9, 4.7), ('91_13', 3, 24)]),
     'scared': dict(round=('79_73', 1.1, 5.5), secs=(1.4, 3)),
-    'limp': dict(gait=[('77_19', 1, 8.3), ('77_20', 1.2, 12)], hurt='N'),
+    'limp': dict(gait=[('91_24', 6, 28)], hurt='N'),
 }
 def norm(v): return v / np.maximum(1e-9, np.linalg.norm(v, axis=-1, keepdims=True))
 def smooth(a, k): w = np.hanning(k + 2)[1:-1]; w /= w.sum(); f = lambda v: np.convolve(np.pad(v, (k, k), 'edge'), w, 'same')[k:-k]; return f(a) if a.ndim == 1 else np.stack([f(a[:, i]) for i in range(a.shape[1])], 1)
