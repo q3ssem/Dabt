@@ -8,13 +8,14 @@ import { HUES } from '../../engines/paint/1/things.js';
 import { art, sprite, button } from '../../engines/hand/1.js';
 import { props, thing, piece } from '../../engines/props/1.js';
 import { SPOTS, KET, CLK, BK, SEAT } from './rules.js';
-const A = await art('room_3_shut', 'room_3_open', 'table', 'basket', 'clock', 'cover', 'hand', 'mat'); await props('things', 'paper');
+const A = await art('room_3_shut', 'room_3_open', 'table', 'basket', 'clock', 'cover', 'hand', 'mat', 'wood'); await props('things', 'paper');
 /* the kitchen of the palace, shut and open. r: where the open one shows [x, y, w, h]; leaf: the shut parts that swing towards a side */
 const OPEN = { cupboard: { r: [33, 189, 153, 133], leaf: [[42, 198, 67, 115, 'l'], [110, 198, 67, 115, 'r']] }, oven: { r: [30, 477, 126, 140], leaf: [[38, 479, 110, 103, 'd']] }, bread: { r: [180, 371, 96, 58], leaf: [[184, 380, 88, 46, 'u']] }, fridge: { r: [299, 231, 112, 268], leaf: [[303, 244, 98, 243, 'r']] } };
-/** the table seen from a little above: its top is stretched from y0 to y1, its edge and front follow */
+/** the table seen from a little above: its top is a sheet of wood from y0 to y1 at its own size, its edge and front follow */
 function table(g, L, R, y0, y1, B) {
-  const [a, b, d, ends] = [18, 112, 590, 170], w = 1400 - 2 * ends, k = 430 / w, m = (y1 - y0) / 2; g.fillStyle = '#7a4a2a'; g.fillRect(L, y0, R - L, B - y0);
-  for (let i = Math.floor(L / 430); i * 430 < R; i++) { g.save(); g.translate((i + (i & 1)) * 430, 0); g.scale(i & 1 ? -1 : 1, 1); g.save(); g.translate(0, y0 + m); g.scale(1, -1); g.drawImage(A.table, ends, a, w, b - a, 0, 0, 430.4, m); g.restore(); g.drawImage(A.table, ends, a, w, b - a, 0, y0 + m - .3, 430.4, m + .3); g.drawImage(A.table, ends, b, w, d - b, 0, y1 - .3, 430.4, (d - b) * k); g.restore(); }
+  const [b, d, ends] = [112, 590, 170], w = 1400 - 2 * ends, k = 430 / w; g.fillStyle = '#7a4a2a'; g.fillRect(L, y0, R - L, B - y0);
+  for (let i = Math.floor(L / 430); i * 430 < R; i++) { g.save(); g.translate((i + (i & 1)) * 430, 0); g.scale(i & 1 ? -1 : 1, 1); g.drawImage(A.table, ends, b, w, d - b, 0, y1 - .3, 430.4, (d - b) * k); g.restore(); }
+  const v = y1 - y0 + .6, u = 1400 / 350 * v; for (let i = Math.floor((L - 215 + u / 2) / u); i * u - u / 2 + 215 < R; i++) { g.save(); g.translate(215 + i * u, y0); g.scale(i & 1 ? -1 : 1, 1); g.drawImage(A.wood, -u / 2 - .3, 0, u + .6, v); g.restore(); }
   const l = g.createLinearGradient(0, y0, 0, y0 + 26); l.addColorStop(0, 'rgba(26,10,6,.5)'); l.addColorStop(1, 'rgba(26,10,6,0)'); g.fillStyle = l; g.fillRect(L, y0, R - L, 26);
 }
 export default (api, W) => {

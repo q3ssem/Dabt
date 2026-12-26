@@ -4,7 +4,7 @@ import { put, pic, tick, lifted, place, arrow, rr, line, shade, disc, INK } from
 import { thing as flat } from '../../engines/paint/1/things.js';
 import { art, ground } from '../../engines/hand/1.js';
 import { props, piece, thing } from '../../engines/props/1.js';
-const A = await art('bg', 'cell', 'top', 'desk'); await props('things', 'paper', 'brass');
+const A = await art('bg', 'cell', 'top', 'wood'); await props('things', 'paper', 'brass');
 function clue(g, c, st, w, h) { const [t, a, b] = c, T = k => st.it[k]; piece(g, 'paper', 0, 0, w + 4, h + 4); const s = Math.min((w - 14) / 2, h - 16, 48), cel = (x, y, k, q = s) => { rr(g, x - q / 2, y - q / 2, q, q, 3); g.fillStyle = '#e6cf9f'; g.fill(); line(g, 2); thing(g, T(k), x, y, q - 7); };
   if (t === 'left') { cel(-s / 2, 0, a); cel(s / 2, 0, b); } else if (t === 'up') { const q = Math.min(s, (h - 14) / 2); cel(0, -q / 2, a, q); cel(0, q / 2, b, q); }
   else if (t === 'same') { const q = Math.min(s - 6, 40); rr(g, -w / 2 + 6, -q / 2 - 4, w - 12, q + 8, 4); g.fillStyle = '#e6cf9f'; g.fill(); line(g, 1.8); thing(g, T(a), w / 2 - q / 2 - 8, 0, q - 2); thing(g, T(b), -w / 2 + q / 2 + 8, 0, q - 2); g.setLineDash([3, 5]); g.beginPath(); g.moveTo(-w / 2 + q + 10, 0); g.lineTo(w / 2 - q - 10, 0); line(g, 3, '#8a5a30'); g.setLineDash([]); }
@@ -22,8 +22,8 @@ export default (api, W) => {
     shade(g, 215, W.OY + W.H + 14, w / 2 + 26, 12, .5); g.fillStyle = 'rgba(30,14,8,.35)'; rr(g, W.OX - 4, W.OY - 6, w + 16, W.H + 22, 4); g.fill(); rr(g, W.OX - 8, W.OY - 10, w + 16, W.H + 20, 4); g.fillStyle = '#6b3d22'; g.fill(); line(g, 2.4);
     for (let k = 0; k < W.n; k++) g.drawImage(A.cell, 1, 2, 302, 301, W.OX + k % W.st.w * W.C, W.OY + (k / W.st.w | 0) * W.C, W.C + .4, W.C + .4);
     const tw = w + 56; g.drawImage(A.top, 2, 1, 1038, 78, 215 - tw / 2, W.OY - 30, tw, 26);
-    /* the table goes on to both sides: the middle of the picture, where its edges are straight, and its mirror; a little darker, so that the cards stand out */
-    g.save(); g.beginPath(); g.rect(X.L, top, X.R - X.L, X.B - top); g.clip(); const w2 = 342, h2 = 344; for (let i = Math.floor((X.L + 64) / w2); i * w2 - 64 < X.R; i++) for (let j = 0; top + j * h2 < X.B; j++) { g.save(); g.translate(i * w2 - 64 + (i & 1 ? w2 : 0), top + j * h2 + (j & 1 ? h2 : 0)); g.scale(i & 1 ? -1 : 1, j & 1 ? -1 : 1); g.drawImage(A.desk, 145, 24, 830, 836, 0, 0, w2 + .5, h2 + .5); g.restore(); } g.globalCompositeOperation = 'multiply'; g.fillStyle = '#b98462'; g.fillRect(X.L, top, X.R - X.L, X.B - top); g.globalCompositeOperation = 'source-over'; const l = g.createLinearGradient(0, top, 0, top + 26); l.addColorStop(0, 'rgba(24,10,6,.5)'); l.addColorStop(1, 'rgba(24,10,6,0)'); g.fillStyle = l; g.fillRect(X.L, top, X.R - X.L, 26); g.restore(); g.beginPath(); g.moveTo(X.L, top); g.lineTo(X.R, top); line(g, 2.4);
+    /* the table: planks that run away from the eye, so they may be drawn longer; a little darker, so that the cards stand out */
+    g.save(); g.beginPath(); g.rect(X.L, top, X.R - X.L, X.B - top); g.clip(); const u = 1400 / 2.623, v = X.B - top; for (let k = Math.floor((X.L - 215 + u / 2) / u); 215 + (k - .5) * u < X.R; k++) { g.save(); g.translate(215 + k * u, top); g.scale(k & 1 ? -1 : 1, 1); g.drawImage(A.wood, -u / 2 - .3, 0, u + .6, v); g.restore(); } g.globalCompositeOperation = 'multiply'; g.fillStyle = '#d2a98a'; g.fillRect(X.L, top, X.R - X.L, X.B - top); g.globalCompositeOperation = 'source-over'; const l = g.createLinearGradient(0, top, 0, top + 26); l.addColorStop(0, 'rgba(24,10,6,.5)'); l.addColorStop(1, 'rgba(24,10,6,0)'); g.fillStyle = l; g.fillRect(X.L, top, X.R - X.L, 26); g.restore(); g.beginPath(); g.moveTo(X.L, top); g.lineTo(X.R, top); line(g, 2.4);
   }, { lamps: () => [[215, W.OY + W.H / 2, 240, .95], [110, 660, 220, .7], [330, 700, 220, .7]] });
   return {
     on: {
