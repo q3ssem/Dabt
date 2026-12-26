@@ -14,8 +14,8 @@ export function place({ cv, data, state, isNight, snd, onSpot, calm }) {
   let stick = [0, 0]; const walk = (x, y, then = null, exact = false) => { path = route(A.x, A.y, x, y, exact); [A.tx, A.ty] = path.shift() || [A.x, A.y]; goal = then; wake(); };
   // Bodies have weight. A walk is a speed that is pushed (GRIP) and a body that turns after it: to go the other way she must first stop. Up and down a picture the ground passes more slowly (DEEP)
   const DEEP = 1.5, GRIP = 620, TAU = Math.PI * 2, bend = (a, b) => ((b - a + Math.PI) % TAU + TAU) % TAU - Math.PI;
-  const drive = (o, dt, wx, wy, most, keep) => { // wx, wy: the speed that is wanted, as on flat ground; keep(x, y): may she stand there
-    const z = size(o.y), ax = wx - o.vx, ay = wy - o.vy, a = Math.hypot(ax, ay), give = Math.min(a, GRIP * (wx || wy ? 1 : 1.25) * dt), was = o.vx; if (a > .01) { o.vx += ax / a * give; o.vy += ay / a * give; }
+  const drive = (o, dt, wx, wy, most, keep, hold = 1) => { // wx, wy: the speed that is wanted, as on flat ground; keep(x, y): may she stand there
+    const z = size(o.y), ax = wx - o.vx, ay = wy - o.vy, a = Math.hypot(ax, ay), give = Math.min(a, GRIP * hold * (wx || wy ? 1 : 1.4) * dt), was = o.vx; if (a > .01) { o.vx += ax / a * give; o.vy += ay / a * give; }
     let v = Math.hypot(o.vx, o.vy); if (v < 1 && !wx && !wy) { o.vx = o.vy = v = 0; }
     if (v) { let x = o.x + o.vx * z * dt, y = o.y + o.vy / DEEP * z * dt; if (keep && !keep(x, y)) { let ok = false; const h = Math.atan2(o.vy, o.vx); for (const t of [.35, -.35, .7, -.7, 1.1, -1.1]) { const c = Math.cos(t), u = o.x + Math.cos(h + t) * v * c * z * dt, w = o.y + Math.sin(h + t) * v * c / DEEP * z * dt; if (keep(u, w)) { x = u; y = w; ok = true; break; } } if (!ok) { o.vx *= .6; o.vy *= .6; x = o.x; y = o.y; } } const went = Math.hypot(x - o.x, (y - o.y) * DEEP); o.x = x; o.y = y; pace(o, went, z); }
     // how wide the legs swing follows the speed, softly; the hair and the back follow the push
@@ -27,7 +27,8 @@ export function place({ cv, data, state, isNight, snd, onSpot, calm }) {
   const pace = (o, went, z) => { const was = o.step; o.step += went / (o.stride * z * Math.max(.45, o.go)); if (Math.floor(was + .5) !== Math.floor(o.step + .5) && o === A && o.go > .3) snd.cut('dull', { len: .08, vol: .05 + .09 * o.go, rate: 1.45 + Math.random() * .3 }); };
   /** toward a point: true when there. end: come to a soft stop on it */
   const foot = (o, dt, sp, tx, ty, near, end = false) => { const dx = tx - o.x, dy = (ty - o.y) * DEEP, d = Math.hypot(dx, dy), z = size(o.y); if (d <= near) return true; const v = end ? Math.min(sp, Math.max(26, Math.sqrt(2 * GRIP * .55 * d / z))) : sp; const x = o.x, y = o.y; drive(o, dt, dx / d * v, dy / d * v); if (!free(data, o.x, o.y) && free(data, x, y)) { const w = Math.hypot(o.vx, o.vy); o.x = x + dx / d * w * z * dt; o.y = y + dy / d * w / DEEP * z * dt; o.vx = dx / d * w; o.vy = dy / d * w; } return false; }; // a way is free all along: what carried him off it was his own weight
-  const steer = dt => { const f = Math.min(1, Math.hypot(...stick)), v = 40 + 150 * f, n = Math.hypot(...stick), here = route.room(A.x, A.y); drive(A, dt, stick[0] / n * v, stick[1] / n * v, 0, (x, y) => { if (!free(data, x, y)) return false; const q = route.room(x, y); return q >= 6 || q >= here; }); };
+  const steer = dt => { // she goes on the glass where the thumb points, though the ground up the picture is longer
+    const f = Math.min(1, Math.hypot(...stick)), v = 30 + 190 * f, sx = stick[0], sy = stick[1] * 1.3, n = Math.hypot(sx, sy), here = route.room(A.x, A.y); drive(A, dt, sx / n * v, sy / n * v, 0, (x, y) => { if (!free(data, x, y)) return false; const q = route.room(x, y); return q >= 6 || q >= here; }, 1.55); };
   const rest = (o, dt) => drive(o, dt, 0, 0, 0, (x, y) => free(data, x, y));
   const look2 = (o, x) => { if (Math.abs(x - o.x) > 6) o.want = x > o.x ? .72 : Math.PI - .72; };
   // the friend walks where the hero walked, some way behind
@@ -47,13 +48,14 @@ export function place({ cv, data, state, isNight, snd, onSpot, calm }) {
   }
   const touch = e => [e.clientX / sc + cam, e.clientY / sc - oy], hit = (x, y) => data.spots.filter(s => seen(s) && x > s.box[0] - 8 && x < s.box[0] + s.box[2] + 8 && y > s.box[1] - 8 && y < s.box[1] + s.box[3] + 8).sort((a, b) => a.box[2] * a.box[3] - b.box[2] * b.box[3])[0];
   cv.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
-  cv.addEventListener('pointerup', e => { if (!down || busy || off || aim) return; const [x, y] = touch(e), s = hit(x, y); down = null; const e1 = s ? s.stand : route(A.x, A.y, x, y).pop() || [A.x, A.y]; ring = { x: e1[0], y: e1[1], t: 0 }; if (s) go(s); else walk(x, y); });
+  cv.addEventListener('pointerup', e => { if (!down) return; down = null; tap(e); });
+  const tap = e => { if (busy || off || aim) return; const [x, y] = touch(e), s = hit(x, y); const e1 = s ? s.stand : route(A.x, A.y, x, y).pop() || [A.x, A.y]; ring = { x: e1[0], y: e1[1], t: 0 }; if (s) go(s); else walk(x, y); };
   const go = s => walk(...s.stand, () => { look2(A, s.box[0] + s.box[2] / 2); onSpot(s); }, true);
   const api = {
     A, B, state, size, t: 0, cam: 0, wide: 0, lastAim: null, get night() { return isNight(); }, get ring() { return ring; }, get calm() { return calm(); }, seen, wake, fit,
     /** how close the hero is to a thing, 0 to 1: what is near may catch the light a little */
     close: s => clamp(1.5 - Math.hypot(A.x - s.stand[0], (A.y - s.stand[1]) * 1.5) / 80, 0, 1),
-    walk, go, push(x, y) { stick = [x, y]; if (x || y) wake(); }, /** the thing within reach of her hand, if any */ get reach() { if (busy || aim) return null; let b = null, m = 62; for (const s of data.spots) if (seen(s)) { const d = Math.hypot(A.x - s.stand[0], (A.y - s.stand[1]) * 1.5); if (d < m) { m = d; b = s; } } return b; }, hold(v) { busy = v; }, get busy() { return busy; }, near(x, y) { aim = [x, y]; api.lastAim = aim; wake(); }, far() { aim = null; wake(); }, /** the eye leaves the hero for a while and looks at another part of the place */ gaze(x) { gaze = x; wake(); },
+    walk, go, tap: (x, y) => tap({ clientX: x, clientY: y }), push(x, y) { stick = [x, y]; if (x || y) wake(); }, /** the thing within reach of her hand, if any */ get reach() { if (busy || aim) return null; let b = null, m = 62; for (const s of data.spots) if (seen(s)) { const d = Math.hypot(A.x - s.stand[0], (A.y - s.stand[1]) * 1.5); if (d < m) { m = d; b = s; } } return b; }, hold(v) { busy = v; }, get busy() { return busy; }, near(x, y) { aim = [x, y]; api.lastAim = aim; wake(); }, far() { aim = null; wake(); }, /** the eye leaves the hero for a while and looks at another part of the place */ gaze(x) { gaze = x; wake(); },
     /** where a point of the place stands on the glass */ glass: (x, y) => [(x - cam) * sc, (y + oy) * sc], start() { off = false; fit(); }, stop() { off = true; cancelAnimationFrame(raf); raf = 0; }, get moving() { return A.tx !== null || !!(stick[0] || stick[1]); }
   };
   addEventListener('resize', () => { if (!off) fit(); }); return api;
