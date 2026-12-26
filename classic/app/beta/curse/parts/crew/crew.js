@@ -11,18 +11,23 @@ export const STRIDE = { riwaa: 58, nabdh: 43 }, TALL = { riwaa: 184, nabdh: 138 
 const BODY = { riwaa: { k: 1.17, head: .9 }, nabdh: { k: 1.27, head: .93 } }; // the painting stretched a little: a taller girl, a boy who is a boy and not a dwarf
 const FLAT = [[-1.571, -.2], [-1.05, 0], [.45, 0], [1.25, .3], [1.9, .62], [2.9, .25], [4.0, -.12], [4.712, -.2]]; // the slope of the sole through one round: heel first, flat, up on the toes, and free
 const sole = q => { q = ((q + 1.571) % 6.283 + 6.283) % 6.283 - 1.571; let i = 1; while (i < FLAT.length - 1 && FLAT[i][0] < q) i++; const [a, x] = FLAT[i - 1], [b, y] = FLAT[i], t = (q - a) / (b - a); return x + (y - x) * t * t * (3 - 2 * t); };
-/** o: { step, go } as the walk of a place counts them; t: seconds, for the breath */
+/** o as the walk of a place keeps it: step and go (the round of the legs and how wide they swing), dir (where the body points: 0 right, a quarter turn toward us), lean, hair; t: seconds, for the breath */
 export function walkTo(g, n, o, t, k = 1, still = false) {
-  const r = RIG[n]; if (!(IMG[n + '_footF'] instanceof Image)) return; const go = o.go, p = o.step * Math.PI, breath = still ? 0 : Math.sin(t * 2.1 + r.mid) * (1 - go), { sin, cos, max, min } = Math, hs = BODY[n].head;
-  // a leg swings from the hip and folds at the knee while it comes forward; the hips sink until the lower sole is on the ground
-  const leg = q => ({ a: (sin(q) * .34 - .05) * go, b: (max(0, -cos(q)) ** 1.3 * .8 + .1) * go, c: sole(q) * go }), L = { N: leg(p), F: leg(p + Math.PI) };
-  const deep = s => { const [, , , up, kx, ky] = r['leg' + s], [, , ax, ay] = r['foot' + s], [, , heel, toe, h] = r['shoe' + s], { a, b, c } = L[s], m = a + b; return up - (kx * sin(a) + ky * cos(a) + ax * sin(m) + ay * cos(m) + max(heel * sin(c), toe * sin(c)) * .8 + h * cos(c)); }, low = -min(deep('N'), deep('F'));
-  const put = (p, x, y, rot, z = 1) => { const [px, py] = r[p]; g.save(); g.translate(x, y); g.rotate(rot); if (z !== 1) g.scale(z, z); g.drawImage(IMG[`${n}_${p}`], -px, -py); g.restore(); };
-  const X = p => r[p][2] - r.mid, Y = p => -r[p][3] - low, swing = (x, y, ex, ey, a) => [x + ex * cos(a) - ey * sin(a), y + ex * sin(a) + ey * cos(a)];
-  const step = s => { const { a, b, c } = L[s], x = X('leg' + s), y = Y('leg' + s), e = swing(x, y, r['leg' + s][4], r['leg' + s][5], a), f = swing(...e, r['foot' + s][2], r['foot' + s][3], a + b); put('foot' + s, ...e, a + b); put('shoe' + s, ...f, c); put('leg' + s, x, y, a); };
-  const arm = s => { const a = -L[s].a * 1.05 + (s === 'N' ? .03 : -.03) * breath, b = -(max(0, -a) * .8 + .22) * go, x = X('arm' + s), y = Y('arm' + s) - breath * 2, e = swing(x, y, r['arm' + s][4], r['arm' + s][5], a); put('arm' + s, x, y, a); put('hand' + s, ...e, a + b); };
+  const r = RIG[n]; if (!(IMG[n + '_footF'] instanceof Image)) return; const go = o.go, p = o.step * Math.PI, breath = still ? 0 : Math.sin(t * 2.1 + r.mid) * (1 - go), { sin, cos, max, min, abs, atan2, hypot } = Math, hs = BODY[n].head;
+  // the body is worked out in depth and then seen from where we stand: a leg that comes toward us grows shorter and steps lower, it does not swing sideways
+  const dir = o.dir ?? 0, wide = max(.42, abs(cos(dir))), deep = sin(dir) * .24, eye = (f, d) => [f * wide, d + f * deep];
+  const leg = q => ({ a: (sin(q) * .34 - .04) * go, b: (max(0, -cos(q)) ** 1.3 * (.35 + .5 * wide) + .09) * go, c: sole(q) * go }), L = { N: leg(p), F: leg(p + Math.PI) };
+  // bones: how long from the hip to the knee, the ankle and the sole
+  const B = s => { const [, , , up, kx, ky] = r['leg' + s], [, , ax, ay] = r['foot' + s], [, , heel, toe, h] = r['shoe' + s], { a, b, c } = L[s], T = hypot(kx, ky), S = hypot(ax, ay), knee = [-T * sin(a), T * cos(a)], ank = [knee[0] - S * sin(a + b), knee[1] + S * cos(a + b)]; return { up, knee, ank, c, reach: ank[1] + max(heel * sin(c), toe * sin(c)) * .8 + h * cos(c) }; };
+  const bone = { N: B('N'), F: B('F') }, low = -min(bone.N.up - bone.N.reach, bone.F.up - bone.F.reach);
+  const put = (p, x, y, rot, z = 1, long = 1) => { const [px, py] = r[p]; g.save(); g.translate(x, y); g.rotate(rot); if (z !== 1 || long !== 1) g.scale(z, z * long); g.drawImage(IMG[`${n}_${p}`], -px, -py); g.restore(); };
+  // a part laid from one joint to the next, as long as it is seen
+  const lay = (p, x, y, ex, ey, u, v) => { const own = atan2(ey, ex), l = hypot(ex, ey), m = hypot(u, v), rot = atan2(v, u) - own; put(p, x, y, rot, 1, max(.72, m / l)); };
+  const X = p => r[p][2] - r.mid, Y = p => -r[p][3] - low, back = p => (p === 'N' ? -1 : 1) * go * (1 - wide) * 7;
+  const step = s => { const q = bone[s], x = X('leg' + s) - back(s), y = Y('leg' + s), [, , , , kx, ky] = r['leg' + s], [, , ax, ay] = r['foot' + s], K = eye(...q.knee), A = eye(...q.ank), a0 = kx * (1 - go), f0 = ax * (1 - go); lay('foot' + s, x + K[0] + a0, y + K[1], ax, ay, A[0] - K[0] + f0, A[1] - K[1]); put('shoe' + s, x + A[0] + a0 + f0, y + A[1], q.c * wide); lay('leg' + s, x, y, kx, ky, K[0] + a0, K[1]); };
+  const arm = s => { const a = (-L[s].a * 1.1 + .02 * go), b = -(max(0, -a) * .75 + .2) * go, x = X('arm' + s), y = Y('arm' + s) - breath * 2, [, , , , ex, ey] = r['arm' + s], T = hypot(ex, ey), hang = (s === 'N' ? .03 : -.03) * breath, E = eye(-T * sin(a), T * cos(a)), u = E[0] + ex * (1 - go * .55), v = E[1]; lay('arm' + s, x, y, ex, ey, u, v); put('hand' + s, x + u, y + v, (a + b) * wide + hang); };
   const z = SIZE * k * BODY[n].k; g.save(); g.scale(z, z); g.fillStyle = 'rgba(50,25,10,.3)'; g.beginPath(); g.ellipse(-6, -3, r.high * .17, r.high * .032, 0, 0, 7); g.fill();
-  const lean = .03 * go, nod = sin(p * 2) * .02 * go + breath * .008, up = breath * 2, hx = X('head') + lean * 150, hy = Y('head') - up + 4;
-  arm('F'); step('F'); step('N'); if (r.tail) put('tail', hx + (X('tail') - X('head')) * hs, hy + (Y('tail') - Y('head')) * hs, .1 * go + sin(p * 2 - 1.1) * .07 * go + breath * .02, hs);
-  put('head', hx, hy, nod, hs); put('torso', X('torso'), Y('torso') - up * .5, lean + sin(p) * .012 * go); arm('N'); g.restore();
+  const lean = (.025 * go + (o.lean || 0)) * wide, sway = sin(p) * 5 * go * (1.1 - wide), nod = sin(p * 2 - .5) * .016 * go + breath * .008 - lean * .4, up = breath * 2, hx = X('head') + lean * 190 + sway * .6, hy = Y('head') - up + 4;
+  arm('F'); step(deep > .1 ? 'N' : 'F'); step(deep > .1 ? 'F' : 'N'); if (r.tail) put('tail', hx + (X('tail') - X('head')) * hs, hy + (Y('tail') - Y('head')) * hs, (o.hair || 0) + sin(p * 2 - 1.1) * .035 * go + breath * .02, hs);
+  put('head', hx, hy, nod, hs); g.save(); g.translate(sway, 0); put('torso', X('torso'), Y('torso') - up * .5, lean + sin(p) * .012 * go); g.restore(); arm('N'); g.restore();
 }
