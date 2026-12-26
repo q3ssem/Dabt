@@ -1,3 +1,3 @@
-// The small picture on the front page.
-import { face, PEOPLE } from '../../engines/paint/1/faces.js';
-export default ['house', (g, n, S) => { S(g, -30, 6, .56, g => face(g, PEOPLE[0])); S(g, 32, 6, .56, g => face(g, PEOPLE[1])); }];
+// The small picture on the front page: two of the guests in their frames.
+const A = {}; await Promise.all(['bg', 'frame', 'person_01a', 'person_02a'].map(async n => { const i = new Image(); i.src = new URL(`./art/${n}.webp`, import.meta.url).href; await i.decode(); A[n] = i; }));
+export default ['house', (g, n) => { g.imageSmoothingQuality = 'high'; g.drawImage(A.bg, 200, 380, 1000, 786, -70, -55, 140, 110); for (const [k, x] of [['person_01a', -30], ['person_02a', 31]]) { g.fillStyle = 'rgba(28,14,10,.35)'; g.fillRect(x - 25, -34, 56, 76); g.drawImage(A.frame, 5, 5, 614, 735, x - 28, -38, 56, 76); g.save(); g.beginPath(); g.rect(x - 25.2, -35.2, 50.4, 70.4); g.clip(); g.drawImage(A[k], x - 29, -35, 58, 71); g.restore(); } }];
