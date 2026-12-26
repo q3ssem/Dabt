@@ -29,7 +29,8 @@ out = {}
 for n, d in A.items():
     t = np.array(Image.open(f'{IN}/{n.upper()}_TURN.png').convert('RGBA')); m = t[..., 3].max(); t[..., 3] = np.clip(t[..., 3].astype(float) * 255 / (m * .98), 0, 255); f = t.shape[1] / 2475; rows = np.flatnonzero((t[..., 3] > 60).any(1)); sole = rows.max(); K = d['top'] / (sole - rows.min()) * Q; out[n] = {}
     for name, ((g, x0, y0), W, C, J) in d['arms'].items():
-        P = lambda a: [((a[i] / g + x0) * f, (a[i + 1] / g + y0) * f) for i in range(0, len(a), 2)]; w = P(W); c = P(C); j = P(J); X0, Y0 = int(min(p[0] for p in w)) - 4, int(min(p[1] for p in w)) - 34; X1, Y1 = int(max(p[0] for p in w)) + 5, int(max(p[1] for p in w)) + 5
+        P = lambda a: [((a[i] / g + x0) * f, (a[i + 1] / g + y0) * f) for i in range(0, len(a), 2)]; w = P(W); c = P(C); j = P(J); mx = np.interp(.5, np.linspace(0, 1, len(c)), [p[0] for p in c]); my = np.mean([p[1] for p in c[1:-1]]); j[1] = (j[1][0], j[1][1] + (my - j[1][1]) * .7)  # the elbow sits just inside the cuff, so that the bare arm comes out of it and not through its side
+        X0, Y0 = int(min(p[0] for p in w)) - 4, int(min(p[1] for p in w)) - 34; X1, Y1 = int(max(p[0] for p in w)) + 5, int(max(p[1] for p in w)) + 5
         a = t[Y0:Y1, X0:X1].copy(); size = (X1 - X0, Y1 - Y0)
         def mask(pts, soft=.7): i = Image.new('L', size); ImageDraw.Draw(i).polygon([(x - X0, y - Y0) for x, y in pts], fill=255); return np.array(i.filter(ImageFilter.GaussianBlur(soft)) if soft else i)
         whole = mask(w); up = mask([(X0 - 9, Y0 - 9), *([(X0 - 9, c[0][1])]), *c, (X1 + 9, c[-1][1]), (X1 + 9, Y0 - 9)], 0); s, h = a.copy(), a.copy(); s[..., 3] = np.minimum(s[..., 3], np.minimum(whole, up)); h[..., 3] = np.minimum(h[..., 3], np.minimum(whole, 255 - up))
@@ -37,6 +38,8 @@ for n, d in A.items():
         y0h = next(y for y in range(int(j[1][1] - Y0), h.shape[0]) if up[y][whole[y] > 200].max(initial=0) == 0) + 5; ys = [y for y in range(y0h, y0h + 26)]
         c0 = np.mean([np.flatnonzero(h[y, :, 3] > 128)[[0, -1]].mean() for y in ys[:4]]); c1 = np.mean([np.flatnonzero(h[y, :, 3] > 128)[[0, -1]].mean() for y in ys[-4:]]); lean = np.clip((c1 - c0) / 22, -.5, .5); h[:y0h, :, 3] = 0
         for y in range(max(0, int(j[1][1] - Y0) - 24), y0h): h[y] = np.roll(h[y0h], round(-(y0h - y) * lean), 0)
+        # above the elbow only a round end is left, as wide as the arm: folded, it shows no corner
+        yy = min(int(j[1][1] - Y0), h.shape[0] - 1); xs = np.flatnonzero(h[yy, :, 3] > 128); cx, rad = (xs[0] + xs[-1]) / 2, (xs[-1] - xs[0]) / 2; gy, gx = np.mgrid[:h.shape[0], :h.shape[1]]; rim = np.clip((rad + .6 - np.hypot(gx - cx, gy - yy)), 0, 1); h[:yy, :, 3] = (h[:yy, :, 3] * rim[:yy]).astype(np.uint8); j[1] = (cx + X0, yy + Y0)
         r = []
         for part, p in ((s, j[0]), (h, j[1])):
             l, c = nd.label(part[..., 3] > 40); part[~nd.binary_dilation(l == 1 + np.argmax(nd.sum(part[..., 3] > 40, l, range(1, c + 1))), iterations=2), 3] = 0
