@@ -1,4 +1,4 @@
-// The same measuring as measure.py where there is no browser: node measure.mjs [word of a name …]
+// The same measuring as measure.py where there is no browser: node measure.mjs [word of a name …]  (every walk is walked in its order, as there; only those asked for are shown)
 // Nothing is written twice: the clock, the probe, the walks and every limit are read out of measure.py. Only the glass is missing: a canvas that draws nothing, unless CANVAS names a module that draws (@napi-rs/canvas), as film.mjs does
 import { readFileSync } from 'node:fs'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 const PY = readFileSync(new URL('./measure.py', import.meta.url), 'utf8'), real = globalThis.setTimeout, C = process.env.CANVAS && createRequire(import.meta.url)(process.env.CANVAS);
@@ -21,8 +21,8 @@ const arg = s => Object.fromEntries([...s.matchAll(/(\w+)=([\d.]+)/g)].map(m => 
 export const walks = kind => [...PY.matchAll(new RegExp(`(?:^|; *| +)${kind}\\('([^']+)', (.*?)\\)(?=;|$)`, 'gm'))].map(m => ({ name: m[1], n: num(m[2].replace('**C', '')), limit: { ...LIMIT, ...m[2].includes('**C') ? MORE : {} } }));
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const want = process.argv.slice(2), U = +PY.match(/U = ([\d.]+)/)[1], ok = n => !want.length || want.some(w => n.includes(w)); let bad = 0, seen = 0;
-  const show = (name, r, L) => { const k = r.done && 'AB'.split('').every(b => ['stretch', 'slip', 'snap', 'strain'].every(m => r[b][m] <= L[m])); seen++; bad += !k; console.log(k ? '✓' : '✗', name, JSON.stringify(r)); };
-  if (walks('quay').some(w => ok(w.name))) { const { P, D } = await open(quay); for (const { name, n, limit } of walks('quay')) if (ok(name)) { const [a, b, c, d, e, f] = n.map(v => v * U); PUT(P, [a, b], [c, d]); show(name, RUN(P, g => P.walk(e, f, g, true), 1500, D), limit); } P.stop(); }
-  { const { P, D } = await open(yard); for (const { name, n, limit } of walks('yard')) if (ok(name)) { const [x, y, u, v] = n; PUT(P, [x, y], [x - 60, y + (y > 600 ? 10 : 2)]); show(name, RUN(P, g => P.walk(u, v, g), 1500, D), limit); } P.stop(); }
+  const show = (name, r, L) => { if (!ok(name)) return; const k = r.done && 'AB'.split('').every(b => ['stretch', 'slip', 'snap', 'strain'].every(m => r[b][m] <= L[m])); seen++; bad += !k; console.log(k ? '✓' : '✗', name, JSON.stringify(r)); };
+  { const { P, D } = await open(quay); for (const { name, n, limit } of walks('quay')) { const [a, b, c, d, e, f] = n.map(v => v * U); PUT(P, [a, b], [c, d]); show(name, RUN(P, g => P.walk(e, f, g, true), 1500, D), limit); } P.stop(); }
+  { const { P, D } = await open(yard); for (const { name, n, limit } of walks('yard')) { const [x, y, u, v] = n; PUT(P, [x, y], [x - 60, y + (y > 600 ? 10 : 2)]); show(name, RUN(P, g => P.walk(u, v, g), 1500, D), limit); } P.stop(); }
   console.log(!seen ? 'لا اسم كهذا' : bad ? `لم ينجح: ${bad}` : 'نجح'); real(() => process.exit(bad ? 1 : 0), 0);
 }

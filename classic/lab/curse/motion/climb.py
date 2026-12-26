@@ -34,11 +34,11 @@ def join(A, B, s, over=26):
 def pace(o, T, floor=.45):
     """new times 0..1 for the frames: where nobody moves, time hurries"""
     v = sum(np.linalg.norm(np.gradient(o[k][:, :2], axis=0), axis=1) for k in ('hip', 'fN', 'fF')); v = smooth(v, 25); r = np.clip(v / (np.median(v) * floor * 2), .12, 1); u = np.concatenate([[0], np.cumsum(r)[:-1]]); return u / u[-1]
-def strip(o, u, name, n=12, tall=250 / 150):
+def strip(o, u, name, n=12, tall=250 / 150, back=False):
     """the recording itself, whole figures, at the moments that film.mjs shows of the game"""
     im = Image.new('RGB', (150 * n, int(150 * tall)), 'white')
     for m in range(n):
-        i = int(np.argmin(abs(u - m / (n - 1)))); P, L, F, dt, f = SEEN[int(o['who'][i])]; k = int(o['at'][i]); im.paste(sheet(P, L, [k], F, per=1, box=(150, int(150 * tall)), span=3.4 * tall / 1.667, words=[f'{f}  {k * dt:.2f}s'], floor=None), (150 * m, 0))
+        i = int(np.argmin(abs(u - m / (n - 1)))); P, L, F, dt, f = SEEN[int(o['who'][i])]; F = np.array([-F[1], F[0]]) if back else F; k = int(o['at'][i]); im.paste(sheet(P, L, [k], F, per=1, box=(150, int(150 * tall)), span=3.4 * tall / 1.667, words=[f'{f}  {k * dt:.2f}s'], floor=None), (150 * m, 0))
     os.makedirs(OUT, exist_ok=True); im.save(f'{OUT}/clip_{name}.png')
 def clip(name, o, T, holds, tall=250 / 150):
     """holds: {limb: [(from, to)]} in seconds of the recording; written in u"""
@@ -57,5 +57,16 @@ def short(v):
 def high(): # up a wall: the same boys' bars for the way up it, one foot over the other, and then a man on a ledge, who came down it backwards, played from its end: a foot pushes, a knee goes up, he stands
     A = cut('01_02', 25.2, 28.5, still=24.9); B = cut('81_15', 15.1, 9.7, still=5.5); o = join(A, B, 'F'); n = len(A['t']); at = lambda i: (int(i),); b = lambda s: at(n + np.argmin(abs(B['t'] - s))); a = lambda s: at(np.argmin(abs(A['t'] - s)))
     return clip('high', o, 2.8, dict(fN=[(a(25.2), a(25.21)), (a(25.68), a(26.86)), (a(27.58), a(28.35)), (b(14.15), b(12.2)), (b(10.65), b(9.7))], fF=[(a(25.2), a(25.71)), (a(26.37), a(27.72)), (a(28.40), b(14.68)), (b(12.2), b(9.7))], hN=[(a(26.37), b(14.1)), (b(13.2), b(10.9))], hF=[(a(26.1), b(13.6)), (b(12.9), b(10.8))]), tall=330 / 165)
+def ladder():
+    """half a round on a ladder, from the moment a foot leaves its rung to the moment the other leaves: when the foot lands, when the hand of the same side leaves and lands, how foot, hand and hips rise (0 to 1 of their way), how high the hips are above the foot that stands, how far they go over to its side, where the hand takes hold above the shoulder"""
+    H = []
+    # (recording, side of the foot, foot leaves, lands, hand leaves, lands, the other foot leaves)
+    for f, s, a, b, c, d, e in (('13_33', 'Right', 2.04, 2.96, 3.01, 3.37, 3.63), ('13_33', 'Left', 3.63, 4.59, 4.12, 4.62, 5.15), ('13_34', 'Right', 1.61, 2.50, 2.36, 2.73, 2.78), ('13_34', 'Left', 2.78, 3.70, 3.50, 3.98, 3.94)):
+        B = body(f); P, dt, L = B['P'], B['dt'], B['L']; o = 'Left' if s == 'Right' else 'Right'; i = lambda v: int(v / dt); F = B['F'][i(a):i(e)].mean(0); F /= np.linalg.norm(F); side = np.array([-F[1], F[0]]) * (1 if s == 'Right' else -1)
+        q = np.linspace(i(a), i(e), 13); y = lambda j, w: np.interp(w, np.arange(len(P[j])), P[j][:, 1]); way = lambda j, u, v: (lambda z: (z - z[0]) / (z[-1] - z[0]))(y(j, np.linspace(i(u), i(v), 9))); hip = np.interp(q, np.arange(len(B['hip'])), B['hip'][:, 1]); st = P[o + 'Foot'][i(a):i(e)].mean(0); across = np.stack([np.interp(q, np.arange(len(B['hip'])), B['hip'][:, k]) for k in (0, 2)], 1) @ side / L; m = i((c + d) / 2)
+        H.append(dict(land=(b - a) / (e - a), hand=[(c - a) / (e - a), (d - a) / (e - a)], foot=way(s + 'Foot', a, b), grip=way(s + 'Hand', c, d), rise=(hip - hip[0]) / (hip[-1] - hip[0]), above=(hip[0] - st[1]) / L, up=(hip[-1] - hip[0]) / L, sway=across - across.mean(), take=(P[s + 'Hand'][i(d), 1] - P[s + 'Arm'][i(d), 1]) / L, secs=e - a, lean=np.arctan2((P['Neck'] - B['hip'])[i(a):i(e), [0, 2]] @ F, (P['Neck'] - B['hip'])[i(a):i(e), 1]).mean())); print(f, s, {k: np.round(v, 2).tolist() for k, v in H[-1].items()})
+    o = dict(cut('13_33', 1.75, 6.2)); u = (o['t'] - o['t'][0]) / (o['t'][-1] - o['t'][0])
+    for n in ('ladder', 'rope'): strip(o, u, n, tall=330 / 165, back=True)
+    M = {k: np.mean([h[k] for h in H], 0) for k in H[0]}; return {k: [round(float(z), 3) for z in v] if np.ndim(v) else round(float(v), 3) for k, v in M.items()}
 if __name__ == '__main__':
-    C = dict(low=low(), off=off(), high=high()); s = open(ACTS, encoding='utf8').read(); a, b = '/*< numbers: lab/curse/motion/climb.py */', '/*>*/'; i, j = s.index(a) + len(a), s.index(b); s = s[:i] + ' const CLIP = ' + short(C) + '; ' + s[j:]; open(ACTS, 'w', encoding='utf8').write(s); print({k: (v['T'], v['hold']) for k, v in C.items()})
+    C = dict(low=low(), off=off(), high=high(), ladder=ladder()); s = open(ACTS, encoding='utf8').read(); a, b = '/*< numbers: lab/curse/motion/climb.py */', '/*>*/'; i, j = s.index(a) + len(a), s.index(b); s = s[:i] + ' const CLIP = ' + short(C) + '; ' + s[j:]; open(ACTS, 'w', encoding='utf8').write(s); print({k: (v['T'], v['hold']) if 'hold' in v else v for k, v in C.items()})
