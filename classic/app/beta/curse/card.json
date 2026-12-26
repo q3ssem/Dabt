@@ -1,8 +1,9 @@
 {
-  "id": "curse", "name": "لعنة المدّ", "brief": "نموذج أول: سلّم المدّ", "world": "story", "order": 9, "ver": "0.0.1",
-  "tags": ["منطق", "قصة", "مدّ", "جزيرة", "بحر", "لغز", "مراحل"],
-  "uses": ["door/1", "type/1", "lab/2", "keys/1"],
+  "id": "curse", "name": "لعنة المدّ", "brief": "نموذج: تمشي وتكتشف ثم تحل", "world": "story", "order": 9, "ver": "0.1.0",
+  "tags": ["قصة", "منطق", "مدّ", "جزيرة", "بحر", "لغز", "مراحل"],
+  "uses": ["door/1", "type/1", "lab/2", "lab/3", "keys/1"],
   "looks": { "modern": "الحديث" },
-  "save": 1, "label": { "count": "done", "of": 3 },
-  "limit": { "kb": 2000, "openMs": 2500 }
+  "save": 1, "label": { "count": "done", "of": 1 },
+  "first": "/parts/(p01|steps)/",
+  "limit": { "kb": 46080, "part": 4096, "openMs": 3000 }
 }
