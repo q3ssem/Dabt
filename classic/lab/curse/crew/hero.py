@@ -5,16 +5,20 @@ import sys, os, re, json, numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 IN, OUT = sys.argv[1:3]; Q = .62; GROUND = 1335; CHEST = dict(RIWAA=(38, 72, 74), NABDH=(206, 134, 30)); out = {}; groups = {}
+# what is not shown: the first poses of the one whose movements are all drawn, and a first step walked in another manner than the rest
+SKIP = {('RIWAA', 'KEY'), ('RIWAA', 'WALK', 1), ('RIWAA', 'STEP_UP', 2)}
+# where a climbing figure holds on, in points of its sheet: the hands on a wall, the hands on a rope (its feet keep one height). None: the lowest point of the figure
+HOLD = dict(WALL={1: (1097, 653), 2: (1712, 537), 3: (2394, 455), 4: (473, 618), 5: (1120, 624), 6: (1817, 641), 7: (2243, 688), 8: None, 9: None, 10: None, 11: None}, LADDER={i: None for i in range(8)}, ROPE={0: (451, 1307), 1: (1038, 1295), 2: (1712, 1247), 3: (2380, 1247), 4: (428, 1247), 5: (1073, 1247), 6: (1699, 1247), 7: (2347, 1247)}, STEP_DOWN={0: None, 1: (None, 1106)})
 for f in sorted(os.listdir(IN)):
     m = re.fullmatch(r'HERO_(RIWAA|NABDH)_([A-Z_]+?)_(\d+)\.png', f)
-    if m: groups.setdefault((m[1], m[2]), []).append((int(m[3]), f))
+    if m and (m[1], m[2]) not in SKIP and (m[1], m[2], int(m[3])) not in SKIP: groups.setdefault((m[1], m[2]), []).append((int(m[3]), f))
 for (who, act), L in groups.items():
     F = []
     for _, f in sorted(L):
         im = Image.open(f'{IN}/{f}').convert('RGBA'); a = np.array(im); solid = a[..., 3] > 40; l, n = nd.label(nd.binary_dilation(solid, iterations=2)); size = nd.sum(solid, l, range(1, n + 1)); big = [i + 1 for i in np.argsort(-size)[:4] if size[i] > 20000]; box = nd.find_objects(l); big.sort(key=lambda i: box[i - 1][1].start)
         if im.size != (2560, 1536) or len(big) != 4: print(f'! {f}: {im.size}, {len(big)} figures', file=sys.stderr)
         for i in big:
-            ys, xs = box[i - 1]; b = a[ys, xs].copy(); b[l[ys, xs] != i, 3] = 0; c = np.abs(b[..., :3].astype(int) - CHEST[who]).sum(-1) < 90; c &= b[..., 3] > 200; X = np.flatnonzero(c.sum(0) > 8); w = c.sum(0).astype(float); mid = float((w * np.arange(len(w))).sum() / max(1, w.sum())); F.append((b, mid, GROUND - ys.start))
+            ys, xs = box[i - 1]; b = a[ys, xs].copy(); b[l[ys, xs] != i, 3] = 0; c = np.abs(b[..., :3].astype(int) - CHEST[who]).sum(-1) < 90; c &= b[..., 3] > 200; X = np.flatnonzero(c.sum(0) > 8); w = c.sum(0).astype(float); mid = float((w * np.arange(len(w))).sum() / max(1, w.sum())); h = HOLD.get(act, {}).get(len(F), 0); F.append((b, mid if not h or h[0] is None else h[0] - xs.start, GROUND - ys.start if h == 0 else ys.stop - ys.start - 2 if h is None else h[1] - ys.start))
             if act in ('KEY', 'RUN', 'WALK', 'IDLE') and ys.stop > GROUND + 14: print(f'! {f}: a figure stands {ys.stop - GROUND} below the ground', file=sys.stderr)
     P = [Image.fromarray(b).resize((round(b.shape[1] * Q), round(b.shape[0] * Q)), Image.LANCZOS) for b, *_ in F]; W = 2000; x = y = row = 0; at = []
     for p in P:
