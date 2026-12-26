@@ -5,5 +5,5 @@
 المشترك (الأغراض والأشكال والبلاطة والورقة والرف) في `engines/props/1`، ومقاساته في `props.json`.
 المثال الجاهز: `games/crash`.
 
-## تنتظر تصحيح جبتي، فلا تُركّب الآن
-radar وsymspan وseries وxword وcrane وcurator وconf وmatrix وrhythm.
+## التصحيح
+صحّح جبتي 14 ملفًا (R23 FIX1) في radar وsymspan وseries وxword وcrane وcurator وconf وmatrix وrhythm. كلها جاهزة للتركيب.
