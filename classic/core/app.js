@@ -34,7 +34,7 @@ function list() { const q = $('q').value.trim(), p = part(); $('list').innerHTML
 function go(id, o = {}) {
   const g = games.find(g => g.id === id); if (!g) return; const why = stopped(g); if (why && !o.fault && !o.replay) return sheet(`<h3>${esc(g.name)}</h3><p>${typeof why === 'string' ? esc(why) : 'هذه اللعبة متوقفة الآن. تقدمك فيها محفوظ.'}</p>`, [['حسنًا']]);
   if (!o.replay) { last = [id, ...last.filter(x => x !== id)].slice(0, 8); store.write('last', last); } try { if (self === top) history.pushState({ g: id }, '', '#' + id); } catch {}
-  ahead.hold(true, dir(g)); music.world(g.world); const near = Object.keys(app.files).every(p => !p.startsWith(dir(g) + '/') || ahead.has(p));
+  ahead.hold(true, dir(g)); music.world(g.world, g.tune); const near = Object.keys(app.files).every(p => !p.startsWith(dir(g) + '/') || ahead.has(p));
   enter({ ...g, has: looks(g).length ? looks(g) : g.has }, v => { ahead.hold(false); music.world('home'); try { if (self === top && history.state?.g) history.back(); } catch {} $('home').hidden ? o.back?.(v) : home(); if (v.fault && !o.replay) broken(g, v.fault); else o.replay ? o.back?.(v) : calm.moment(); }, { ...o, near, need: each => ahead.need(g, each), ended: () => calm.moment() });
 }
 addEventListener('popstate', () => { if (inside() && !history.state?.g) leave(); });

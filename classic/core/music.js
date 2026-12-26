@@ -26,12 +26,13 @@ export function player(c, to, dice = Math.random) {
   };
 }
 /* ---------- the tune of the app itself ---------- */
-let c = null, p = null, out = null, timer = 0, now = 'home', playing = false; const want = () => (settings.get('tune') === 'all' || settings.get('tune') === 'menu' && !playing) && settings.get('music') > 0 && !settings.get('muted') && !document.hidden, level = () => 1.6 * settings.get('music') ** 1.6;
+let c = null, p = null, out = null, timer = 0, now = 'home', playing = false, hers = false; const want = () => !hers && (settings.get('tune') === 'all' || settings.get('tune') === 'menu' && !playing) && settings.get('music') > 0 && !settings.get('muted') && !document.hidden, level = () => 1.6 * settings.get('music') ** 1.6;
 export const music = {
   /** call it from a touch: phones let sound begin only then */
   wake() { if (!want()) return this.hush(); try { const e = ear.wake(); if (!e) return; if (c !== e) { c = e; out = c.createGain(); out.gain.value = 0; const k = c.createDynamicsCompressor(); k.threshold.value = -16; k.ratio.value = 5; out.connect(k); k.connect(c.destination); p = player(c, out); p.world(now); p.from(c.currentTime + .3); } out.gain.setTargetAtTime(level(), c.currentTime, .6); timer ||= setInterval(() => { if (c?.state === 'running') { p.from(c.currentTime + .1); p.fill(c.currentTime + 1.6); } }, 400); } catch {} },
   hush() { if (!c) return; clearInterval(timer); timer = 0; const d = c, o = out; c = p = null; try { o.gain.setTargetAtTime(0, d.currentTime, .12); setTimeout(() => o.disconnect(), 700); } catch {} },
-  world(id) { now = id || 'home'; playing = now !== 'home'; p?.world(now); want() ? c || music.wake() : music.hush(); }, get on() { return c?.state === 'running'; }
+  /** own: the game has a tune of its own, and this one is silent while it is played */
+  world(id, own) { now = id || 'home'; playing = now !== 'home'; hers = own === 'own'; p?.world(now); want() ? c || music.wake() : music.hush(); }, get on() { return c?.state === 'running'; }
 };
 settings.on(() => { if (c) want() ? out.gain.setTargetAtTime(level(), c.currentTime, .15) : music.hush(); else if (want()) music.wake(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) music.hush(); });
