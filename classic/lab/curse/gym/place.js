@@ -8,7 +8,7 @@ const stone = (g, b, n) => { // a block: its face and its top
   g.fillStyle = c[0]; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(b.x0, t); g.lineTo(b.x0 + 12, t - BACK); g.lineTo(b.x1 - 12, t - BACK); g.lineTo(b.x1, t); g.closePath(); g.fill(); g.stroke(); g.strokeStyle = c[1]; g.lineWidth = 1.6; g.beginPath(); for (let i = 1; i < 3; i++) { g.moveTo(b.x0 + 4 + i * 4, t - BACK * i / 3); g.lineTo(b.x1 - 4 - i * 4, t - BACK * i / 3); } for (let x = b.x0 + 60; x < b.x1 - 20; x += 62) { g.moveTo(x, t - 2); g.lineTo(x + (b.x0 + w / 2 - x) * .06, t - BACK + 2); } g.stroke(); };
 const LX = 790, RX = 895, RUNG = 13;
 export default {
-  load: () => loadCrew(['riwaa', 'nabdh']), name: 'ساحة الحركة', w: 1320, show: [180, 740], run: true, side, from: [110, 660], mate: [50, 662], stride: [STRIDE.riwaa, STRIDE.nabdh], leg: [LEG.riwaa, LEG.nabdh], shape: [SHAPE.riwaa, SHAPE.nabdh], size: y => .9 + (Math.min(y, 720) - 600) * .0008, spots: [],
+  load: () => loadCrew(['riwaa', 'nabdh']), name: 'ساحة الحركة', w: 1320, show: [300, 860], run: true, side, from: [110, 660], mate: [50, 662], stride: [STRIDE.riwaa, STRIDE.nabdh], leg: [LEG.riwaa, LEG.nabdh], shape: [SHAPE.riwaa, SHAPE.nabdh], size: y => .9 + (Math.min(y, 720) - 600) * .0008, spots: [],
   land: [[14, 612, 1306, 612, 1306, 722, 14, 722], deck(LOW), deck(HIGH)], region: (x, y) => at(LOW, x, y) ? 1 : at(HIGH, x, y) ? 2 : 0,
   links: [
     { kind: 'low', a: [LOW.x0 - 16, 618], b: [LOW.x0 + 26, mid(LOW)], ra: 0, rb: 1, edge: [LOW.x0, top(LOW) - 12], side: 1 }, { kind: 'low', a: [LOW.x1 + 16, 618], b: [LOW.x1 - 26, mid(LOW)], ra: 0, rb: 1, edge: [LOW.x1, top(LOW) - 12], side: -1 },

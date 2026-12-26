@@ -45,8 +45,11 @@ for who in ('riwaa', 'nabdh'):
                     if tall and k in ('th', 'sh'): a = cap(a, t + 4, t + 44, t + 46, .75); a = cap(a, b - 40, b - 3, b - 42, .5)
                     if tall and k == 'ua': a = cap(a, t + 3, t + 32, t + 34, .5); a = cap(a, b - 20, b - 3, b - 21)
                     if tall and k == 'fa': a = cap(a, t + 3, t + 26, t + 28); a = cap(a, b - 14, b - 2, b - 15)
-                    if k in ('ua', 'th'): a = bare(a[::-1], 0, int(511 - b + h * e1 * .95))[::-1]; a = fade(a[::-1], 511 - b, 511 - b + h * .07)[::-1]  # laid softly over the next part
+                    X = np.flatnonzero(m[int(n)]); half = float(X[-1] - X[0]) / 2; C = np.median(a[int(n) - 14:int(n) - 2, X[0] + 8:X[-1] - 8, :3].reshape(-1, 3), axis=0).astype(int)
+                    if k in ('ua', 'th'): a = bare(a[::-1], 0, int(511 - b + h * e1 * .95))[::-1]; z = int(b - h * e1 * 1.1); inner = nd.binary_erosion(a[..., 3] > 128, iterations=5); a = a.copy(); a[z:, :, 3] = np.where(inner[z:], a[z:, :, 3], 0); a = fade(a[::-1], 505 - b, 505 - b + h * .05)[::-1]  # a little narrower there, so that the ink of the part below goes round the joint
+                     # laid softly over the next part
                     add(f'{w}_{p}', a, (mid(j), j), n - j, mid(n) - mid(j))
+                    if k in ('ua', 'th'): parts[-1] += [half, '#%02x%02x%02x' % tuple(C)]
                 elif p == 'head': add(f'{w}_head', a, (mid(b - 8), b - 4))
                 elif p == 'tail': add(f'{w}_tail', a, (mid(t + 25), t + 25))
                 elif p == 'torso':
@@ -75,6 +78,6 @@ for who in ('riwaa', 'nabdh'):
     A = Image.new('RGBA', (W, y + row))
     for i, (n, p) in enumerate(im): A.paste(p, at[i])
     A.save(f'{OUT}/{who}_body.webp', quality=90, method=6, alpha_quality=95); T = {}
-    for i, (n, a, jx, jy, long, across, *more) in enumerate(parts): T[n] = [*at[i], *im[i][1].size, *(round(float(v), 1) for v in (jx, jy, long, across, *more))]
+    for i, (n, a, jx, jy, long, across, *more) in enumerate(parts): T[n] = [*at[i], *im[i][1].size, *(v if isinstance(v, str) else round(float(v), 1) for v in (jx, jy, long, across, *more))]
     rig[who] = T; print(who, A.size, len(parts), file=sys.stderr)
 print('// Written by lab/curse/crew/body.py: where every part is in the picture of the body, and its joints\nexport const Q = ' + str(Q) + ', PART = ' + json.dumps(rig, separators=(',', ':')) + ';')
