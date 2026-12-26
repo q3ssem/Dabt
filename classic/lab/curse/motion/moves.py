@@ -16,7 +16,7 @@ MOVES = { # gait: a round is chosen among all the rounds of these; once: this pi
     'carry': dict(gait=[('69_69', 3.9, 6.7), ('111_36', .9, 12.2), ('113_26', 1, 11)], thing='NF'),
     'balance': dict(gait=[('132_01', 3, 11), ('132_02', 3.3, 9.4), ('132_03', 3, 11.5)]),
     'rough': dict(gait=[('03_01', 0, 3.6), ('03_02', 0, 3), ('03_03', 0, 38)]),
-    'sneak': dict(gait=[('77_14', 1, 8.2), ('77_15', .7, 9), ('77_29', 2.5, 16), ('77_30', 1.6, 10), ('77_32', 1.6, 15.2)]),
+    'sneak': dict(gait=[('77_14', 1, 4.2), ('77_14', 4.9, 7.4), ('77_15', 1.2, 4.1), ('77_15', 5.3, 8.6)]),
     'crawl': dict(gait=[('111_03', 4.9, 9.9), ('133_01', 4.6, 7.7), ('133_02', 3.8, 8.3)], by='Hand', grip=.3),
     'jump': dict(once=('13_11', .95, 3.2)),
     'reach': dict(once=('13_10', .02, 1.5)),
@@ -28,7 +28,7 @@ MOVES = { # gait: a round is chosen among all the rounds of these; once: this pi
     'laugh': dict(round=('79_70', .95, 4), secs=(1.5, 2.6)),
     'sad': dict(gait=[('82_10', .9, 4.7), ('91_13', 3, 24)]),
     'scared': dict(round=('79_73', 1.1, 5.5), secs=(1.4, 3)),
-    'limp': dict(gait=[('77_19', 1, 8.3), ('77_20', 1.2, 12)], hurt='N'),
+    'limp': dict(gait=[('91_24', 6, 28)], hurt='N'),
 }
 def norm(v): return v / np.maximum(1e-9, np.linalg.norm(v, axis=-1, keepdims=True))
 def smooth(a, k): w = np.hanning(k + 2)[1:-1]; w /= w.sum(); f = lambda v: np.convolve(np.pad(v, (k, k), 'edge'), w, 'same')[k:-k]; return f(a) if a.ndim == 1 else np.stack([f(a[:, i]) for i in range(a.shape[1])], 1)
