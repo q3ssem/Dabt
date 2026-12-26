@@ -1,4 +1,3 @@
-// The small picture on the front page.
-import { wood, hollow } from '../../engines/paint/1/kit.js';
-import { thing } from '../../engines/paint/1/things.js';
-export default ['shop', (g, n, S) => { g.fillStyle = '#b9a27c'; g.fillRect(-70, -54, 140, 92); wood(g, -50, -46, 100, 80, '#8a5432', { r: 4 }); for (let i = 0; i < 6; i++) hollow(g, -43 + (i % 3) * 30, -40 + (i / 3 | 0) * 36, 26, 32, 3, '#4a2c20'); [{ k: 'crown' }, null, { k: 'shell' }, { k: 'compass' }, { k: 'dallah' }, null].forEach((v, i) => v && thing(g, v, -30 + (i % 3) * 30, -24 + (i / 3 | 0) * 36, 24)); }];
+// The small picture on the front page: six cells of the case, four pieces in them.
+const A = {}; await Promise.all([['bg', './art/bg.webp'], ['cell', './art/cell.webp'], ['top', './art/top.webp'], ...['crown', 'shell', 'compass', 'dallah'].map(k => [k, `../../engines/props/1/thing_${k}.webp`])].map(async ([n, u]) => { const i = new Image(); i.src = new URL(u, import.meta.url).href; await i.decode(); A[n] = i; }));
+export default ['shop', (g, n) => { g.imageSmoothingQuality = 'high'; g.drawImage(A.bg, 200, 300, 1000, 814, -70, -54, 140, 114); g.fillStyle = 'rgba(30,14,8,.45)'; g.fillRect(-55, -32, 114, 84); for (let i = 0; i < 6; i++) { const x = -57 + (i % 3) * 38, y = -34 + (i / 3 | 0) * 41; g.drawImage(A.cell, 1, 2, 302, 301, x, y, 38.2, 41.2); const v = ['crown', null, 'shell', 'compass', 'dallah', null][i]; if (v) g.drawImage(A[v], x + 3.5, y + 3, 31, 31); } g.drawImage(A.top, 2, 1, 1038, 78, -64, -46, 128, 13); }];
