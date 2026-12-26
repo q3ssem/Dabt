@@ -54,5 +54,8 @@ def short(v):
     if isinstance(v, dict): return '{' + ','.join(f'{k}:{short(w)}' for k, w in v.items()) + '}'
     if isinstance(v, list): return '[' + ','.join(map(short, v)) + ']'
     t = f'{v:.3f}'.rstrip('0').rstrip('.'); return '0' if t in ('-0', '') else re.sub(r'^(-?)0\.', r'\1.', t)
+def high(): # up a wall: the same boys' bars for the way up it, one foot over the other, and then a man on a ledge, who came down it backwards, played from its end: a foot pushes, a knee goes up, he stands
+    A = cut('01_02', 25.2, 28.5, still=24.9); B = cut('81_15', 15.1, 9.7, still=5.5); o = join(A, B, 'F'); n = len(A['t']); at = lambda i: (int(i),); b = lambda s: at(n + np.argmin(abs(B['t'] - s))); a = lambda s: at(np.argmin(abs(A['t'] - s)))
+    return clip('high', o, 2.8, dict(fN=[(a(25.2), a(25.21)), (a(25.68), a(26.86)), (a(27.58), a(28.35)), (b(14.15), b(12.2)), (b(10.65), b(9.7))], fF=[(a(25.2), a(25.71)), (a(26.37), a(27.72)), (a(28.40), b(14.68)), (b(12.2), b(9.7))], hN=[(a(26.37), b(14.1)), (b(13.2), b(10.9))], hF=[(a(26.1), b(13.6)), (b(12.9), b(10.8))]), tall=330 / 165)
 if __name__ == '__main__':
-    C = dict(low=low(), off=off()); s = open(ACTS, encoding='utf8').read(); a, b = '/*< numbers: lab/curse/motion/climb.py */', '/*>*/'; i, j = s.index(a) + len(a), s.index(b); s = s[:i] + ' const CLIP = ' + short(C) + '; ' + s[j:]; open(ACTS, 'w', encoding='utf8').write(s); print({k: (v['T'], v['hold']) for k, v in C.items()})
+    C = dict(low=low(), off=off(), high=high()); s = open(ACTS, encoding='utf8').read(); a, b = '/*< numbers: lab/curse/motion/climb.py */', '/*>*/'; i, j = s.index(a) + len(a), s.index(b); s = s[:i] + ' const CLIP = ' + short(C) + '; ' + s[j:]; open(ACTS, 'w', encoding='utf8').write(s); print({k: (v['T'], v['hold']) for k, v in C.items()})
