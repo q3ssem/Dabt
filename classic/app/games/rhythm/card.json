@@ -1,9 +1,9 @@
 {
-  "id": "rhythm", "name": "إيقاع الميناء", "brief": "اسمع الإيقاع ثم اعزفه في وقته", "world": "port", "order": 9, "ver": "1.0.0",
+  "id": "rhythm", "name": "إيقاع الميناء", "brief": "اسمع الإيقاع ثم اعزفه في وقته", "world": "port", "order": 9, "ver": "2.0.0",
   "tags": ["سمع", "إيقاع", "ذاكرة", "طبل"],
-  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1"],
+  "uses": ["door/1", "type/1", "math/1", "sound/1", "paint/1", "round/1", "hand/1", "props/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "level": "top" },
   "from": [{ "key": "mind-games:v1", "take": { "lv": "lv.rhythm", "top": "top.rhythm", "times": "times.rhythm", "pace": "pace.rhythm", "seen": "seen.rhythm" } }],
-  "limit": { "kb": 60, "openMs": 1500 }
+  "limit": { "kb": 820, "openMs": 1500 }
 }
