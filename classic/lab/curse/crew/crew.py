@@ -30,6 +30,7 @@ def hole(a, at):  # the dark inside of a collar, opened so that the neck shows
 def cloth(a, at, col):  # the dark inside of an armhole, sewn shut, so that it does not show when the arm swings
     rgb = a[..., :3].astype(int); y, x = at; l, _ = nd.label(np.abs(rgb - rgb[y, x]).sum(-1) < 60); m = nd.binary_dilation(l == l[y, x], iterations=2); a[m, :3] = col; return a
 HOLE = { 'riwaa': ((178, 1622), (44, 112, 100)), 'nabdh': ((290, 1632), (214, 143, 24)) }
+ANKLE = { 'riwaa': (('footN', 1757, (1272, 1800)), ('footF', 1757, (1775, 1800))), 'nabdh': (('footN', 1755, (1272, 1795)), ('footF', 1755, (1775, 1795))) }  # where the shoe begins, and the joint in it
 out = {}
 for n, d in B.items():
     im = Image.open(f'{IN}/{n.upper()}_PARTS.png').convert('RGBA'); R = {'sole': d['sole']}
@@ -45,8 +46,11 @@ for n, d in B.items():
         R[p] = [round((s['at'][0] - x0 + 3) * k, 1), round((s['at'][1] - y0 + 3) * k, 1)] + ([round(s['to'][0] * Q, 1), round((d['sole'] - s['to'][1]) * Q, 1)] if s['to'] else [])
         for j in ('elbow', 'knee'):
             if p in d[j]: e = d[j][p]; R[p] += [round((e[0] - s['at'][0]) * k, 1), round((e[1] - s['at'][1]) * k, 1)]
-    for p in ('footN', 'footF'): R[p] += [round((d['parts'][p]['box'][3] - d['parts'][p]['at'][1]) * Q, 1)]
     st = Image.fromarray(alpha(np.array(Image.open(f'{IN}/{n.upper()}_STAND.png').convert('RGBA')))); b = st.getchannel('A').point(lambda v: 255 * (v > 40)).getbbox(); h = b[3] - b[1]; R['high'] = round(h * Q, 1)
     f = Image.new('RGBA', (round(h * .8), round(h * 1.05))); c = (b[0] + b[2]) // 2; f.paste(st.crop((c - f.width // 2, b[1] - round(h * .025), c - f.width // 2 + f.width, b[1] - round(h * .025) + f.height)), (0, 0)); f.resize((400, round(400 * f.height / f.width)), Image.LANCZOS).save(f'{OUT}/{n}.webp', quality=88, method=6)
+    for f, top, joint in ANKLE[n]:  # the shoe comes off the leg, so that the sole can lie flat while the shin leans
+        x0, y0, x1, y1 = d['parts'][f]['box']; i = Image.open(f'{OUT}/{n}_{f}.webp').convert('RGBA'); a = np.array(i); cut = round((top - y0 + 3) * Q); shoe = a.copy(); shoe[:cut, :, 3] = 0; a[cut + 9:, :, 3] = 0
+        Image.fromarray(a[:cut + 9]).save(f'{OUT}/{n}_{f}.webp', quality=88, method=6); Image.fromarray(shoe[cut:]).save(f'{OUT}/{n}_shoe{f[-1]}.webp', quality=88, method=6); jx, jy = joint; xs = np.flatnonzero(shoe[-12:, :, 3].max(0) > 60); px = (jx - x0 + 3) * Q; at = d['parts'][f]['at']
+        R[f] = R[f][:2] + [round((jx - at[0]) * Q, 1), round((jy - at[1]) * Q, 1)]; R['shoe' + f[-1]] = [round(px, 1), round((jy - y0 + 3) * Q - cut, 1), round(xs[0] - px, 1), round(xs[-1] - px, 1), round((y1 - jy) * Q, 1)]
     del R['sole']; out[n] = R
 print(json.dumps(out).replace('"', ''))

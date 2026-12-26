@@ -1,14 +1,14 @@
 // The old quay, painted. A trial of the way a stage goes, not a page of the story.
-import { walkTo, loadCrew } from '../crew/crew.js';
+import { walkTo, loadCrew, STRIDE } from '../crew/crew.js';
 const IMG = {}, get = n => IMG[n] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => { IMG[n] = i; ok(i); }; i.onerror = () => { delete IMG[n]; no(Error(n)); }; i.src = new URL(`./art/${n}.webp`, import.meta.url).href; });
 const U = .3794, S = a => a.map(v => +(v * U).toFixed(1)), DUO = { r: 0, n: 1 }; // the outlines below are read off the painting, 1848 by 2003
-const person = (g, api, o, n) => { g.save(); g.translate(o.x, o.y); g.scale(o.face, 1); walkTo(g, n, o, api.t, api.size(o.y), api.calm); g.restore(); };
+const person = (g, api, o, n) => { g.save(); g.translate(o.x, o.y); g.scale(Math.abs(o.turn) < .25 ? .25 * o.face : o.turn, 1); walkTo(g, n, o, api.t, api.size(o.y), api.calm); g.restore(); };
 const SEA = new Path2D2('M0 760H270L300 960L0 1005ZM690 762H1180L1230 850V870L1150 880L920 960L690 930ZM935 1000L1105 965V1035L1060 1050V1060L940 1075Z'), POOL = new Path2D2('M560 1240L600 1290L660 1335L800 1330L1000 1310L1235 1270L1250 1210L1060 1150V1070H940L860 1105L700 1140L590 1195Z');
 function Path2D2(d) { return typeof Path2D === 'undefined' ? null : new Path2D(d); }
 const shine = (g, clip, t, x0, x1, y0, y1, n, long) => { g.save(); g.scale(U, U); g.clip(clip); g.lineCap = 'round'; g.strokeStyle = '#fff'; for (let i = 0; i < n; i++) { const a = i * 137.5 % 1, y = y0 + (y1 - y0) * ((i * .618) % 1), near = (y - y0) / (y1 - y0), x = x0 + ((i * 397 + t * (9 + near * 16)) % (x1 - x0)), k = Math.max(0, Math.sin(t * (.7 + a) + i * 1.9)); g.globalAlpha = k * .5; g.lineWidth = 2 + near * 2.4; const w = long * (.5 + near); g.beginPath(); g.moveTo(x - w, y); g.quadraticCurveTo(x, y - 5 * near - 2, x + w, y); g.stroke(); } g.restore(); };
 export default {
   load: () => Promise.all([loadCrew(['riwaa', 'nabdh']), ...['quay', 'door', 'boat', 'idle', 'works', 'crank'].map(n => IMG[n] instanceof Image ? IMG[n] : get(n))]),
-  name: 'الرصيف القديم', w: 701, show: [92, 728], from: S([640, 1560]), mate: S([500, 1540]), gaze: 516, size: y => .4 + (y - 380) * .00148,
+  name: 'الرصيف القديم', w: 701, show: [92, 728], from: S([640, 1560]), mate: S([500, 1540]), stride: [STRIDE.riwaa, STRIDE.nabdh], gaze: 516, size: y => .4 + (y - 380) * .00148,
   land: [[15, 1215, 330, 1215, 500, 1240, 530, 1325, 620, 1385, 780, 1378, 1240, 1315, 1500, 1328, 1550, 1290, 1610, 1170, 1833, 1170, 1833, 1850, 15, 1850], [325, 1250, 350, 1165, 400, 1105, 480, 1060, 580, 1022, 700, 996, 800, 982, 925, 974, 935, 994, 850, 1006, 720, 1034, 620, 1084, 560, 1150, 535, 1260], [905, 972, 1040, 974, 1150, 936, 1225, 936, 1225, 965, 1160, 966, 1045, 994, 905, 998], [1150, 936, 1235, 936, 1248, 1070, 1132, 1070], [1085, 1048, 1250, 1036, 1440, 1046, 1500, 1070, 1500, 1115, 1330, 1100], [1335, 1080, 1495, 1090, 1585, 1155, 1525, 1335, 1255, 1310, 1300, 1190, 1330, 1130]].map(S),
   blocks: [S([1635, 1160, 1840, 1160, 1840, 1290, 1625, 1290])],
   hello: [[DUO.r, 'ذلك الباب هو طريقنا. لنرَ إن كان يُفتح.'], [DUO.n, 'المكان ساكن أكثر من اللازم.']],

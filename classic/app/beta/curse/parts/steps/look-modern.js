@@ -3,7 +3,7 @@ import * as R from './rules.js'; import SAY from './text.js'; import { stand, lo
 const C = 56, RH = 50, Z = 10, X0 = 19, Y0 = 152, BAR = { x: 84, y: 590, w: 262 }, col = c => c % R.W, row = c => c / R.W | 0;
 const LAND = { day: ['#7fb0a8', '#e3c48c', '#eed7a4', '#d6c6a6', '#b7c98a', '#94b571'], night: ['#24474d', '#8c7550', '#9d8860', '#857a68', '#64794f', '#4c6a42'] };
 const SIDE = { day: ['#5f8f88', '#b28f58', '#bfa06b', '#a08f70', '#8c7a55', '#7d6c4c'], night: ['#173238', '#574729', '#625232', '#524a3c', '#4b4330', '#40392a'] };
-const SEA = { day: ['#4db9c4', '#8fe0df', '#ffffff'], night: ['#11424f', '#2b7480', '#bfe9ea'] }, WHO = [{ c: '#c2543a', d: '#7d2f1e', t: 66, w: 15 }, { c: '#e9a92b', d: '#8d5c0c', t: 46, w: 13 }];
+const SEA = { day: ['#4db9c4', '#8fe0df', '#ffffff'], night: ['#11424f', '#2b7480', '#bfe9ea'] }, WHO = [{ c: '#c2543a', d: '#7d2f1e', t: 72, w: 15 }, { c: '#e9a92b', d: '#8d5c0c', t: 56, w: 14 }];
 const NAMES = ['riwaa', 'nabdh'], look = [1, 1];
 const notch = i => BAR.x + BAR.w * i / 3;
 function scene(g, b, api) { const nt = api.night, q = g.createLinearGradient(0, b.y, 0, b.y + b.h), S = SEA[nt ? 'night' : 'day']; q.addColorStop(0, nt ? '#0c2f3b' : '#9fdcdc'); q.addColorStop(1, nt ? '#0a2630' : '#56bcc6'); g.fillStyle = q; g.fillRect(b.x, b.y, b.w, b.h); g.strokeStyle = S[2]; g.globalAlpha = nt ? .08 : .3; g.lineWidth = 2; g.lineCap = 'round'; for (let i = 0; i < 46; i++) { const x = b.x + (i * 137 % 997) / 997 * b.w, y = b.y + (i * 71 % 53) / 53 * b.h, w = 8 + i * 7 % 13; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + w / 2, y - 4, x + w, y); g.stroke(); } g.globalAlpha = 1; }
