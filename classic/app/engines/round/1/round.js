@@ -26,8 +26,10 @@ const best = s => D.done?.[s] || 0, count = () => Object.keys(D.done || {}).leng
 const put = () => door.save(D, stages() ? (count() ? `${count()} من ${G.stages.length}` : `${G.stages.length} مرحلة`) : D.top ? `المستوى ${D.top}` : '');
 
 /* ---------- one round: its level rises with every success at first, then after `ups` in a row, and falls with a miss ---------- */
+/** the level a round opens at: one below the kept one, to warm up. A game whose level stands still until the round ends (run.keep) opens at the kept one, or it could never climb */
+const entry = () => (D.lv || 1) - (D.lv > 3 && !G.run.keep ? 1 : 0);
 function round() {
-  const c = G.run, max = G.max || 99, lv0 = clamp((D.lv || 1) - (D.lv > 3 ? 1 : 0), 1, max);
+  const c = G.run, max = G.max || 99, lv0 = clamp(entry(), 1, max);
   const r = { lv: lv0, from: lv0, i: 0, n: c.rounds || 0, secs: c.secs || 0, left: c.secs || 0, good: 0, bad: 0, streak: 0, quick: true, T: [], rt(s) { if (s > .05 && s < 9) r.T.push(s); }, over: false, marks: [],
     mark(ok, quiet) { if (r.over) return true; r.i++; r.marks.push(ok); if (ok) { r.good++; r.streak++; if (r.streak >= (r.quick ? c.first || 1 : c.ups || 2) && r.lv < max) { r.lv = Math.min(max, r.lv + (r.quick && r.good > 1 && r.lv < 10 ? 2 : 1)); r.streak = 0; r.up = 1; } } else { r.bad++; r.streak = 0; if (r.lv > 1) r.lv--; r.quick = false; } if (!quiet) { if (ok) { snd.chime(Math.min(7, r.streak)); buzz(10); } else { snd.no(); buzz([20, 40, 20]); } } pips(); if (r.n && r.i >= r.n) r.finish(); return r.over; },
     tick(dt) { if (r.over || !r.secs || !$('veil').hidden) return r.over; r.left -= dt; const q = Math.max(0, r.left / r.secs); $('pips').firstElementChild.style.transform = `scaleX(${q})`; if (r.left <= 0) r.finish(); return r.over; },
@@ -64,7 +66,7 @@ const about = () => `<ul>${word('help').map(t => `<li>${t}</li>`).join('')}</ul>
 function front() {
   const y = front.y || 0; leave(); show('home');
   if (stages()) { const S = G.stages, ch = word('chapters'), per = S.length / ch.length; $('home').innerHTML = tops(word('name'), `${word('brief')}. أنجزت ${count()} من ${S.length}`) + `<main>${chips()}${ch.map((c, j) => `<h2>${c}</h2><div class="grid">${S.slice(j * per, (j + 1) * per).map((s, i) => { const k = j * per + i, n = best(k); return `<button data-i="${k}"><canvas width="280" height="200"></canvas><b>${s.name ? `${k + 1}. ${s.name}` : `المرحلة ${k + 1}`}</b><small>${word('about', s, k)}</small><em>${n ? '★'.repeat(n) : ''}</em></button>`; }).join('')}</div>`).join('')}</main>`; const mini = LOOKS[look].mini; $('home').querySelectorAll('[data-i]').forEach(b => { const g = b.firstElementChild.getContext('2d'); g.scale(2, 2); mini(g, S[+b.dataset.i], +b.dataset.i, night()); b.onclick = () => { snd.tap(); front.y = scrollY; play(+b.dataset.i); }; }); }
-  else { const lv = Math.max(1, (D.lv || 1) - (D.lv > 3 ? 1 : 0)); $('home').innerHTML = tops(word('name'), word('brief')) + `<main class="intro">${chips()}<div class="lv"><small>المستوى</small><b>${lv}</b></div><p class="sub">${D.top ? `أعلى مستوى وصلته ${D.top}` : 'يرتفع المستوى كلما أصبت'}</p>${about()}<button class="begin" id="go">ابدأ</button></main>`; $('go').onclick = () => { snd.tap(); play(); }; }
+  else { const lv = Math.max(1, entry()); $('home').innerHTML = tops(word('name'), word('brief')) + `<main class="intro">${chips()}<div class="lv"><small>المستوى</small><b>${lv}</b></div><p class="sub">${D.top ? `أعلى مستوى وصلته ${D.top}` : 'يرتفع المستوى كلما أصبت'}</p>${about()}<button class="begin" id="go">ابدأ</button></main>`; $('go').onclick = () => { snd.tap(); play(); }; }
   const top = $('home').querySelector('.top canvas'); LOOKS[look].cover ? LOOKS[look].cover(top, night()) : band(top, scene.world, night());
   $('out').onclick = () => { snd.tap(); door.exit(); }; $('th').onclick = () => { snd.tap(); door.set('theme', night() ? 'light' : 'dark'); }; $('sn').onclick = () => { snd.setMute(!snd.mute); snd.tap(); $('sn').innerHTML = svg(snd.mute ? 'mute' : 'sound', 24); };
   $('home').querySelectorAll('[data-l]').forEach(b => { b.onclick = () => { snd.tap(); choose(b.dataset.l); front(); }; }); scrollTo(0, y);

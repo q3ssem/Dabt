@@ -4,7 +4,7 @@ import { clamp, shuffle, inBox } from '../../engines/math/1.js';
 const SET = [{ k: 'bird', c: 'blue' }, { k: 'key', c: 'gold' }, { k: 'apple', c: 'red' }, { k: 'umbrella', c: 'plum' }, { k: 'pot', c: 'green' }, { k: 'bell' }, { k: 'fish', c: 'teal' }, { k: 'lantern' }];
 export { SET };
 export default {
-  id: 'nback', mode: 'run', max: 9, run: {}, sayY: 560,
+  id: 'nback', mode: 'run', max: 9, run: { keep: 1 }, sayY: 560,
   create(_, api) {
     const { run, rnd, emit } = api;
     const N = run.lv, total = 20 + N, hits = 5 + (N > 2 ? 0 : 1), B = [{ x: 322, y: 764, w: 186, h: 76, t: api.word('place'), c: '#2f6f9a', s: 24 }, { x: 108, y: 764, w: 186, h: 76, t: api.word('thing'), c: '#a8553a', s: 24 }];
