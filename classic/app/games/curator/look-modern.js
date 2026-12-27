@@ -1,7 +1,6 @@
 // The museum keeper: set every piece in its place as the picture cards say. One arrangement only is right.
 // The hand-painted look (R23). It reads the rules and changes nothing in them.
 import { put, pic, tick, lifted, place, arrow, rr, line, shade, disc, INK } from '../../engines/paint/1/play.js';
-import { thing as flat } from '../../engines/paint/1/things.js';
 import { art, ground } from '../../engines/hand/1.js';
 import { props, piece, thing } from '../../engines/props/1.js';
 const A = await art('bg', 'cell', 'top', 'wood'); await props('things', 'paper', 'brass');
@@ -13,7 +12,7 @@ function clue(g, c, st, w, h) { const [t, a, b] = c, T = k => st.it[k]; piece(g,
   else if (t === 'over') { const q = Math.min(40, (h - 22) / 2); g.beginPath(); g.moveTo(-w / 2 + 8, 0); g.lineTo(w / 2 - 8, 0); g.setLineDash([5, 4]); line(g, 2, '#8a5a30'); g.setLineDash([]); thing(g, T(a), 12, -q / 2 - 3, q); thing(g, T(b), 12, q / 2 + 3, q); arrow(g, -w / 2 + 19, 0, -Math.PI / 2, 12, '#e0a63c', 4); }
   else { const q = Math.min(s, 44), k = Math.min(19, (w - q - 18) / st.w, (h - 16) / st.h), ox = -w / 2 + 8, oy = -k * st.h / 2; thing(g, T(a), w / 2 - q / 2 - 5, 0, q); for (let j = 0; j < st.h; j++) for (let i = 0; i < st.w; i++) { const on = t === 'row' ? j === b : t === 'col' ? i === b : (i === 0 || i === st.w - 1) && (j === 0 || j === st.h - 1); g.beginPath(); g.rect(ox + i * k, oy + j * k, k, k); g.fillStyle = on ? '#e0803c' : '#f3e6c6'; g.fill(); line(g, 1.5); } } }
 /** a stage's small picture in the list */
-export function mini(g, s, i, n) { const c = Math.min(30, 84 / s.h), x = 70 - s.w * c / 2, y = 52 - s.h * c / 2; g.lineWidth = 2; g.strokeStyle = n ? '#d8c193' : INK; g.fillStyle = n ? '#6d4a35' : '#b98a5a'; g.beginPath(); g.roundRect(x - 5, y - 5, s.w * c + 10, s.h * c + 10, 4); g.fill(); g.stroke(); s.at.forEach((p, k) => { const X = x + p % s.w * c, Y = y + (p / s.w | 0) * c; g.fillStyle = n ? '#2c1d17' : '#5a3a28'; g.fillRect(X + 1.5, Y + 1.5, c - 3, c - 3); if ((k * 7 + i) % 3) flat(g, s.it[k], X + c / 2, Y + c / 2, c - 5); }); }
+export function mini(g, s, i, n) { const c = Math.min(30, 84 / s.h), x = 70 - s.w * c / 2, y = 52 - s.h * c / 2; g.lineWidth = 2; g.strokeStyle = n ? '#d8c193' : INK; g.fillStyle = n ? '#6d4a35' : '#b98a5a'; g.beginPath(); g.roundRect(x - 5, y - 5, s.w * c + 10, s.h * c + 10, 4); g.fill(); g.stroke(); s.at.forEach((p, k) => { const X = x + p % s.w * c, Y = y + (p / s.w | 0) * c; g.fillStyle = n ? '#2c1d17' : '#5a3a28'; g.fillRect(X + 1.5, Y + 1.5, c - 3, c - 3); if ((k * 7 + i) % 3) thing(g, s.it[k], X + c / 2, Y + c / 2, c - 5); }); }
 export default (api, W) => {
   const { bits } = api;
   const P = place((g, X) => {

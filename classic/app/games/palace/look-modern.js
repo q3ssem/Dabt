@@ -20,9 +20,10 @@ const PLACES = [
   [{ r: [12, 241, 141, 100], at: [131, 313, 47] }, { r: [267, 256, 130, 106], at: [313, 314, 54], leaf: [[283, 273, 95, 70, 'r']] }, { r: [129, 469, 123, 84], at: [190, 486, 48], rim: 509 }, { r: [297, 409, 127, 148], at: [367, 477, 50], rim: 499, bow: 6 }],
   [{ r: [44, 157, 171, 166], at: [130, 269, 58], leaf: [[71, 168, 61, 137, 'l'], [132, 168, 60, 137, 'r']] }, { r: [17, 400, 96, 113], at: [76, 477, 52] }, { r: [252, 497, 66, 76], at: [284, 505, 40], rim: 525 }, { r: [327, 200, 100, 368], at: [362, 402, 54], leaf: [[333, 212, 88, 341, 'r']], shelf: [363, 432, 55] }]
 ];
+/* the door opens with the two rooms of the picture above the list and of the first stages; the other three follow quietly, or before the first stage that opens them */
 const load = async n => { const i = new Image(); i.src = self.door.url(`art/room_${n}.webp`); await i.decode(); return i; };
 const cut = (img, [x, y, w, h], soft) => { const c = document.createElement('canvas'); c.width = w * K; c.height = h * K; const g = c.getContext('2d'); g.drawImage(img, x * K, (y - TOP) * K, w * K, h * K, 0, 0, w * K, h * K); if (soft) { g.globalCompositeOperation = 'destination-in'; for (const [X, Y, d] of [[w * K, 0, SOFT / w], [0, h * K, SOFT / h]]) { const l = g.createLinearGradient(0, 0, X, Y); for (const [p, a] of [[0, 0], [d, 1], [1 - d, 1], [1, 0]]) l.addColorStop(p, `rgba(0,0,0,${a})`); g.fillStyle = l; g.fillRect(0, 0, w * K, h * K); } } return c; };
-const bring = (...rooms) => self.door.after(Promise.all(rooms.map(async i => { if (ROOM[i]) return; const [shut, open] = await Promise.all([load(`${i + 1}_shut`), load(`${i + 1}_open`)]); CUT[i] = PLACES[i].map(p => ({ open: cut(open, p.r, 1), leaf: (p.leaf || []).map(l => cut(shut, l)) })); ROOM[i] = shut; })));
+const WAY = [], bring = (...rooms) => Promise.all(rooms.map(i => WAY[i] ||= (async () => { const [shut, open] = await Promise.all([load(`${i + 1}_shut`), load(`${i + 1}_open`)]); CUT[i] = PLACES[i].map(p => ({ open: cut(open, p.r, 1), leaf: (p.leaf || []).map(l => cut(shut, l)) })); ROOM[i] = shut; })().catch(e => { WAY[i] = null; throw e; })));
 /** the shut room, with the shade of the wall between it and the next one */
 function room(g, i, wall = 1) { g.drawImage(ROOM[i], 0, TOP, Wd + .6, EDGE - TOP); if (!wall) return; for (const [a, b] of [[0, 34], [Wd, Wd - 34]]) { const l = g.createLinearGradient(a, 0, b, 0); l.addColorStop(0, 'rgba(34,16,10,.42)'); l.addColorStop(1, 'rgba(34,16,10,0)'); g.fillStyle = l; g.fillRect(Math.min(a, b), TOP, 34.6, EDGE - TOP); } }
 function spot(g, i, k, o, it, pop = 0) {
@@ -39,7 +40,10 @@ function table(g, img, [b, d], ends, L, R, y0, y1, B) {
   const v = y1 - y0 + .6, u = 1400 / 350 * v; for (let i = Math.floor((L - 215 + u / 2) / u); i * u - u / 2 + 215 < R; i++) { g.save(); g.translate(215 + i * u, y0); g.scale(i & 1 ? -1 : 1, 1); g.drawImage(ART.wood, -u / 2 - .3, 0, u + .6, v); g.restore(); }
   const l = g.createLinearGradient(0, y0, 0, y0 + 26); l.addColorStop(0, 'rgba(26,10,6,.5)'); l.addColorStop(1, 'rgba(26,10,6,0)'); g.fillStyle = l; g.fillRect(L, y0, R - L, 26);
 }
-const ART = await art('candle_on', 'candle_off', 'cushion', 'ledge', 'wood'); await Promise.all([bring(0, 1, 2, 3, 4), props('things', 'paper', 'brass')]);
+const ART = await art('candle_on', 'candle_off', 'cushion', 'ledge', 'wood'); await Promise.all([self.door.after(bring(...(self.door.hand ? [0, 1, 2, 3, 4] : [0, 1]))), props('things', 'paper', 'brass')]);
+/** the rooms this stage opens that are not here yet, or nothing */
+export const need = st => { const L = [0, 1, 2, 3, 4].filter(i => i < st.rooms && !ROOM[i]); return L.length ? bring(...L) : null; };
+export const rest = async () => { try { for (const i of [2, 3, 4]) await bring(i); } catch {} };
 const lights = new Map(), lamp = (i, n) => { const k = i + (n ? 'n' : 'd'); let c = lights.get(k); if (!c) lights.set(k, c = light(i, n)); return c; };
 let ledge = null, ledgeW = 0;
 /** a stage's small picture in the list */
