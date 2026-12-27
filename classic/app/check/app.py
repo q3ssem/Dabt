@@ -27,10 +27,10 @@ with sync_playwright() as p:
         raise Exception('not ready '+i)
     def out():pg.evaluate('__app.leave()');pg.wait_for_timeout(450)
     # 1. progress of the older app is taken over
-    pg.goto(U);pg.evaluate("""()=>{localStorage.clear();localStorage.setItem('mind-games:v1',JSON.stringify({lv:{mot:9},top:{mot:11},times:{mot:4},pace:{},seen:{mot:1,balance:1},done:{balance:{0:3,1:2,5:3}}}));localStorage.setItem('coast-puzzles:v1',JSON.stringify({set:2,done:{heart:{0:9,1:12}},half:{heart:{s:2,r:{L:[1,2,3,4],w:0,log:[]}}},tips:{heart:['far']},seen:{heart:1}}));localStorage.setItem('classic-brain:v1:library',JSON.stringify({muted:true,theme:'dark'}))}""");before=pg.evaluate("localStorage.getItem('mind-games:v1')");pg.reload();pg.wait_for_timeout(700)
+    pg.goto(U);pg.evaluate("""()=>{localStorage.clear();localStorage.setItem('mind-games:v1',JSON.stringify({lv:{mot:9},top:{mot:11},times:{mot:4},pace:{},seen:{mot:1,crane:1},done:{crane:{0:3,1:2,5:3}}}));localStorage.setItem('coast-puzzles:v1',JSON.stringify({set:2,done:{heart:{0:9,1:12}},half:{heart:{s:2,r:{L:[1,2,3,4],w:0,log:[]}}},tips:{heart:['far']},seen:{heart:1}}));localStorage.setItem('classic-brain:v1:library',JSON.stringify({muted:true,theme:'dark'}))}""");before=pg.evaluate("localStorage.getItem('mind-games:v1')");pg.reload();pg.wait_for_timeout(700)
     t=whole(pg);ok('التقدم القديم انتقل',all(x in t for x in('المستوى 11','3 من 30','2 من 15')));ok('المفتاح القديم لم يُمس',before==pg.evaluate("localStorage.getItem('mind-games:v1')"));ok('الثيم القديم انتقل',pg.evaluate("document.documentElement.dataset.t")=='night');ok('الصوت يعمل من أول مرة وعلى الوسط',pg.evaluate("[__app.settings.get('muted'),__app.settings.get('fx')].join()")=='false,0.5')
     f=enter('mot');ok('اللعبة تبدأ من مستواه',f.inner_text('.lv b')=='8',f.inner_text('.lv b'));out()
-    f=enter('balance');ok('نجومه في المراحل',f.eval_on_selector_all('em',"e=>e.map(x=>x.textContent).join('|')").startswith('★★★|★★||||★★★'));out()
+    f=enter('crane');ok('نجومه في المراحل',f.eval_on_selector_all('em',"e=>e.map(x=>x.textContent).join('|')").startswith('★★★|★★||||★★★'));out()
     f=enter('heart');ok('مرحلته الناقصة',f.eval_on_selector('.cur','e=>e.textContent').endswith('أكمل اللعب'));out()
     # two parts: each game in one of them, each with its own favourites, search that reaches both, and the last one opens again
     ok('اللعبة تملأ الشاشة',(lambda f:(out(),f)[1])(enter('mot').evaluate('[innerWidth,innerHeight].join()'))==f"{pg.evaluate('innerWidth')},{pg.evaluate('innerHeight')}");ids="[...document.querySelectorAll('#list [data-g]')].map(e=>e.dataset.g)";pg.evaluate("localStorage.setItem('app:v1:fav','[\"mot\",\"tide\"]');localStorage.setItem('app:v1:last','[]')");pg.reload();pg.wait_for_function('self.__app');pg.tap('#bar [data-p=mind]');a=pg.evaluate(ids);pg.tap('#bar [data-p=puzzles]');b2=pg.evaluate(ids)
@@ -44,11 +44,11 @@ with sync_playwright() as p:
     os.rename(W+'/games/mot/look-modern.js',T+'/keep.js');build();pg.reload();pg.wait_for_timeout(500);f=enter('mot');ok('حذف الحديث: تعمل بالكلاسيكي وحده',f.query_selector('.look') is None and f.inner_text('h1')=='تتبع الكرات');out();os.rename(T+'/keep.js',W+'/games/mot/look-modern.js');build()
     pg.reload();pg.wait_for_timeout(500);f=enter('mot');ok('إرجاع الرسم: عاد الاختيار',len(f.query_selector_all('.look button'))==2);out()
     # 3. a game is deleted and comes back with its progress
-    shutil.move(W+'/games/balance',T+'/balance');build();pg.reload();pg.wait_for_timeout(500);pg.evaluate("__app.at('mot')");t=pg.inner_text('#home');pg.fill('#q','ميزان');s=pg.inner_text('#list');ok('حذف لعبة: اختفت من الصفحة والبحث','ميزان' not in t and 'لا يوجد' in s);n=pg.evaluate("Object.keys(__app.app.files).filter(f=>f.includes('balance')).length");ok('  ومن قائمة الملفات',n==0)
-    shutil.move(T+'/balance',W+'/games/balance');build();pg.reload();pg.wait_for_timeout(500);ok('إرجاع اللعبة: عاد تقدمها','3 من 30' in whole(pg))
+    shutil.move(W+'/games/crane',T+'/crane');build();pg.reload();pg.wait_for_timeout(500);pg.evaluate("__app.at('mot')");t=pg.inner_text('#home');pg.fill('#q','رافعة');s=pg.inner_text('#list');ok('حذف لعبة: اختفت من الصفحة والبحث','رافعة' not in t and 'لا يوجد' in s);n=pg.evaluate("Object.keys(__app.app.files).filter(f=>f.includes('games/crane/')).length");ok('  ومن قائمة الملفات',n==0)
+    shutil.move(T+'/crane',W+'/games/crane');build();pg.reload();pg.wait_for_timeout(500);ok('إرجاع اللعبة: عاد تقدمها','3 من 30' in whole(pg))
     # 4. closed room
     edit('games/mot/rules.js','export default {',"const z = () => localStorage.getItem('x');\nexport default {");ok('لعبة تلمس مخزن الجهاز: مرفوضة','يلمس مخزن الجهاز' in build(False));edit('games/mot/rules.js',"const z = () => localStorage.getItem('x');\n",'')
-    edit('games/mot/main.js',"import text",  "import other from '../balance/text.js'; import text");ok('لعبة تمد يدها إلى لعبة أخرى: مرفوضة','يخرج من مجلده' in build(False));edit('games/mot/main.js',"import other from '../balance/text.js'; ",'')
+    edit('games/mot/main.js',"import text",  "import other from '../crane/text.js'; import text");ok('لعبة تمد يدها إلى لعبة أخرى: مرفوضة','يخرج من مجلده' in build(False));edit('games/mot/main.js',"import other from '../crane/text.js'; ",'')
     subprocess.run(['node',W+'/check/build.mjs','--lock','games/heart'],capture_output=True);edit('games/heart/text.js','عاد النور','عاد الضوء');ok('تعديل لعبة مقفلة: مرفوض','معتمد ومقفل' in build(False));edit('games/heart/text.js','عاد الضوء','عاد النور');build()
     # 5. broken on purpose, in different ways
     def broken(n,f,a,z,i,play=None):
@@ -59,9 +59,9 @@ with sync_playwright() as p:
         pg.wait_for_timeout(1200);t=pg.inner_text('#card') if pg.is_visible('#veil') else '';home=pg.is_visible('#home') and not pg.is_visible('#room');v=pg.evaluate("__app.faults.all()[0]")or{};ok(n,home and 'توقفت' in t and v.get('id')==i,v.get('text','')[:70])
         if pg.is_visible('#veil'):pg.click('#card [data-a="1"]')
         g=enter('heart');ok('  وبقية الألعاب تعمل',g.query_selector('.list') is not None);out();edit(f,z,a);build()
-    broken('خطأ كتابة في ملف','games/balance/rules.js','export default {','export default {{','balance')
+    broken('خطأ كتابة في ملف','games/crane/rules.js','export default {','export default {{','crane')
     broken('خطأ أثناء الرسم','games/mot/look-modern.js','const { boats: B, phase, small: sc } = W;','const { boats: B, phase, small: sc } = W; if (W.t > .4) W.none.x.y;','mot',lambda f:f.tap('#go'))
-    os.rename(W+'/games/balance/sound.js',T+'/keep.js');pg.reload();pg.wait_for_timeout(400);pick(pg, 'balance');pg.wait_for_timeout(1500);ok('ملف لم يصل',pg.is_visible('#veil') and pg.evaluate("__app.faults.all()[0].kind")=='missing',pg.evaluate("__app.faults.all()[0].text"));os.rename(T+'/keep.js',W+'/games/balance/sound.js');pg.click('#card [data-a="1"]')
+    os.rename(W+'/games/crane/sound.js',T+'/keep.js');pg.reload();pg.wait_for_timeout(400);pick(pg, 'crane');pg.wait_for_timeout(1500);ok('ملف لم يصل',pg.is_visible('#veil') and pg.evaluate("__app.faults.all()[0].kind")=='missing',pg.evaluate("__app.faults.all()[0].text"));os.rename(T+'/keep.js',W+'/games/crane/sound.js');pg.click('#card [data-a="1"]')
     t=whole(pg);ok('التقدم سليم بعد الأعطال',all(x in t for x in('المستوى 11','3 من 30','2 من 15')))
     # 6. off switch
     json.dump({'off':{'mot':'نصلح فيها شيئًا.','heart/none':1}},open(W+'/switch.json','w'));pg.reload();pg.wait_for_timeout(500);pick(pg, 'mot');pg.wait_for_timeout(300);ok('زر الإيقاف من بعيد','نصلح' in pg.inner_text('#card') and not pg.is_visible('#room'));json.dump({'off':{}},open(W+'/switch.json','w'));c.close()

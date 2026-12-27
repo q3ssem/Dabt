@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from serve import 
 U=serve().url+'index.html';R=[]
 def ok(n,v,x=''):R.append(v);print('نجح' if v else 'فشل',n,x)
 STATE={'mot':"JSON.stringify([__game.W.phase,__game.W.t,__game.run.i,__game.run.lv,__game.W.boats.map(b=>[b.x,b.y,b.f,b.hot,!!b.pick])])",
-'balance':"JSON.stringify([__game.W.moves,__game.W.off,__game.W.a.v,__game.W.box.map(q=>[q.x,q.y,q.h&&q.h.d])])",
+'crane':"JSON.stringify([__game.W.S,__game.W.held,__game.W.busy,__game.W.tr.x,__game.W.rope.v])",
 'river':"JSON.stringify([__game.R.s,document.getElementById('mv').textContent])",
 'gears':"JSON.stringify([__game.s,__game.n,__game.V.state.A])",
 'wind':"JSON.stringify([__game.R.s,document.getElementById('mv').textContent])",
@@ -20,7 +20,7 @@ with sync_playwright() as p:
         t('touchStart',P[0]);n=9
         for i in range(1,n+1):t('touchMove',[P[0][0]+(P[-1][0]-P[0][0])*i/n,P[0][1]+(P[-1][1]-P[0][1])*i/n]);pg.wait_for_timeout(18)
         t('touchEnd',None)
-    for g in ('mot','balance','boats','wind','river','gears','heart'):
+    for g in ('mot','crane','boats','wind','river','gears','heart'):
         pick(pg, g);pg.wait_for_timeout(1500);f=fr()
         if g=='mot':
             f.tap('#go')
@@ -29,11 +29,11 @@ with sync_playwright() as p:
                 if q:pg.touchscreen.tap(*q['tap'])
                 if f.evaluate("__game.run.i")>=2:break
             f.tap('[data-k=look]');pg.wait_for_timeout(700)
-        if g=='balance':
+        if g=='crane':
             f.tap('[data-i="3"]');pg.wait_for_timeout(700)
-            for _ in range(2):
-                q=f.evaluate("__game.W.probe()");q and drag(q['drag']);pg.wait_for_timeout(600)
-            f.tap('[data-k=undo]');pg.wait_for_timeout(500)
+            for _ in range(4):
+                q=f.evaluate("__game.W.probe()");q and pg.touchscreen.tap(*q['tap']);pg.wait_for_timeout(1800)
+            f.tap('[data-k=undo]');pg.wait_for_timeout(1500)
         if g=='boats':
             f.tap('[data-stage="0"]');pg.wait_for_timeout(1500)
             for m in f.evaluate("import('./stages.js').then(m=>m.default[0].sol.slice(0,5))"):

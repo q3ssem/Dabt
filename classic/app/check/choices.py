@@ -33,7 +33,7 @@ with sync_playwright() as p:
     c,g=page('allow');g.goto(U);g.evaluate("localStorage.setItem('app:v1:fav','[\"tide\"]')");g.reload();g.wait_for_function('self.__app');g.wait_for_timeout(9000);srv.seen.clear();pick(g, 'tide');g.wait_for_selector('#room iframe.on');ok('المفضلة تفتح بلا أي طلب من الشبكة',not [x for x in srv.seen if '/games/tide' in x],str(srv.seen[:3]))
     g.evaluate('__app.leave()');g.wait_for_timeout(500);g.tap('#bar [data-p=prefs]');g.wait_for_selector('#go');t=g.inner_text('#go');g.tap('#go');g.wait_for_function("document.querySelector('#all')&&!document.querySelector('#go')",timeout=120000);ok('نزّل كل الألعاب',"كل الألعاب محفوظة" in g.inner_text('#all'),t)
     c.set_offline(True);srv.shutdown();g.reload();g.wait_for_function('self.__app');bad=[]
-    for i in ('gears','wind','xword','ropes'):
+    for i in ('gears','wind','fold','ropes'):
         pick(g, i)
         try:g.wait_for_selector('#room iframe.on',timeout=6000)
         except Exception:bad.append(i)
