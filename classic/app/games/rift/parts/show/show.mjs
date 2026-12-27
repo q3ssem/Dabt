@@ -17,19 +17,17 @@ const SHOW = {
 };
 /** أين الأداة في اللوحة، فيقع الفعل عليها ولا تُرسم فوقها أداة ثانية: موضع واحد، أو [من، إلى] للسحب */
 const ON = {
-  m1a: { chest: [[763, 1109], [560, 880]] }, m1b: { scratch: [775, 1080] }, m2a: { door: [790, 650] }, m2b: { flower: [[420, 1000], [690, 960]] }, m3a: { reel: [605, 1085] }, m3b: { reel: [1008, 1250] }, m4a: { mirror: [810, 860] }, m4b: { photoR: [[1180, 1290], [850, 1230]] },
+  m1a: { chest: [[763, 1109], [560, 880]] }, m1b: { scratch: [775, 1080] }, m2a: { door: [790, 650] }, m2b: { flower: [[420, 1000], [690, 960]] }, m3a: { reel: [605, 1085] }, m3b: { reel: [1008, 1250] }, m4a: { mirror: [810, 860] }, m4b: { photoR: [[965, 1090], [700, 1240]] },
   m5a: { paper: [1000, 1270] }, m5b: { paper: [620, 1200] }, m6a: { book: [650, 830] }, m6b: { book: [[840, 790], [1190, 860]] }, m7a: { clock: [864, 1103] }, m7b: { candle: [860, 900] }, m9a: { thread: [[640, 1000], [930, 1040]] }, m9b: { thread: [720, 1170] },
   m10a: { tape: [900, 1180] }, m10b: { chest: [[760, 1100], [1020, 1240]] }, m11a: { photoL: [[810, 820], [1060, 560]] }, m11b: { camera: [830, 640] }, m12a: { chest: [[815, 1290], [815, 1570]] }, m12b: { clock: [798, 279] },
   b1a: { cloth: [[825, 1320], [760, 1010]], umbrella: [794, 440] }, b1b: { rib: [1190, 1040], loaf: [775, 885] }, b2a: { table: [820, 900], door: [790, 350] }, b2b: { chest: [[950, 1300], [1220, 1290]], cup: [[770, 690], [1010, 790]] }, b3a: { pot: [[500, 1250], [820, 1280]], lamp: [[755, 740], [520, 880]] }, b3b: { reel: [1085, 1225] },
-  b4a: { door: [850, 700], knob: [800, 1190], bread: [[1220, 1000], [560, 1000]] }, b4b: { clock: [800, 240], camera: [940, 905] }, b4c: { clock: [864, 243] }, b5a: { comb: [[600, 1000], [390, 1330]], door: [1300, 700] }, b5b: { door: [720, 700], paper: [720, 1180] }, b6a: { cup2: [[850, 890], [1130, 1450]], switch: [780, 1480] },
+  b4a: { door: [850, 700], knob: [800, 1190], bread: [[1220, 1000], [560, 1000]] }, b4b: { clock: [800, 240], camera: [940, 905] }, b4c: { clock: [864, 243] }, b5a: { comb: [[640, 960], [445, 1290]], door: [1225, 560] }, b5b: { door: [800, 300], paper: [720, 1180] }, b6a: { cup2: [[850, 890], [1130, 1450]], switch: [780, 1480] },
   e19b: { driver: [[1180, 1310], [860, 1400]] }, e19a: { void: [640, 1220] }, e20b: { void: [[1050, 1300], [750, 900]] }, e20a: { void: [735, 1160] }, e21b: { void: [[1120, 1240], [830, 980]] }, e21a: { void: [840, 610] }
 };
-/** لوحات فيها عيب رسم (يد زائدة، حافة ممطوطة، ساعة تخالف النص): يبقى لها الرسم السابق حتى تصل مصلَحة */
-const WAIT = new Set(['e19b', 'm4b', 'b5b', 'b5a', 'b2a', 'b4a', 'b3a', 'b1b', 'ea', 'm4a']);
 /** لوحات الحوار أم الرسم السابق. يختارها اللاعب من الغلاف */
 export const taste = { old: false };
 const kept = new Map();
-export const showOf = p => { if (taste.old || !p || WAIT.has(p.id)) return null; const q = SHOW[p.id]; return q && { ...q, id: p.id, o: ON[p.id] || {}, near: p.cut ? 1 : 0 }; };
+export const showOf = p => { if (taste.old || !p) return null; const q = SHOW[p.id]; return q && { ...q, id: p.id, o: ON[p.id] || {}, near: p.cut ? 1 : 0 }; };
 export const load = id => { let q = kept.get(id); if (!q) { q = (async () => { const i = new Image(); i.src = new URL(`art/${id}.webp`, import.meta.url).href; await i.decode(); return i; })(); kept.set(id, q); q.catch(() => kept.delete(id)); if (kept.size > 4) kept.delete(kept.keys().next().value); } return q; };
 const mid = (a, b, k) => a + (b - a) * k, lim = (v, a, b) => Math.max(a, Math.min(b, v)), TAU = Math.PI * 2;
 /** اللوحة خلف المسرح: صورتان يذوب بينهما الانتقال، والكاميرا تقترب من المتكلم */
