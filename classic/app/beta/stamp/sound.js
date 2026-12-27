@@ -6,6 +6,5 @@ export default {
   held(snd) { snd.tone(660, 780, .16, 0, 'sine', .14); },
   broken(snd) { snd.air(2400, 900, .12, .02, .2); },
   miss(snd) { snd.tone(240, 190, .14, 0, 'triangle', .16); },
-  bell(snd) { snd.tone(1240, 1220, .5, 0, 'sine', .08); },
-  end(snd) { snd.win(); }
+  bell(snd) { snd.tone(1240, 1220, .5, 0, 'sine', .08); }
 };
