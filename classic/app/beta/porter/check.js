@@ -4,14 +4,14 @@ const dice = s => () => (s = s * 16807 % 2147483647) / 2147483647;
 export default async ok => {
   ok(LADDER.every((a, i) => !i || ['carts', 'n', 'ms'].filter(k => a[k] !== LADDER[i - 1][k]).length === 1), 'درجة تغيّر أكثر من عامل'); ok(LADDER[0].n === 7 && LADDER[0].ms === 1600 && LADDER.at(-1).carts === 4, 'سلم الصعوبة');
   for (let lv = 1; lv <= rules.max; lv++) {
-    const rnd = dice(lv * 977 + 5), N = 1500, bad = {}, still = Array(LADDER[lv - 1].carts).fill(0), miss = k => { bad[k] = (bad[k] || 0) + 1; }; let same = 0, was = -1;
+    const rnd = dice(lv * 977 + 5), N = 1e4, bad = {}, still = Array(LADDER[lv - 1].carts).fill(0), miss = k => { bad[k] = (bad[k] || 0) + 1; }; let same = 0, was = -1;
     for (let q = 0; q < N; q++) {
       const d = deal(lv, rnd), old = d.things.filter(k => !d.answer.includes(k)); if (d.to.length !== d.n || d.n !== LADDER[lv - 1].n) miss('العدد'); if (new Set(d.things).size !== d.n) miss('غرض مكرر');
-      const quiet = d.last.indexOf(Math.min(...d.last)); if (age(d, quiet) < 4) miss('لا عربة قديمة'); if (d.answer.every(k => d.things.slice(-d.carts).includes(k))) miss('الجواب آخر الأغراض');
+      const quiet = d.last.indexOf(Math.min(...d.last)); if (age(d, quiet) < 4) miss('لا عربة قديمة'); if (d.carts !== LADDER[lv - 1].carts || d.ms !== LADDER[lv - 1].ms) miss('الدرجة'); if (d.answer.every(k => d.things.slice(-d.carts).includes(k))) miss('الجواب آخر الأغراض');
       if (d.answer.some((k, c) => d.things[d.to.lastIndexOf(c)] !== k)) miss('الجواب'); if (d.tray.length !== 6 || new Set(d.tray).size !== 6 || d.answer.some(k => !d.tray.includes(k)) || d.tray.some(k => !d.answer.includes(k) && !old.includes(k))) miss('الصينية');
       still[quiet]++; if (quiet === was) same++; was = quiet;
     }
-    ok(!Object.keys(bad).length, `المستوى ${lv}: ${JSON.stringify(bad)}`); const f = 1 / still.length; ok(still.every(n => Math.abs(n / N - f) < .06), `المستوى ${lv}: العربة القديمة تميل إلى مكان ${still}`); ok(Math.abs(same / N - f) < .06, `المستوى ${lv}: مكانها يُعرف من الجولة السابقة`);
+    ok(!Object.keys(bad).length, `المستوى ${lv}: ${JSON.stringify(bad)}`); const f = 1 / still.length; ok(still.every(n => Math.abs(n / N - f) < .03), `المستوى ${lv}: العربة القديمة تميل إلى مكان ${still}`); ok(Math.abs(same / N - f) < .03, `المستوى ${lv}: مكانها يُعرف من الجولة السابقة`);
   }
   ok(JSON.stringify(deal(9, dice(42))) === JSON.stringify(deal(9, dice(42))), 'البذرة نفسها أعطت جولة أخرى');
   /* the hand: places swap, nothing is told before the rope, and the rope waits for every cart */

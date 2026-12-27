@@ -25,16 +25,16 @@ export default {
   id: 'porter', mode: 'run', max: LADDER.length, run: { rounds: 10 }, sayY: 92, trial: false,
   create(_, api) {
     const { run, rnd, emit } = api, trial = this.trial;
-    let d, phase, t, i, put, hand, rope, pull, ok, back;
+    let d, phase, t, i, put, hand, rope, pull, ok, back, lesson = !!api.first;
     function next() { d = deal(run.lv, rnd); phase = 'wait'; t = 0; i = -1; put = Array(d.carts).fill(null); hand = back = null; rope = 0; pull = null; ok = null; api.hud(''); emit('fresh'); api.wake(); }
     next();
     const X = c => cartX(c, d.carts), full = () => put.every(v => v !== null), slotOf = k => d.tray.indexOf(k);
     const over = (x, y) => { let b = -1, m = d.carts === 4 ? 56 : 70; if (y < 250 || y > 500) return b; for (let c = 0; c < d.carts; c++) { const q = Math.abs(x - X(c)); if (q < m) { m = q; b = c; } } return b; };
-    function deliver() { phase = 'end'; t = 0; ok = put.map((k, c) => k === d.answer[c]); const all = ok.every(Boolean); emit('open', { all }); api.later(700, () => { const over = run.mark(all); if (!all && trial) emit('late', { ages: ok.flatMap((v, c) => v ? [] : [age(d, c)]) }); if (!over) api.later(all ? 1500 : 3600, next); }); }
+    function deliver() { phase = 'end'; t = 0; lesson = false; ok = put.map((k, c) => k === d.answer[c]); const all = ok.every(Boolean); emit('open', { all }); api.later(700, () => { const over = run.mark(all); if (!all && trial) emit('late', { ages: ok.flatMap((v, c) => v ? [] : [age(d, c)]) }); if (!over) api.later(all ? 1500 : 3600, next); }); }
     return {
       /* what the look may see */
       get d() { return d; }, get phase() { return phase; }, get t() { return t; }, get i() { return i; }, get put() { return put; }, get hand() { return hand; }, get back() { return back; }, get rope() { return rope; }, get ok() { return ok; }, get ready() { return phase === 'ask' && full(); }, get over() { return hand ? over(hand.x, hand.y) : -1; }, X, age: c => age(d, c), trial,
-      idle: true,
+      /** the first round of all: a finger shows how, until the rope is pulled once */ get lesson() { return lesson && phase === 'ask' && !hand && !pull && t > .8; }, idle: true,
       probe() { if (phase !== 'ask' || hand || pull) return null; const c = put.findIndex((k, c) => k !== d.answer[c]); if (c >= 0) { const [x, y] = SLOT(slotOf(d.answer[c])); return { drag: [[x, y], [X(c), CART_Y + 26]] }; } return { drag: [ROPE, [ROPE[0], ROPE[1] + 90]] }; },
       down(x, y) {
         if (phase !== 'ask' || hand) return;

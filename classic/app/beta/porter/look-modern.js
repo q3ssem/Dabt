@@ -5,7 +5,7 @@ import { put, pic, text, place, line, rr, wash, disc, shade, tick, lifted, arrow
 import { art, board } from '../../engines/hand/1.js';
 import { props, thing, piece } from '../../engines/props/1.js';
 import { SLOT, ROPE, PULL, CART_Y } from './rules.js';
-await art(); await props('things', 'tile', 'paper', 'brass');
+await art(); await props('things', 'paper', 'shelf');
 const WOOD = '#a06a3c', BRASS = '#d0963c', STRAW = '#d9b45e', TEAL = '#4f8a86', wheel = (g, x, y, r) => { disc(g, x, y, r, r, '#7a4a2a', 2.6); disc(g, x, y, r * .68, r * .68, '#c89a62', 2); g.beginPath(); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 4 + .2; g.moveTo(x - Math.cos(a) * r * .66, y - Math.sin(a) * r * .66); g.lineTo(x + Math.cos(a) * r * .66, y + Math.sin(a) * r * .66); } line(g, 2.4, '#5a3420'); disc(g, x, y, r * .2, r * .2, BRASS, 1.6); };
 const shapeOf = (g, f, c, x, y, w, h) => { g.beginPath(); f(); g.fillStyle = wash(g, c, x, y, w, h); g.fill(); line(g, 2.6); };
 /* four carts, each known by its outline: a slatted box on two wheels, a round tub on one, a deep woven basket on runners, a low bed under two posts */
@@ -43,14 +43,16 @@ export default (api, W) => {
         if (phase === 'ask' && W.put[c]) item(g, W.put[c], x, rest(c) - S() * .5, S());
       }
       if (phase === 'ask' || phase === 'end') {
-        const a = phase === 'ask' ? clamp(t / .25, 0, 1) : 1; g.save(); g.globalAlpha = a; piece(g, 'paper', 180, 662, 330, 218);
-        d.tray.forEach((n, i) => { const [x, y] = SLOT(i), out = W.put.includes(n) || W.hand?.k === n || W.back?.k === n; piece(g, 'tile', x, y, 92, 90); item(g, n, x, y, 74, 0, out ? .16 : 1); });
+        const a = phase === 'ask' ? clamp(t / .25, 0, 1) : 1; g.save(); g.globalAlpha = a; piece(g, 'paper', 180, 662, 330, 222); for (const y of [656, 756]) piece(g, 'shelf', 180, y, 304, 15);
+        d.tray.forEach((n, i) => { const [x, y] = SLOT(i), out = W.put.includes(n) || W.hand?.k === n || W.back?.k === n; item(g, n, x, y, 78, 0, out ? .16 : 1); });
         /* the rope of delivery: a bell-pull that waits for every cart */
         const y = ROPE[1] + W.rope * PULL, on = W.ready || phase === 'end'; g.globalAlpha = a * (on ? 1 : .5); g.beginPath(); g.moveTo(ROPE[0], 500); g.lineTo(ROPE[0], y - 26); line(g, 9, INK); line(g, 5, '#d8b276'); disc(g, ROPE[0], 500, 11, 9, BRASS, 2.4); g.beginPath(); g.moveTo(ROPE[0] - 9, y - 28); g.lineTo(ROPE[0] + 9, y - 28); g.lineTo(ROPE[0] + 21, y + 26); g.quadraticCurveTo(ROPE[0], y + 36, ROPE[0] - 21, y + 26); g.closePath(); g.fillStyle = wash(g, '#b5472f', ROPE[0] - 21, y - 28, 42, 60); g.fill(); line(g, 2.6); if (phase === 'ask') { text(g, api.word('pull'), ROPE[0], y + 8, 16, '#fff8e4', { edge: 3 }); if (on) arrow(g, ROPE[0], y + 56 + (api.calm ? 0 : Math.sin(now / 260) * 4), Math.PI / 2, 12); } g.restore();
       }
       P.light(g, now);
-      if (phase === 'end' && t > .6) W.ok.forEach((v, c) => { const x = W.X(c); if (v) { tick(g, x, 258, 14, true); return; } item(g, W.put[c], x, 254, 50, 0, .9); tick(g, x + 22, 276, 9, false); if (W.trial) { board(g, x, 496, d.carts === 4 ? 100 : 124, 40, '#8a3d2c'); text(g, api.word('age', W.age(c)), x, 496, d.carts === 4 ? 14 : 16, '#fff8e4', { hold: 1 }); } });
+      if (phase === 'end' && t > .6) W.ok.forEach((v, c) => { const x = W.X(c); if (v) { tick(g, x, 258, 14, true); return; } item(g, W.put[c], x, 254, 50, 0, .9); tick(g, x + 22, 276, 9, false); if (W.trial) { board(g, x, 496, d.carts === 4 ? 100 : 124, 40, '#8a3d2c'); text(g, api.word('age', W.age(c)), x, 496, 16, '#fff8e4', { hold: 1 }); } });
       const b = W.back; if (b) { const q = ease(clamp(b.t, 0, 1)); item(g, b.k, mix(b.x, b.tx, q), mix(b.y, b.ty, q), 76); }
+      if (W.lesson) { /* a finger goes from the shelf to a cart that waits, or down the rope when all are full. It carries nothing, so it tells nothing */
+        const c = W.put.indexOf(null), [a, e] = c >= 0 ? [[180, 640], [W.X(c), rest(c)]] : [[ROPE[0], ROPE[1]], [ROPE[0], ROPE[1] + PULL + 14]], q = api.calm ? .5 : (now / 1900) % 1, m = ease(clamp((q - .15) / .6, 0, 1)), o = api.calm ? 1 : Math.min(1, q * 8, (1 - q) * 6), X = mix(a[0], e[0], m), Y = mix(a[1], e[1], m); g.save(); g.globalAlpha = o; g.beginPath(); g.moveTo(...a); g.lineTo(X, Y); g.setLineDash([3, 11]); line(g, 5, '#fff3c8'); g.setLineDash([]); disc(g, X, Y, 19, 19, '#fff3c8', 3); g.restore(); }
       const h = W.hand; if (h) lifted(g, h, () => item(g, h.k, h.x, h.y, 86)); bits.draw(g, dt);
     }
   };
