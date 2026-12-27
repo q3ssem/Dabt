@@ -2,10 +2,12 @@
 <script type="module">
 import { icon, band, S } from '../engines/paint/1/icon.js';
 import { sky, sea, hills, lighthouse, boat } from '../engines/paint/1/scene.js';
-import { night } from '../engines/paint/1/core.js';
+import { night } from '../engines/paint/1/core.js'; import { INK, rr, line } from '../engines/paint/1/kit.js';
 await Promise.all(['400', '700'].map(w => document.fonts.load(w + ' 16px T', 'ا1')));
 const out = c => c.toDataURL('image/webp', .88), cv = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
-self.pictures = async (dir, n) => { document.documentElement.dataset.t = n ? 'night' : 'day'; const [ground, f] = (await import(`../${dir}/icon.js`)).default, c = cv(280, 220); icon(c, ground, (g, n) => f(g, n, S), n); return out(c); };
+/** a whole painted scene (games/<id>/scene.webp by day, scene-n.webp by night, 132 to 100): only the round corners, the shadow and a quiet frame are added. No veil over the night: its light is in the painting */
+const scene = async (dir, n) => { const p = new Image(); p.src = `../${dir}/scene${n ? '-n' : ''}.webp`; try { await p.decode(); } catch { return null; } const c = cv(280, 220), g = c.getContext('2d'); g.setTransform(2, 0, 0, 2, 140, 110); rr(g, -65, -46, 132, 100, 20); g.fillStyle = 'rgba(28,14,10,.28)'; g.fill(); g.save(); rr(g, -66, -50, 132, 100, 20); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(p, -66, -50, 132, 100); g.restore(); rr(g, -66, -50, 132, 100, 20); line(g, n ? 2 : 2.6, n ? '#a88a58' : INK); return c; };
+self.pictures = async (dir, n) => { const s = await scene(dir, n); if (s) return out(s); document.documentElement.dataset.t = n ? 'night' : 'day'; const [ground, f] = (await import(`../${dir}/icon.js`)).default, c = cv(280, 220); icon(c, ground, (g, n) => f(g, n, S), n); return out(c); };
 const wall = {}; // the workshop hangs small pictures of its own games
 for (const id of ['sculpt', 'matrix', 'symspan', 'fold', 'conf', 'curator']) try { wall[id] = (await import(`../games/${id}/icon.js`)).default; } catch {}
 self.strip = (w, n, W = 1200, H = 260) => { document.documentElement.dataset.t = n ? 'night' : 'day'; const c = cv(W, H); band(c, w, n, wall); return out(c); };
