@@ -1,6 +1,6 @@
 // The old quay, seen from the side. A trial of the way a stage goes, not a page of the story.
 // The painting is one long picture, cut by lab/curse/quay_cut.py into what is near, its door, and what is far, which passes slower. One point here is 2.5 of its pixels, and the lines below are read off it: a lane, and behind it a low jetty (1), a tower (2) and a terrace (3), to whose tops she climbs
-import { walkTo, loadHero, side, STRIDE, LEG, SHAPE } from '../crew/crew.js';
+import { loadLife, clouds, gulls, flag } from '../life/life.js'; import { walkTo, loadHero, side, STRIDE, LEG, SHAPE } from '../crew/crew.js';
 const IMG = {}, get = n => IMG[n] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => { IMG[n] = i; ok(i); }; i.onerror = () => { delete IMG[n]; no(Error(n)); }; i.src = new URL(`./art/${n}.webp`, import.meta.url).href; });
 const DUO = { r: 0, n: 1 }, W = 1843, FLOOR = 600, BACK = 44, INK = '#3a2414', JETTY = { x0: 236, x1: 455, h: 55 }, TOWER = { x0: 621, x1: 897, h: 145 }, TERRACE = { x0: 1188, x1: 1831, h: 143 }, LX = 690, RX = 1275, GX = 1631, DESK = 1042;
 const top = b => FLOOR - b.h, mid = b => top(b) - 20, deck = b => [b.x0 + 10, top(b) - 6, b.x1 - 10, top(b) - 6, b.x1 - 10, top(b) - BACK + 14, b.x0 + 10, top(b) - BACK + 14], at = (b, x, y) => x > b.x0 - 2 && x < b.x1 + 2 && y < top(b) + 4;
@@ -9,7 +9,7 @@ const person = (g, api, o, n) => { g.save(); g.translate(o.x, o.y); g.scale(o.fa
 const far = (g, api, X, w, t) => { const i = IMG.far, k = .4, iw = i.width * k, ih = i.height * k, y = 600 - 1038 * k, x0 = api.cam * .8; for (let j = Math.floor((X - x0) / iw); j * iw + x0 < X + w; j++) { g.save(); g.translate(x0 + j * iw + (j & 1 ? iw : 0), y); g.scale(j & 1 ? -1 : 1, 1); g.drawImage(i, 0, 0, iw + .6, ih); g.restore(); }
   g.strokeStyle = '#fff'; g.lineCap = 'round'; for (let n = 0; n < 34; n++) { const v = (n * .618) % 1, y = 484 + v * 100, p = .5 + v * .35, x = X + ((n * 171 - api.cam * p + t * (5 + v * 9)) % (w + 120) + w + 120) % (w + 120) - 60; g.globalAlpha = Math.max(0, Math.sin(t * (.7 + v) + n * 1.9)) * .5; g.lineWidth = .8 + v; g.beginPath(); g.moveTo(x - 9 - v * 12, y); g.quadraticCurveTo(x, y - 2 - v * 2, x + 9 + v * 12, y); g.stroke(); } g.globalAlpha = 1; };
 export default {
-  load: () => Promise.all([loadHero(['riwaa', 'nabdh']), ...['far', 'near', 'gate', 'boat', 'rungs', 'rope', 'arm', 'net', 'idle', 'works', 'crank'].map(n => IMG[n] instanceof Image ? IMG[n] : get(n))]),
+  load: () => Promise.all([loadHero(['riwaa', 'nabdh']), loadLife(), ...['far', 'near', 'gate', 'boat', 'rungs', 'rope', 'arm', 'net', 'idle', 'works', 'crank'].map(n => IMG[n] instanceof Image ? IMG[n] : get(n))]),
   name: 'الرصيف القديم', w: W, side, run: false, lead: 16, show: [222, 782], from: [150, 634], mate: [92, 628], stride: [STRIDE.riwaa, STRIDE.nabdh], leg: [LEG.riwaa, LEG.nabdh], shape: [SHAPE.riwaa, SHAPE.nabdh], gaze: GX, size: () => .92,
   land: [[14, 612, W - 14, 612, W - 14, 656, 14, 656], deck(JETTY), deck(TOWER), deck(TERRACE)], region: (x, y) => at(JETTY, x, y) ? 1 : at(TOWER, x, y) ? 2 : at(TERRACE, x, y) ? 3 : 0,
   links: [
@@ -28,13 +28,14 @@ export default {
   ],
   draw(g, api) {
     const n = api.night, s = api.state.s, t = api.calm ? 0 : api.t; api.open = (api.open ?? (s.done ? 1 : 0)) + ((s.done ? 1 : 0) - (api.open ?? 0)) * .022; const o = api.open, X = api.cam - 40, w = api.wide + 80, on = (a, b) => b > X && a < X + w;
-    g.fillStyle = '#75c8fe'; g.fillRect(X, -600, w, 790); far(g, api, X, w, t);
+    g.fillStyle = '#75c8fe'; g.fillRect(X, -600, w, 790); far(g, api, X, w, t); clouds(g, X, w, api.cam, t, [236, 330]); gulls(g, X, w, api.cam, t, [240, 420]);
     if (on(420, 580)) { g.save(); g.translate(506, 516 + Math.sin(t * 1.1) * 1.6); g.rotate(Math.sin(t * .8) * .02); const b = IMG.boat; g.fillStyle = 'rgba(8,50,66,.4)'; g.beginPath(); g.ellipse(2, 32, 62, 7, 0, 0, 7); g.fill(); g.drawImage(b, -62, -40, 124, 124 * b.height / b.width); g.restore(); }
     g.fillStyle = '#93d3fb'; g.save(); g.drawImage(IMG.near, 0, 184.8, W + .2, 576); if (on(GX - 50, GX + 50)) { g.translate(GX - 38.5, 0); g.scale(1 - o * .8, 1); g.drawImage(IMG.gate, 0, 300, 76.8, 121.6); } g.restore();
     // the ladder and the rope go on above the wall by the height of a body: so the hands have something to hold up to the last step
     const c = top(TERRACE); g.drawImage(IMG.rungs, LX - 21, 262, 42, 350); g.save(); g.translate(RX + 68, 0); g.scale(-1, 1); g.drawImage(IMG.arm, -10, c - 200, 92, 176); g.restore(); g.drawImage(IMG.rope, RX - 11, c - 186, 22, 604 - c + 186);
     // the machine, and the chain from it to the door
     const M = IMG[s.seen['put-crank'] || s.done ? 'works' : 'idle'], mw = 84, mh = mw * M.height / M.width; g.fillStyle = 'rgba(60,30,12,.3)'; g.beginPath(); g.ellipse(DESK, 612, 50, 5, 0, 0, 7); g.fill(); g.drawImage(M, DESK - mw / 2, 614 - mh, mw, mh);
+    flag(g, TOWER.x1 - 17, mid(TOWER) - 12, t);
     // what lies on the tower
     if (on(740, 860)) { const y = mid(TOWER) - 10; if (!s.seen.net) g.drawImage(IMG.net, 758, y - 26, 68, 27); const cx = 790, cy = y - 4; if (s.seen.net && !s.seen['got-crank']) { g.fillStyle = 'rgba(60,30,12,.3)'; g.beginPath(); g.ellipse(cx, cy + 7, 17, 3, 0, 0, 7); g.fill(); g.drawImage(IMG.crank, cx - 18, cy - 13, 36, 22); } else if (!s.seen.net && !api.calm) { g.save(); g.translate(786, y - 10); g.globalAlpha = Math.max(0, Math.sin(api.t * 1.8)) ** 6; g.fillStyle = '#fffbe0'; g.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 3 : 15, q = i * Math.PI / 4; g.lineTo(Math.sin(q) * r, -Math.cos(q) * r); } g.fill(); g.restore(); } }
     if (api.ring) { const r = api.ring; g.globalAlpha = 1 - r.t; g.strokeStyle = '#fff6da'; g.lineWidth = 3.4; g.beginPath(); g.ellipse(r.x, r.y, 13 + r.t * 24, 5 + r.t * 9, 0, 0, 7); g.stroke(); g.globalAlpha = 1; }
