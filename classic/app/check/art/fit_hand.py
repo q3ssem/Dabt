@@ -24,6 +24,6 @@ for g, q, parts in (('guard', 80, {'booth': (300, 538), 'bar': (960, 68), 'stand
                     ('hood', 80, {'wall': (400, 600), **{f'roof_{i}': (480, 195) for i in (1, 2, 3)}, **{f'window_{i}': (180, 180) for i in (1, 2, 3)}, **{f'awning_{i}': (390, 120) for i in (1, 2, 3)}, **{f'door_{i}': (168, 233) for i in (1, 2, 3)}, **{f'pot_{i}': (130, 176) for i in (1, 2, 3)}}),
                     ('mot', 78, {'boat': (315, 360), 'boat_lit': (315, 360)}), ('code', 80, {'ring': (300, 345), 'glass': (200, 200)}),
                     ('rover', 78, {'ship': (238, 294), 'rock': (224, 224), 'isle': (224, 224), 'dock': (238, 294), 'buoy': (153, 180), 'card': (196, 210), 'sign_forward': (130, 130), 'sign_right': (130, 130), 'sign_repeat': (130, 130)}),
-                    ('juggle', 80, {'balloon': (368, 512), 'label': (180, 180), 'cloud_1': None, 'cloud_2': None}), ('piano', 80, {'key': (152, 760), 'key_black': (92, 416), 'felt': (1170, 72)})):
+                    ('juggle', 80, {'balloon': (368, 512), 'label': (180, 180), 'cloud_1': None, 'cloud_2': None})):
     save('bg_' + g, f'games/{g}/art/bg.webp', q=q)
     for n, s in parts.items(): save(f'{g}_{n}', f'games/{g}/art/{n}.webp', s)
