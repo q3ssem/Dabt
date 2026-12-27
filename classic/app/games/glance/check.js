@@ -1,3 +1,4 @@
 // Played without a screen: right answers are always counted right, the round ends, and a wild hand breaks nothing.
-import rules from './rules.js'; import text from './text.js'; import { rounds } from '../../check/play.js';
-export default ok => rounds(rules, ok, { text });
+import rules from './rules.js'; import text from './text.js'; import { rounds, hold } from '../../check/play.js';
+/** at every level, on screens of 60 and 120 frames whose frames come a little early or late, all the shapes of a round are shown for the same number of frames */
+export default ok => { for (const hz of [60, 120]) for (let lv = 1; lv <= rules.max; lv++) { const { W } = hold(rules, { lv, text }), seen = [], lit = []; let was = 0, s = lv * 97 + hz; for (let n = 1; n < 4000 && W.phase !== 'tap'; n++) { s = s * 16807 % 2147483647; const at = n / hz + (s / 2147483647 - .5) * .003; W.step(at - was); was = at; if (W.cur >= 0) seen[W.cur] = (seen[W.cur] || 0) + 1; if (W.mask >= 0) lit[W.mask] = 1; } ok(seen.length === W.fl.length && new Set(seen).size === 1 && seen[0] >= hz / 30 && lit.length === seen.length, `المستوى ${lv} على ${hz}: إطارات الأشكال ${seen}`); } return rounds(rules, ok, { text }); };
