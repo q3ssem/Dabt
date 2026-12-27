@@ -1,7 +1,7 @@
 // A sliding tile wall. Whole rows and columns wrap around; rebuild the small pattern above.
 // The painted board: its motion lives here beside its drawing; what is right or possible is asked of the rules.
 import { ease, settle } from '../../engines/coast/1/motion.js'; import { scenery } from '../../engines/coast/1/scenery.js'; import { fit } from '../../engines/coast/1/mini.js';
-import { W, H, shift } from './rules.js'; import { PARTS } from './parts.js'; import { slab } from '../../engines/coast/1/slab.js';
+import { W, H, shift } from './rules.js'; import ways from './ways.js'; import { PARTS } from './parts.js'; import { slab } from '../../engines/coast/1/slab.js';
 const C = 72, X = 35, Y = 238;
 /** a stage's small picture in the list: its real layout, never a stock drawing */
 function mini(g, S, n) { fit(g, 5, 6); [...S.goal].forEach((v, p) => { g.fillStyle = ['#2560a8', '#c9522f', '#1f7f74', '#e8a82f', '#70308c'][v]; g.fillRect(p % 5 + .04, (p / 5 | 0) + .04, .92, .92); g.fillStyle = '#fbf0d6'; g.beginPath(); const x = p % 5 + .5, y = (p / 5 | 0) + .5, r = [.3, .22, .26, .2, .24][v]; g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.fill(); }); }
@@ -10,7 +10,7 @@ export default {
   ...scenery({ parts: PARTS, board: (g, n) => slab(g, +n, X, Y, C, W, H) }),
   mini,
   create(b, st, api) {
-    let big = false, bigAt = 0, m, log, drag, snap, glow, last, shine = 0, sand = null, fits = null; const goal = [...st.goal].map(Number), start = () => { m = [...st.start].map(Number); log = []; drag = snap = glow = null; shine = 0; fits = m.map((v, i) => v === goal[i]); }; start(); const sol = st.sol.map(([c, i, k]) => [c, i, k > (c ? H : W) / 2 ? k - (c ? H : W) : k]);
+    let big = false, bigAt = 0, m, log, drag, snap, glow, last, shine = 0, sand = null, fits = null; const goal = [...st.goal].map(Number), start = () => { m = [...st.start].map(Number); log = []; drag = snap = glow = null; shine = 0; fits = m.map((v, i) => v === goal[i]); }; start(); const near = ([c, i, k]) => [c, i, k > (c ? H : W) / 2 ? k - (c ? H : W) : k], sol = st.sol.map(near);
     const won = () => m.every((v, i) => v === goal[i]);
     function go(col, i, k, from) { const n = col ? H : W; k = ((k % n) + n) % n; if (k > n / 2) k -= n; if (k) { m = shift(m, col, i, k); log.push([col ? 1 : 0, i, k]); api.snd.slab(); api.buzz(8); } const now = performance.now(); snap = { col, i, off: from - k * C, t: now }; const was = fits; fits = m.map((v, i) => v === goal[i]); if (k) for (let j = 0; j < n; j++) { const p = col ? j * W + i : i * W + j; if (fits[p] && !was[p]) snap.lit = (snap.lit || []).concat(p); } api.moves(log.length); if (won()) { shine = now + 420; api.win(1300); if (!api.calm) [0, 2, 4, 5].forEach((v, j) => setTimeout(() => shine && api.snd.chime(v, .7), 430 + j * 110)); } b.wake(); }
     // the wall resists between notches and falls into each one
@@ -21,7 +21,7 @@ export default {
       move(x, y) { if (!drag) return; const u = x - drag.x, v = y - drag.y; if (drag.col === undefined) { if (Math.max(Math.abs(u), Math.abs(v)) < 9) return; drag.col = Math.abs(v) > Math.abs(u); sand = api.snd.hum(360, .8); } const now = performance.now(), off = drag.col ? v : u, dt = Math.max(4, now - drag.t); drag.v += ((off - drag.off) / dt - drag.v) * .4; drag.t = now; drag.off = off; sand?.set(Math.min(.34, Math.abs(drag.v) * .32), 300 + Math.min(500, Math.abs(drag.v) * 260)); const s = Math.round(drag.off / C); if (s !== last) { last = s; api.snd.tap(Math.abs(s) + 1, .8); api.buzz(4); } },
       up() { sand?.stop(); sand = null; if (drag && drag.col !== undefined) { const still = performance.now() - drag.t > 70, s = Math.round(drag.off / C), push = still ? 0 : drag.v * 85, k = Math.max(s - 1, Math.min(s + 1, Math.round((drag.off + push) / C))); go(drag.col, drag.col ? drag.c : drag.r, k, notch(drag.off)); } drag = null; },
       undo() { if (log.length) { const [c, i, k] = log.pop(); m = shift(m, c, i, -k); snap = { col: c, i, off: k * C, t: performance.now() }; fits = m.map((v, i) => v === goal[i]); api.snd.slab(); api.moves(log.length); } },
-      hint() { const on = log.length < sol.length && log.every((v, i) => v.every((q, j) => q === sol[i][j])); if (!on) { api.say(api.word('lost')); api.flash('undo'); return; } glow = { s: sol[log.length], t: performance.now() }; api.say(api.word('pull', glow.s[0], Math.abs(glow.s[2]))); b.wake(); },
+      hint() { const next = ways[st.start][m.join('')]; /* the wall is asked, not the order of the pulls */ if (!next) { api.say(api.word('lost')); api.flash('undo'); return; } glow = { s: near(next), t: performance.now() }; api.say(api.word('pull', glow.s[0], Math.abs(glow.s[2]))); b.wake(); },
       solution: () => sol.map(([c, i, k]) => () => go(!!c, i, k, 0)), pace: 760,
       teach() { const [c, i, k] = sol[0], x = c ? X + (i + .5) * C : 215 - k * C / 2, y = c ? Y + H * C / 2 - k * C / 2 : Y + (i + .5) * C; return [[x, y], [c ? x : x + k * C, c ? y + k * C : y]]; }, 
       draw(g, now) {

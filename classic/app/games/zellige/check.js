@@ -1,3 +1,7 @@
 // The kept answer of every stage rebuilds the pattern in the stated number of moves.
-import { shift } from './rules.js'; import stages from './stages.js'; import text from './text.js';
-export default ok => { stages.forEach((s, i) => { let m = [...s.start]; for (const [c, k, d] of s.sol) m = shift(m, c, k, d); ok(m.join('') === s.goal && s.sol.length === s.par, `المرحلة ${i + 1}: الحل المكتوب`); }); ok(stages.length === 12 && text.names.length === 12, 'اثنتا عشرة مرحلة بأسمائها'); };
+import { shift } from './rules.js'; import stages from './stages.js'; import text from './text.js'; import ways from './ways.js';
+/** a hint is right from every wall on a shortest way: the stored pulls in any order that comes to the same wall are known too, and following the hints always ends in the pattern, never later than par */
+function hints(ok) { stages.forEach((s, i) => { const at = ways[s.start], go = w => { const v = at[w]; return v && shift([...w], ...v).join(''); }, left = w => { let n = 0; for (; w && w !== s.goal && n <= s.par; n++) w = go(w); return w === s.goal ? n : 99; };
+  ok(left(s.start) === s.par, `المرحلة ${i + 1}: التلميح من البداية لا يصل بالأقل`); ok(Object.keys(at).every(w => left(w) <= s.par), `المرحلة ${i + 1}: تلميح لا يصل`);
+  let w = s.start; s.sol.forEach((v, k) => { ok(left(w) === s.par - k, `المرحلة ${i + 1}: السحبة ${k + 1}`); const q = s.sol[k + 1]; if (q && q[0] === v[0] && q[1] !== v[1]) ok(left(shift([...w], ...q).join('')) === s.par - k - 1, `المرحلة ${i + 1}: السحبتان ${k + 1} و${k + 2} بترتيب آخر`); w = shift([...w], ...v).join(''); }); }); }
+export default ok => { hints(ok); stages.forEach((s, i) => { let m = [...s.start]; for (const [c, k, d] of s.sol) m = shift(m, c, k, d); ok(m.join('') === s.goal && s.sol.length === s.par, `المرحلة ${i + 1}: الحل المكتوب`); }); ok(stages.length === 12 && text.names.length === 12, 'اثنتا عشرة مرحلة بأسمائها'); };
