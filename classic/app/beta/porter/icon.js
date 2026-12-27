@@ -1,0 +1,4 @@
+// A stand-in picture for the front page: a cart, a load above it.
+const A = {}; await Promise.all([['shell', 'thing_shell']].map(async ([n, u]) => { const i = new Image(); i.src = new URL(`../../engines/props/1/${u}.webp`, import.meta.url).href; await i.decode(); A[n] = i; }));
+import { line, disc, wash } from '../../engines/paint/1/play.js';
+export default ['street', (g, n, S) => S(g, 0, 6, 1, g => { g.drawImage(A.shell, -25, -48, 50, 50); g.beginPath(); g.moveTo(-42, -4); g.lineTo(42, -4); g.lineTo(37, 28); g.lineTo(-37, 28); g.closePath(); g.fillStyle = wash(g, '#a06a3c', -42, -4, 84, 32); g.fill(); line(g, 2.6); g.beginPath(); g.moveTo(-40, 11); g.lineTo(40, 11); line(g, 2); for (const x of [-22, 22]) { disc(g, x, 34, 13, 13, '#7a4a2a', 2.4); disc(g, x, 34, 5, 5, '#d0963c', 1.6); } }, .06)];
