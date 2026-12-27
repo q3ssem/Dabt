@@ -14,14 +14,14 @@ function leave() { if (R && !over && n0) door.measure('quit', { at: ix, moves: n
 
 /* ---------- the list of stages ---------- */
 function list() {
-  leave(); pickTheme(); if (G.home) { /* a journey: its map stands where the list of stages would be */ map = true; over = false; $('home').hidden = true; $('play').hidden = false; $('win').hidden = $('help').hidden = true; $('sc').className = X.id; $('ttl').textContent = X.name; $('mv').textContent = X.brief || `أنجزت ${count()} من ${STAGES.length}`; R = G.home({ D, put, play, stages: STAGES, word }); door.busy(); return fit(); }
+  leave(); pickTheme(); if (G.home) { /* a journey: its map stands where the list of stages would be */ map = true; $('out').setAttribute('aria-label', 'رجوع إلى الألعاب'); over = false; $('home').hidden = true; $('play').hidden = false; $('win').hidden = $('help').hidden = true; $('sc').className = X.id; $('ttl').textContent = X.name; $('mv').textContent = X.brief || `أنجزت ${count()} من ${STAGES.length}`; R = G.home({ D, put, play, stages: STAGES, word }); door.busy(); return fit(); }
   const mid = D.mid?.i; $('play').hidden = true; $('home').hidden = false;
   $('home').innerHTML = `<header class="top" style="background-image:url(${door.url(`art/cover${night() ? '-n' : ''}.webp`)})"><div class="r"><button class="ic" id="bk" aria-label="رجوع إلى الألعاب">${back}</button><button class="ic" id="th" aria-label="${night() ? 'نهاري' : 'ليلي'}">${key(night() ? 'sun' : 'moon', '')}</button></div><h1>${X.name}</h1><p>${X.goal}. أنجزت ${count()} من ${STAGES.length}</p></header><main><div class="list">${STAGES.map((s, i) => `<button data-i="${i}" class="${D.done[i] ? 'ok' : ''}${mid === i ? ' cur' : ''}">${icon(s.mark)}<span>${X.names[i]}</span><small>${mid === i ? 'أكمل اللعب' : D.done[i] ? `✓ ${D.done[i]} ${X.unit}` : i + 1}</small></button>`).join('')}</div></main>`;
   $('th').onclick = () => door.set('theme', night() ? 'light' : 'dark'); $('bk').onclick = () => { snd.tap(); door.exit(); }; $('home').querySelectorAll('[data-i]').forEach(b => { b.onclick = () => { list.y = scrollY; play(+b.dataset.i); }; }); scrollTo(0, list.y || 0);
 }
 /* ---------- one stage ---------- */
 function play(i) {
-  leave(); pickTheme(); map = false; ix = i; n0 = 0; over = false; $('home').hidden = true; $('home').textContent = ''; $('play').hidden = false; $('win').hidden = $('help').hidden = true; $('sc').className = X.id; $('ttl').textContent = `${i + 1}. ${X.names[i]}`; scrollTo(0, 0);
+  leave(); pickTheme(); map = false; $('out').setAttribute('aria-label', 'رجوع إلى المراحل'); ix = i; n0 = 0; over = false; $('home').hidden = true; $('home').textContent = ''; $('play').hidden = false; $('win').hidden = $('help').hidden = true; $('sc').className = X.id; $('ttl').textContent = `${i + 1}. ${X.names[i]}`; scrollTo(0, 0);
   const st = STAGES[i]; door.take({ stage: i }, 'modern'); t0 = performance.now();
   R = G.create(st, i, {
     word, rnd: door.rnd, mid: D.mid?.i === i ? structuredClone(D.mid.state) : null,
