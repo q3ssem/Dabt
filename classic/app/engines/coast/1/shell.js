@@ -23,13 +23,15 @@ function picker() {
 }
 /** some stages keep their name to themselves until they are done */
 const nameOf = (i, open) => X.hidden && !open ? X.hidden(i) : X.names[i];
+/** what was said is about the board as it was: when the board changes it goes at once, for the eye and for a screen reader */
+const hush = () => { clearTimeout(sayT); $('say').style.opacity = 0; $('say').textContent = ''; };
 /** what a puzzle may use */
 const api = {
   snd, buzz, rnd: door.rnd, get calm() { return still(); }, get night() { return night(); }, busy: () => busy || ended, word: (k, ...a) => typeof X[k] === 'function' ? X[k](...a) : X[k],
-  say(t, ms = 2800) { const e = $('say'); e.innerHTML = '<span></span>'; e.firstChild.textContent = t; e.style.opacity = 1; clearTimeout(sayT); sayT = setTimeout(() => e.style.opacity = 0, ms); },
+  say(t, ms = 2800) { const e = $('say'); e.innerHTML = '<span></span>'; e.firstChild.textContent = t; e.style.opacity = 1; clearTimeout(sayT); sayT = setTimeout(() => { e.style.opacity = 0; sayT = setTimeout(hush, 300); }, ms); },
   moves() { tally(); keep(); }, retool: tools,
   flash(n) { const e = find(`[data-tool=${n}]`); e?.classList.remove('flash'); void e?.offsetWidth; e?.classList.add('flash'); },
-  win(delay) { if (ended) return; ended = true; const id = run; clearTimeout(sayT); $('say').style.opacity = 0; setTimeout(() => { if (id === run) finish(); }, delay); },
+  win(delay) { if (ended) return; ended = true; const id = run; hush(); setTimeout(() => { if (id === run) finish(); }, delay); },
   pulse(g, x, y, r, t, col = '#ffd84f') { if (t > 2600) return false; const k = t % 650 / 650; g.strokeStyle = col; g.lineWidth = 4.5; g.globalAlpha = 1; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.globalAlpha = 1 - k; g.lineWidth = 3; g.beginPath(); g.arc(x, y, r + k * 15, 0, 7); g.stroke(); g.globalAlpha = 1; return true; },
   arrow(g, x, y, r, a, s = 1) { g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); g.globalAlpha = Math.max(0, a); g.fillStyle = '#ffd84f'; g.strokeStyle = '#4a2a10'; g.lineWidth = 2; g.lineJoin = 'round'; g.beginPath(); g.moveTo(0, -12); g.lineTo(11, 3); g.lineTo(4, 3); g.lineTo(4, 12); g.lineTo(-4, 12); g.lineTo(-4, 3); g.lineTo(-11, 3); g.closePath(); g.stroke(); g.fill(); g.restore(); }
 };
@@ -38,7 +40,7 @@ const num = (n, u = X.unit || 'نقلة') => { const f = FORMS[u]; return !f ? `
 // an unfinished stage waits for the player
 function keep() { if (!R || busy || shown || ended) return; if (R.moves()) D.half = { s: st, r: R.state() }; else if (D.half?.s === st) delete D.half; put(); }
 function tally() { if (R) $('cnt').textContent = R.count ? `${R.count()} من ${R.par} ${X.unit}` : `${num(R.moves())} · الأقل ${R.par}`; }
-const TOOLS = () => [{ k: 'undo', l: 'تراجع', f: () => { if (!busy && !ended) { R.undo(); b.wake(); } } }, { k: 'reset', l: 'إعادة', f: () => { if (!busy) { R.reset(); ended = shown = false; $('win').hidden = true; snd.shutter(); tally(); keep(); b.wake(); } } }, ...(R?.tool ? [{ k: 'own', i: R.tool.icon, l: R.tool.label, f: () => R.tool.run() }] : []), { k: 'hint', l: 'تلميح', f: () => { if (!busy && !ended) { b.teach(null); R.hint(); b.wake(); } } }, { k: 'sound', i: snd.mute ? 'mute' : 'sound', l: 'الصوت', f: () => { snd.setMute(!snd.mute); tools(); if (!snd.mute) snd.chime(2); } }];
+const TOOLS = () => [{ k: 'undo', l: 'تراجع', f: () => { if (!busy && !ended) { hush(); R.undo(); b.wake(); } } }, { k: 'reset', l: 'إعادة', f: () => { if (!busy) { hush(); R.reset(); ended = shown = false; $('win').hidden = true; snd.shutter(); tally(); keep(); b.wake(); } } }, ...(R?.tool ? [{ k: 'own', i: R.tool.icon, l: R.tool.label, f: () => R.tool.run() }] : []), { k: 'hint', l: 'تلميح', f: () => { if (!busy && !ended) { b.teach(null); R.hint(); b.wake(); } } }, { k: 'sound', i: snd.mute ? 'mute' : 'sound', l: 'الصوت', f: () => { snd.setMute(!snd.mute); tools(); if (!snd.mute) snd.chime(2); } }];
 function tools() { const t = TOOLS(), e = $('tools'); e.innerHTML = t.map(x => `<button data-tool="${x.k}" aria-label="${x.l}">${key(x.i || x.k, x.l)}</button>`).join(''); [...e.children].forEach((n, i) => n.onclick = () => { snd.wake(); t[i].f(); }); }
 async function solve() {
   if (busy) return; const id = run; R.reset(); ended = false; busy = shown = true; tally(); b.wake(); await wait(350);
@@ -51,7 +53,7 @@ function finish() {
 }
 async function play(i, again) {
   const from = again ? again.from : D.half?.s === i ? structuredClone(D.half.r) : null;
-  quit(); const id = ++run; st = i; R = null; $('home').hidden = true; $('play').hidden = false; $('play').classList.toggle('high', !!G.high); $('win').hidden = $('how').hidden = true; $('say').style.opacity = 0; title(); const key = G.packKey?.(STAGES[i], night()); $('wait').hidden = b.pack?.key === key;
+  quit(); const id = ++run; st = i; R = null; $('home').hidden = true; $('play').hidden = false; $('play').classList.toggle('high', !!G.high); $('win').hidden = $('how').hidden = true; hush(); title(); const key = G.packKey?.(STAGES[i], night()); $('wait').hidden = b.pack?.key === key;
   let pack = b.pack?.key === key ? b.pack : null; if (!pack) { try { const come = door.after(G.pack(STAGES[i], night())); door.busy(); pack = await come; pack.key = key; await document.fonts?.load('700 18px T', '١2'); } catch { if (id === run) $('wait').textContent = 'تعذّر تحميل الرسم. ارجع وحاول مرة أخرى.'; return; } if (id !== run) return; } $('wait').hidden = true;
   if (again?.carry) G.carry?.(again.carry); busy = ended = shown = false; door.take({ stage: i, from, carry: G.carry?.() }, 'modern'); t0 = performance.now(); R = G.create(b, STAGES[i], api); if (from) try { R.load(from); } catch { R.reset(); } tools(); tally(); b.open(pack, R); setTimeout(() => id === run && STAGES[i + 1] && G.warm?.(night(), STAGES[i + 1]), 1500); // the next stage's pictures come while this one is played
   // the first time a finger shows the gesture; later each new element is explained once, in one line
