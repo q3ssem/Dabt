@@ -1,4 +1,4 @@
-// The gate for every kind handed in here: node check.mjs <kind>. Boards must be legal, winnable, proved shortest, and wide enough to be thought about.
+// The gate for every kind handed in here: node check.mjs <kind>, or ../kinds/<kind>. Boards must be legal, winnable, proved shortest, and wide enough to be thought about.
 import { pathToFileURL } from 'node:url';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,7 +7,7 @@ const R = await load('rules.js'), B = (await load('boards.js')).default, LOW = 8
 let bad = 0; const ok = (y, t) => { if (!y) { bad++; console.log('  ✗', t); } };
 for (const f of ['fresh', 'moves', 'apply', 'won', 'key']) ok(typeof R[f] === 'function', `rules.js: ${f}`);
 if (bad) process.exit(1);
-ok(B.length >= 5, 'خمسة ألواح على الأقل');
+ok(B.length >= 3, 'ثلاثة ألواح على الأقل: لوح لكل ظهور');
 const seen = new Set();
 B.forEach((st, i) => {
   const frozen = JSON.stringify(st), s0 = R.fresh(st), D = new Map([[R.key(s0), 0]]), q = [s0]; let least = null, dead = 0;

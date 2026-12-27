@@ -1,10 +1,11 @@
-# Whole drawings, one for every moment, cut from the painter's sheets: python3 hero.py folder-of-sheets ../../../app/beta/curse/parts > /tmp/hero.js, then move it to parts/crew/hero.js
+# Whole drawings, one for every moment, cut from the painter's sheets: python3 hero.py folder-of-sheets ../../../app/beta/curse/parts [../../../app/beta/curse/parts/crew/hero.js] > /tmp/hero.js, then move it to parts/crew/hero.js
+# With the table of now as the third word, only the movements whose sheets are in the folder are cut again, and the rest stay as they are. WALKB is the walk of twelve drawings: it takes the place of WALK, and a sheet mended by the painter (_FIX) the place of the first
 # A sheet is HERO_<WHO>_<ACTION>_<n>.png, four figures in a row, the ground at 1335. Figures are told apart by their outlines and not by the cells, for a long stride may leave its cell.
 # Of a frame: [x, y, w, h in the picture of its action, the middle of the chest from its left side, the ground from its top], all in points of the picture. Problems are told on the error stream
 import sys, os, re, json, numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-IN, OUT = sys.argv[1:3]; Q = .62; GROUND = 1335; CHEST = dict(RIWAA=(38, 72, 74), NABDH=(206, 134, 30)); out = {}; groups = {}
+IN, OUT = sys.argv[1:3]; OLD = json.loads(re.search(r'HERO = (.*);', open(sys.argv[3]).read())[1]) if len(sys.argv) > 3 else {}; Q = .62; GROUND = 1335; CHEST = dict(RIWAA=(38, 72, 74), NABDH=(206, 134, 30)); out = {}; groups = {}
 # what is not shown: the first poses of the one whose movements are all drawn, and a first step walked in another manner than the rest
 SKIP = {('RIWAA', 'KEY'), ('NABDH', 'KEY'), ('RIWAA', 'WALK', 1), ('RIWAA', 'STEP_UP', 2)}
 # of his run one step is drawn, land to land: the two drawings before it belong to the other
@@ -15,9 +16,12 @@ HOLD = dict(RIWAA=dict(WALL={1: (1097, 653), 2: (1712, 537), 3: (2394, 455), 4: 
         ROPE={0: (435, 1332), 1: (1072, 1440), 2: (1715, 1300), 3: (2342, 1300), 4: (430, 1332), 5: (1065, 1417), 6: (1697, 1300), 7: (2339, 1276)}))
 # sheets the painter drew smaller than the rest: by how much they are made larger
 GROW = {('NABDH', 'WALL', 2): 1.2, ('NABDH', 'LADDER', 1): 1.2, ('NABDH', 'LADDER', 2): 1.12, ('NABDH', 'ROPE', 1): 1.03, ('NABDH', 'ROPE', 2): 1.12, ('NABDH', 'RUN', 2): 1.08, ('NABDH', 'RUN', 3): 1.08}
-for f in sorted(os.listdir(IN)):
-    m = re.fullmatch(r'HERO_(RIWAA|NABDH)_([A-Z_]+?)_(\d+)\.png', f)
-    if m and (m[1], m[2]) not in SKIP and (m[1], m[2], int(m[3])) not in SKIP: groups.setdefault((m[1], m[2]), []).append((int(m[3]), f))
+files = sorted(os.listdir(IN)); twelve = {f.split('_')[1] for f in files if '_WALKB_' in f}
+for f in files:
+    if f.replace('.png', '_FIX.png') in files or f.split('_')[1:2] and f.split('_')[1] in twelve and '_WALK_' in f: continue
+    m = re.fullmatch(r'HERO_(RIWAA|NABDH)_([A-Z_]+?)_(\d+)\.png', f.replace('_FIX', '').replace('_WALKB_', '_WALK_'))
+    if m and '_WALKB_' in f: groups.setdefault((m[1], 'WALK'), []).append((int(m[3]), f))
+    elif m and (m[1], m[2]) not in SKIP and (m[1], m[2], int(m[3])) not in SKIP: groups.setdefault((m[1], m[2]), []).append((int(m[3]), f))
 for (who, act), L in groups.items():
     F = []
     for no, f in sorted(L):
@@ -33,4 +37,5 @@ for (who, act), L in groups.items():
         at.append((x, y)); x += p.width + 2; row = max(row, p.height)
     A = Image.new('RGBA', (W, y + row)); [A.paste(p, q) for p, q in zip(P, at)]; name = f'{who.lower()}_{act.lower()}'; os.makedirs(f'{OUT}/{who.lower()}/art', exist_ok=True); to = f'{OUT}/{who.lower()}/art/{act.lower()}.webp'; A.save(to, quality=76, method=6, alpha_quality=80)
     out.setdefault(who.lower(), {})[act.lower()] = [[*q, *p.size, round(m * Q * z, 1), round(g * Q * z, 1)] for p, q, (_, m, g, z) in zip(P, at, F)]; print(name, len(P), A.size, os.path.getsize(to) // 1024, 'KB', [round(m) for _, m, *_ in F], file=sys.stderr)
+for w, a in OLD.items(): out[w] = {**a, **out.get(w, {})}
 print('// Written by lab/curse/crew/hero.py from the painted sheets\nexport const SCALE = ' + str(Q) + ', HERO = ' + json.dumps(out, separators=(',', ':')) + ';')

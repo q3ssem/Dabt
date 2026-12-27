@@ -17,6 +17,8 @@ export const LEG = {}, STRIDE = {}, TALL = {}, SHAPE = {}, BONE = {};
 for (const [n, b] of Object.entries(BUILD)) { const P = PART[n], l = k => P[k][6] * b.long, th = l('s_thN'), sh = l('s_shN'), ua = l('s_uaN'), fa = l('s_faN'), leg = th + sh, head = P.s_face1[5] / 1, high = leg * .992 + P.s_ftN[6] + b.hip + b.neck + head; BONE[n] = { th, sh, ua, fa, leg, grip: P.hand0[6] * .5 }; LEG[n] = leg * b.unit; STRIDE[n] = LEG[n] * .865; TALL[n] = high * b.unit; SHAPE[n] = { up: (b.hip + b.shoulder) / leg, top: (b.hip + b.neck + head) / leg, arm: (ua + fa + BONE[n].grip) / leg, wide: b.side.b.leg[0] / leg, turned: b.side.r.leg.map(v => v / leg) }; }
 // Whole drawings: where the painter has drawn a movement moment by moment, his drawing is shown, and the body of parts only where he has not yet. PX: points of his sheets in a point of a place
 const PX = { riwaa: 4.7, nabdh: 6 }, DRAWN = {};
+// how long each drawing of the walk is seen, in parts of a round: as far as the foot that stands goes back from one to the next. His ninth has a wrong arm and is left out until it is mended
+const BEAT = { nabdh: [.105, .11, .075, .07, .08, .06, .095, .135, 0, .105, .085, .08] }, beat = (n, u) => { const L = BEAT[n]; if (!L) return null; let i = 0; for (u = frac(u); i < L.length - 1 && u >= L[i]; i++) u -= L[i]; return ['walk', i]; };
 export const loadHero = names => Promise.all(names.flatMap(n => Object.keys(HERO[n]).map(a => DRAWN[`${n}_${a}`] || new Promise((ok, no) => { const i = new Image(); i.onload = () => { DRAWN[`${n}_${a}`] = i; ok(); }; i.onerror = no; i.src = new URL(`../${n}/art/${a}.webp`, import.meta.url).href; }))));
 // what the feet stir up: a little dust where she lands, brakes or pushes off; and how much the body gives when it lands
 const stir = (g, o, a, i, k, t) => { const D = o.dust ||= [], key = a + i, puff = (dx, r, n) => { for (let j = 0; j < n; j++) D.push({ x: o.x + (dx + (j - n / 2) * 5) * k * o.face, y: o.y, r: r * (1 + j % 3 * .25) * k, v: (j % 2 ? -1 : 1) * (6 + j * 3), t }); };
@@ -30,7 +32,7 @@ const moment = (n, o, t) => { const H = HERO[n], v = hypot(o.vx || 0, o.vy || 0)
   if (o.hands) return null; if (o.faceWas !== o.face) { if (o.faceWas) o.turned = t; o.faceWas = o.face; }
   if (o.brake || v > 40 && (o.vx || 0) * o.face < -12) { if ((o.run || 0) > .22) o.ran = t; if (t - (o.ran ?? -9) < .5) { o.halt = t; return ['stop', v > 90 ? 1 : 2]; } } /* one who only walked just stands still */
   if (t - o.turned < .13 && v < 150 && has('turn')) return ['turn', 1];
-  if (v > 14) { if (!o.off) o.off = t; o.halt = 0; if ((o.run || 0) > .22 && v > 135) return t - o.off < .22 ? ['start', t - o.off < .11 ? 1 : 2] : run(); return loop('walk', o.step / 2 - .25); }
+  if (v > 14) { if (!o.off) o.off = t; o.halt = 0; if ((o.run || 0) > .22 && v > 135) return t - o.off < .22 ? ['start', t - o.off < .11 ? 1 : 2] : run(); return beat(n, o.step / 2 - .25) || loop('walk', o.step / 2 - .25); }
   o.off = 0; if (o.halt && t - o.halt < .14 && has('stop')) return ['stop', 3];
   if (o.pose && has(o.pose)) { o.posed ||= t; const N = H[o.pose].length, u = t - o.posed; return [o.pose, o.pose === 'talk' ? [0, 1, 2, 1, 2, 3, 3][min(6, floor(u / .32))] : min(N - 1, floor(u / .13))]; } o.posed = 0;
   o.off = 0; return has('idle') ? ['idle', (floor(t / .42) % 4 + (floor(t / 6.72) % 2) * 4) % H.idle.length] /* she breathes four rounds in one stance, then four in the other */ : null; }, floor = Math.floor;
