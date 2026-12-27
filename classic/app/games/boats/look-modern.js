@@ -1,14 +1,26 @@
 // Boats that glide until something stops them. They are each other’s brakes.
 // The painted board: its motion lives here beside its drawing; what is right or possible is asked of the rules.
-import { settle, ring } from '../../engines/coast/1/motion.js'; import { scenery } from '../../engines/coast/1/scenery.js'; import { fit, dot, pool } from '../../engines/coast/1/mini.js';
-import { W, H, N, DX, DY, slide, route } from './rules.js'; import { PARTS } from './parts.js'; import { pool as roped } from '../../engines/coast/1/slab.js';
+import { settle, ring } from '../../engines/coast/1/motion.js'; import { load, sheetOf, ART_X, ART_W } from '../../engines/coast/1/base.js'; import { fit, dot, pool } from '../../engines/coast/1/mini.js';
+import { W, H, N, DX, DY, slide, route } from './rules.js'; import { PARTS } from './parts.js'; import stages from './stages.js';
 const C = 58, X = 12, Y = 126;
 const DOT = { hero: '#d4482f', b1: '#2d5fa6', b2: '#e6a62c' };
 /** a stage's small picture in the list: its real layout, never a stock drawing */
 function mini(g, S, n) { fit(g, 8, 11); g.translate(.5, .5); pool(g, 7, 10, n); S.rocks.forEach(p => dot(g, p, 7, .4, n ? '#93a3a5' : '#8c7a66')); S.goal.forEach((p, i) => { g.strokeStyle = i ? DOT.b1 : DOT.hero; g.lineWidth = .17; g.beginPath(); g.arc(p % 7 + .5, (p / 7 | 0) + .5, .38, 0, 7); g.stroke(); }); S.boats.forEach((p, i) => { g.fillStyle = [DOT.hero, DOT.b1, DOT.b2][i]; g.beginPath(); g.ellipse(p % 7 + .5, (p / 7 | 0) + .5, .33, .56, 0, 0, 7); g.fill(); }); }
+/* three places, four stages each: the shallows by the jetty, the coral garden, the cape */
+const place = S => 1 + (stages.indexOf(S) / 4 | 0), files = (S, n) => [`art/bg_${place(S)}${n ? '-n' : ''}.webp`, 'art/sheet.webp', 'art/float.webp'];
+/** where the light may move on the water: inside the ropes, fading before them */
+let wet = null; const water = () => { if (wet) return wet; const c = wet = sheetOf(310, 466), g = c.getContext('2d'), k = 310 / ART_W; g.setTransform(k, 0, 0, k, -ART_X * k, 0); g.shadowColor = '#000'; g.shadowBlur = 9; g.fillStyle = '#000'; g.beginPath(); g.roundRect(X + 6, Y + 6, W * C - 12, H * C - 12, 26); g.fill(); return c; };
+/** a line of painted floats round the water: the boats cannot pass it */
+function rope(g, n, float) {
+  const x = X - 6, y = Y - 8, w = W * C + 12, h = H * C + 16, r = 30, arc = Math.PI * r / 2, L = 2 * (w + h - 4 * r) + 4 * arc, path = () => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+  g.lineWidth = 7; g.strokeStyle = n ? 'rgba(2,16,34,.34)' : 'rgba(4,70,84,.2)'; g.save(); g.translate(2, 4); path(); g.stroke(); g.restore(); path(); g.lineWidth = 3; g.strokeStyle = '#6a4526'; g.stroke(); g.lineWidth = 1.7; g.strokeStyle = n ? '#b08a58' : '#d3a868'; g.stroke();
+  const at = d => { for (const [l, X0, Y0, a] of [[w - 2 * r, x + r, y, 0], [arc, x + w - r, y + r, -1], [h - 2 * r, x + w, y + r, Math.PI / 2], [arc, x + w - r, y + h - r, -2], [w - 2 * r, x + w - r, y + h, Math.PI], [arc, x + r, y + h - r, -3], [h - 2 * r, x, y + h - r, -Math.PI / 2], [arc, x + r, y + r, -4]]) { if (d > l) { d -= l; continue; } if (Number.isInteger(a) && a < 0) { const t = (-a - 2) * Math.PI / 2 + d / r; return [X0 + Math.cos(t) * r, Y0 + Math.sin(t) * r, t + Math.PI / 2]; } return [X0 + Math.cos(a) * d, Y0 + Math.sin(a) * d, a]; } return [x + r, y, 0]; };
+  const N = Math.round(L / 31), s = 12.5; for (let i = 0; i < N; i++) { const [u, v, a] = at((i + .5) * L / N); g.save(); g.translate(u, v); g.rotate(a); g.drawImage(float, -s / 2, -s * .47, s, s * .94); g.restore(); } if (n) { path(); }
+}
 export default {
-  packKey: (S, n) => n ? 'n' : 'd',
-  ...scenery({ parts: PARTS, sea: true, board: (g, n, bg, u) => roped(g, +n, X, Y, C, W, H, bg, u) }),
+  packKey: (S, n) => place(S) + (n ? 'n' : 'd'),
+  async pack(S, n) { const [bg, sheet, float] = await Promise.all(files(S, n).map(load)), c = sheetOf(bg.width, bg.height), g = c.getContext('2d'), q = bg.width / ART_W; g.drawImage(bg, 0, 0); g.imageSmoothingQuality = 'high'; g.setTransform(q, 0, 0, q, -ART_X * q, 0); rope(g, n, float); let dim = sheet; if (n) { dim = sheetOf(sheet.width, sheet.height); const d = dim.getContext('2d'); d.drawImage(sheet, 0, 0); d.globalCompositeOperation = 'multiply'; d.fillStyle = '#b4bfe0'; d.fillRect(0, 0, dim.width, dim.height); d.globalCompositeOperation = 'destination-in'; d.drawImage(sheet, 0, 0); } return { bg: c, sheet, dim, sea: water(), map: PARTS }; },
+  warm(n, S) { for (const f of files(S || stages[0], n)) load(f).catch(() => {}); },
   mini,
   create(b, st, api) {
     const rock = new Uint8Array(N); st.rocks.forEach(p => rock[p] = 1); let p, log, dir, sel, run, press, next = null, glow, knock, turn;
@@ -52,7 +64,7 @@ export default {
             if (L - o.drop > 11) { o.drop = L; for (const s of [-1, 1]) b.burst(pos[o.j][0] - dx * 20 + dy * 11 * s, pos[o.j][1] - dy * 20 + dx * 11 * s, 1, { dir: Math.atan2(dx * s - dy * .6, dy * s - dx * .6), arc: 1, v: 34, r: 3, grow: 1.2, life: .75, o: .75, col: '#f2fffb' }); }
           } else { o.end = 1; run = null; if (next) { const [j, d] = next; next = null; if (!api.busy()) setTimeout(() => run || api.busy() || go(j, d), 0); } }
         }
-        st.rocks.forEach((q, i) => b.put('r' + (q * 7 + i) % 4, cx(q), cy(q), { s: .98 }));
+        st.rocks.forEach((q, i) => b.put('r' + (q * 3 + i) % 5, cx(q), cy(q), { s: 1.02 }));
         if (!run && !api.busy()) { g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 2; g.setLineDash([7, 7]); g.lineDashOffset = api.calm ? 0 : now / 90; g.beginPath(); g.arc(...pos[sel], 28, 0, 7); g.stroke(); g.setLineDash([]); g.lineDashOffset = 0; }
         for (const j of [2, 1, 0]) { const [x, y] = pos[j], a = tilt[j]; g.fillStyle = 'rgba(6,52,62,.26)'; g.beginPath(); g.ellipse(x + 4, y + 6, 13, 24, a, 0, 7); g.fill(); b.put(j ? 'b' + j : 'hero', x, y, { r: a, s: 1.04, lit: 1 }); }
         if (glow) { const [x, y] = pos[glow.j], k = (now - glow.t) % 700 / 700; if (api.pulse(g, x, y, 29, now - glow.t)) { live = true; api.arrow(g, x + DX[glow.d] * (34 + k * 20), y + DY[glow.d] * (34 + k * 20), glow.d * Math.PI / 2, 1 - k * .5); } else glow = null; }
