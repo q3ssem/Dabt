@@ -19,7 +19,7 @@
 | `look-modern.js` | الرسم والحركة، و`rev` والأصوات المطلوبة |
 | `art/` | الصور webp، نهار وليل. حدود القطع في `pieces.js` |
 | `sfx/` | المؤثرات mp3 |
-| `icon.js` و`badge.webp` | أيقونة اللغز. `icon.webp` و`icon-n.webp` يصنعهما `python3 check/icons.py <id>` |
+| `scene.webp` و`scene-n.webp` | أيقونة اللعبة نهارًا وليلًا، مشهد مرسوم 132 إلى 100 بلا إطار (أو `icon.js` القديم). `icon.webp` و`icon-n.webp` يصنعهما `python3 check/icons.py <id>` |
 | `shots.json` | المراحل التي تُصوَّر في الفحص |
 | `check.js` | `export default ok => {…}`: كل حل مكتوب صحيح، و`par` هو الأقل فعلًا |
 | `log.md` | سجل النسخ |
