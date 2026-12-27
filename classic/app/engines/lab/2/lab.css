@@ -10,7 +10,7 @@ body{margin:0}
 .lab .hd button{display:grid;place-items:center;width:46px;height:46px}.lab .hd .key{width:100%}
 .lab .ft{position:absolute;inset:auto 0 max(var(--sab,0px),12px);display:flex;justify-content:center;gap:4px;z-index:2}
 .lab .ft button{width:70px;height:80px;display:grid;justify-items:center;align-content:center;gap:1px}.lab .ft .key{width:46px}
-.lab .hd{gap:5px;inset-inline:8px}.lab .hd button{flex:none}.lab .hd div{flex:0 1 auto;margin-inline-end:auto;min-width:0;padding:8px 15px 7px;font-size:15.5px}.lab .hd small{font-size:13px}.lab .ft{inset-inline:0;width:max-content;max-width:calc(100% - 16px);margin:auto;padding:0 38px}
+.lab .hd{gap:5px;inset-inline:8px}.lab .hd button{flex:none}.lab .hd div{flex:0 1 auto;margin-inline-end:auto;min-width:0;padding:8px 15px 7px;font-size:15.5px}.lab .hd small{font-size:13px}.lab:not([data-g=gears]) .hd small,.lab:not([data-g=gears]) .ft button span{font-size:14px}.lab .ft{inset-inline:0;width:max-content;max-width:calc(100% - 16px);margin:auto;padding:0 38px}
 .lab .say{position:absolute;inset:calc(max(var(--sat,0px),8px) + 50px) 14px auto;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:3}
 .lab .say span{display:inline-block;background:#1d1712f2;color:#fff1d2;padding:7px 16px;border-radius:18px;font-size:15px}
 .lab .win{position:absolute;inset:auto 14px max(var(--sab,0px),14px);max-width:400px;margin:auto;background:var(--pane);border-radius:20px;padding:16px 18px;z-index:4;box-shadow:0 10px 40px #0008}

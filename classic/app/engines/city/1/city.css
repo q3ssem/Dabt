@@ -21,7 +21,7 @@ main{max-width:560px;margin:auto;padding:10px 16px calc(var(--sab,0px) + 28px)}
 .list svg{width:70px;height:58px;fill:none;stroke:var(--ink);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
 .list svg .d{stroke:var(--clay);stroke-width:1.9}
 .list .ok svg{stroke:var(--sea)}
-.list small{color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}.list .ok small{color:var(--sea);font-weight:700}
+.list small{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}.list .ok small{color:var(--sea);font-weight:700}
 .list .cur small{color:var(--clay);font-weight:700}
 #play{position:fixed;inset:0;overflow:hidden;overflow:clip;background:#222;touch-action:none}
 #back{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(14px)}
@@ -32,10 +32,11 @@ main{max-width:560px;margin:auto;padding:10px 16px calc(var(--sab,0px) + 28px)}
 .hd button{pointer-events:auto;width:48px;height:48px;display:grid;place-items:center}.hd .key,.top .key{width:100%}
 .hd div{display:flex;gap:8px;align-items:center}
 .hd span{font-weight:700;font-size:15px;line-height:1.25;padding:8px 18px 7px}.hd span b{font-weight:700}
-.hd small{display:block;font-weight:400;font-size:13.5px;font-variant-numeric:tabular-nums}
+.hd small{display:block;font-weight:400;font-size:14px;font-variant-numeric:tabular-nums}
 .tray{position:absolute;left:7px;width:416px;top:calc(var(--tb,831px) - 9px);height:86px}
 .tb{position:absolute;top:var(--tb,831px);width:56px;height:68px;margin-left:-28px;z-index:20;display:grid;justify-items:center;align-content:center;gap:1px}
 .tb .key{position:static!important;width:46px;height:46px}
+#sc .tb span{font-size:15.5px} /* drawn on the board: 14 on the glass of a 390 by 844 phone. keys/1 stays 12.5 for the locked hall and vault */
 .tb.big{top:calc(var(--tb,831px) - 12px);width:88px;height:90px;margin-left:-44px}.tb.big .key{width:62px;height:62px}
 .tb.off::after{content:"";position:absolute;width:46px;height:4px;border-radius:2px;background:#b3361f;box-shadow:0 0 0 1.5px #fff6e2;transform:rotate(-45deg)}.tb.off img{opacity:.5}
 .going .tb,.fly .tb,.going .tray,.fly .tray{opacity:.25;transition:opacity .2s}
