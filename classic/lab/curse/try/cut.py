@@ -24,6 +24,20 @@ def calm(im, box, k, bare=()):
     for b in bare: x0, y0, x1, y1 = [round(v * K) for v in b]; z[y0:y1, x0:x1] = 1
     z = np.asarray(Image.fromarray((z * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4))).astype(np.float32)[..., None] / 255; return Image.fromarray((a * (1 - z * (1 - np.array(k, np.float32)))).astype(np.uint8))
 
+def band(g, y0, y1): return g.crop((0, y0, 1720, y1)).resize((1290, round((y1 - y0) * .75)), Image.LANCZOS)
+def fill(i, h):
+    """as high as is wanted: the same wood or stone, turned over at every seam"""
+    o = Image.new('RGBA', (1290, h)); y = 0
+    while y < h: o.paste(i, (0, y)); y += i.height; i = i.transpose(Image.FLIP_TOP_BOTTOM)
+    return o
+def pile(rows):
+    o = Image.new('RGBA', (1290, sum(r.height for r in rows))); y = 0
+    for r in rows: o.paste(r, (0, y)); y += r.height
+    return o
+def capsule(im, x0, y0, x1, y1, r):
+    """only what lies within r of the line from one point to the other"""
+    a = np.asarray(im).copy(); yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]; dx, dy = x1 - x0, y1 - y0; t = np.clip(((xx - x0) * dx + (yy - y0) * dy) / max(1, dx * dx + dy * dy), 0, 1); a[..., 3] = np.minimum(a[..., 3], np.clip((r - np.hypot(xx - x0 - t * dx, yy - y0 - t * dy)) * 255, 0, 255)).astype(np.uint8); return Image.fromarray(a)
+
 def grip():
     PITCH, X0 = 27.5, 50; P = {}
     # the notches of the painted bars and rails are not at one distance: here they are brought to one, that of the places
@@ -35,14 +49,8 @@ def grip():
     for n, i in (('rest', 3), ('goal', 4)): P[n] = piece('GRIP_ITEMS_1', i).resize((34 * K, 21 * K), Image.LANCZOS)
     for n, i, w in (('fix0', 0, 84), ('fix1', 1, 84), ('jaw0', 2, 80), ('jaw1', 3, 80), ('car', 4, 98)): P[n] = wide(piece('GRIP_ITEMS_2', i), w)
     g = rd('GRIP_BG'); src = [0, 96, 148, 250, 348, 441, 534, 628, 722, 815, 913, 1018, 1128, 1237, 1342, 1453, 1545, 1624, 1720]; dst = [0, 72, 113, *[(X0 + PITCH * j) * K for j in range(13)], 1172, 1218, 1290]
-    rail = lambda y0, y1: warp(g.crop((0, y0, 1720, y1)), src, dst, 1290).resize((1290, round((y1 - y0) * .75)), Image.LANCZOS); flat = lambda y0, y1: g.crop((0, y0, 1720, y1)).resize((1290, round((y1 - y0) * .75)), Image.LANCZOS); flip = lambda i: i.transpose(Image.FLIP_TOP_BOTTOM)
-    def fill(i, h): # wood as high as is wanted: the same wood, turned over at every seam
-        o = Image.new('RGBA', (1290, h)); y = 0; 
-        while y < h: o.paste(i, (0, y)); y += i.height; i = flip(i)
-        return o
-    rows = [(flat(0, 228), None), (flat(320, 398), 45), (rail(398, 494), None), (flat(494, 516), None), (flat(676, 796), 376), (flat(608, 672), None), (flat(676, 796), 380), (rail(798, 884), None), (flat(884, 988), 102), (flat(988, 1200), None)]
-    rows = [r if h is None else fill(r, h) for r, h in rows]; o = Image.new('RGBA', (1290, sum(r.height for r in rows))); y = 0
-    for r in rows: print(y / K, r.height / K); o.paste(r, (0, y)); y += r.height
+    rail = lambda y0, y1: warp(g.crop((0, y0, 1720, y1)), src, dst, 1290).resize((1290, round((y1 - y0) * .75)), Image.LANCZOS); flat = lambda y0, y1: band(g, y0, y1)
+    o = pile([flat(0, 228), fill(flat(320, 398), 45), rail(398, 494), flat(494, 516), fill(flat(676, 796), 376), flat(608, 672), fill(flat(676, 796), 380), rail(798, 884), fill(flat(884, 988), 102), flat(988, 1200)])
     return P, calm(o, (24, 34, 407, 443), (.62, .54, .5), [(50, 38, 380, 70)])
 
 def walk():
@@ -51,7 +59,17 @@ def walk():
     b = np.asarray(rd('WALK_ITEMS_1').crop((306, 926, 564, 1082))).copy(); P['bench'] = wide(Image.fromarray(b), 34)
     for n, i, w in (('gate0', 0, 66), ('gate1', 1, 66), ('dial', 2, 88), ('hand', 3, 12), ('beat', 4, 26)): P[n] = wide(piece('WALK_ITEMS_2', i), w)
     return P, rd('WALK_BG').resize((1290, 606 * K), Image.LANCZOS)
-KINDS = {'grip': grip, 'walk': walk}
+
+def pin():
+    P = {}
+    for n, i in (('rod0', 0), ('rod1', 1), ('rod2', 3)): p = piece('PIN_ITEMS_1', i); P[n] = wide(p.crop((p.width - 1100, 0, p.width, p.height)), 187)
+    P['wall'] = piece('PIN_ITEMS_1', 2).resize((40 * K, 29 * K), Image.LANCZOS); p = piece('PIN_ITEMS_1', 4); P['arm'] = wide(capsule(p, 112, 108, 385, 108, 45).crop((64, 60, 433, 156)), 70)
+    a = np.asarray(piece('PIN_ITEMS_1', 5)).copy(); yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]; a[(yy < 262) & (np.hypot(xx - 109, yy - 224) > 62)] = 0; P['base'] = wide(Image.fromarray(a).crop((0, 160, a.shape[1], a.shape[0])), 62)
+    for n, i in (('up', 0), ('near', 1), ('down', 2), ('far', 3)): P[n] = wide(piece('PIN_ITEMS_2', i), 28)
+    g = rd('PIN_BG'); o = pile([band(g, 0, 735), fill(band(g, 735, 840), 156), band(g, 840, 1205), fill(band(g, 1205, 1315), 156), band(g, 1315, 2064)])
+    for y in (108, 251, 392): o = calm(o, (50, y, 383, y + 63), (.66, .58, .54), [(56, y + 2, 379, y + 60)])
+    return P, o
+KINDS = {'grip': grip, 'walk': walk, 'pin': pin}
 
 BODY = '''// The painted pieces of this kind, cut by lab/curse/try/cut.py: name → [x, y, width, height] in art/pieces.webp, three pixels to a point. The night is a blue wash, made once and kept
 const M = %s, K = 3, IMG = {}, kept = {};
