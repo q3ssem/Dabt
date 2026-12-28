@@ -97,7 +97,14 @@ def rulers():
     for n, i, w in (('len2', 1, 122), ('len3', 0, 178), ('len4', 3, 234)): P[n] = wide(piece('RULERS_ITEMS_1', i), w)
     for n, i, w in (('hub', 0, 40), ('rail', 1, 78), ('peg', 2, 38), ('hole', 3, 48), ('flag', 4, 22)): P[n] = wide(piece('RULERS_ITEMS_2', i), w)
     g = rd('RULERS_BG'); return P, pile([band(g, 0, 330), band(g, 330, 1490).resize((1290, 348 * K), Image.LANCZOS), band(g, 1490, 2064)])
-KINDS = {'grip': grip, 'walk': walk, 'pin': pin, 'wedge': wedge, 'breath': breath, 'rulers': rulers}
+
+def trace():
+    P = {}
+    for n, i, k in (('print2', 1, 2), ('print3', 3, 3), ('print4', 0, 4), ('print5', 2, 5), ('print6', 4, 6), ('print7', 6, 7)): P[n] = piece('TRACE_ITEMS_1', i).resize((round((k * 34 - 1.5) * K), 38 * K), Image.LANCZOS)
+    P['push'] = wide(piece('TRACE_ITEMS_1', 5), 22); P['pull'] = wide(piece('TRACE_ITEMS_1', 7), 19)
+    for n, i, w in (('up', 0, 42), ('flat', 1, 47), ('down', 2, 46), ('torn', 3, 34), ('cart', 4, 50), ('track', 5, 38), ('end', 6, 26)): P[n] = wide(piece('TRACE_ITEMS_2', i), w)
+    g = rd('TRACE_BG'); return P, pile([band(g, 0, 700), band(g, 700, 890).resize((1290, 118 * K), Image.LANCZOS), band(g, 890, 2064)])
+KINDS = {'grip': grip, 'walk': walk, 'pin': pin, 'wedge': wedge, 'breath': breath, 'rulers': rulers, 'trace': trace}
 
 BODY = '''// The painted pieces of this kind, cut by lab/curse/try/cut.py: name → [x, y, width, height] in art/pieces.webp, three pixels to a point. The night is a blue wash, made once and kept
 const M = %s, K = 3, IMG = {}, kept = {};
