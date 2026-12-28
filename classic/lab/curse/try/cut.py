@@ -18,9 +18,9 @@ def pack(P, W=1340):
         M[n] = [x, y, p.width, p.height]; x += p.width + 3; r = max(r, p.height)
     S = Image.new('RGBA', (max(a + c for a, _, c, _ in M.values()), y + r)); [S.paste(P[n], tuple(M[n][:2])) for n in M]; return S, {n: M[n] for n in P}
 
-def calm(im, box, k, bare=()):
+def calm(im, box, k, bare=(), hue=25):
     """the bare wood inside box made darker, so that what stands on it is seen; its iron and brass stay"""
-    a = np.asarray(im.convert('RGB')).astype(np.float32); h = np.asarray(im.convert('RGB').convert('HSV')).astype(np.float32); m = np.clip((25 - h[..., 0]) / 3, 0, 1) * np.clip((h[..., 1] - 120) / 30, 0, 1); z = np.zeros_like(m); x0, y0, x1, y1 = [round(v * K) for v in box]; z[y0:y1, x0:x1] = m[y0:y1, x0:x1]
+    a = np.asarray(im.convert('RGB')).astype(np.float32); h = np.asarray(im.convert('RGB').convert('HSV')).astype(np.float32); m = np.clip((hue - h[..., 0]) / 3, 0, 1) * np.clip((h[..., 1] - 120) / 30, 0, 1); z = np.zeros_like(m); x0, y0, x1, y1 = [round(v * K) for v in box]; z[y0:y1, x0:x1] = m[y0:y1, x0:x1]
     for b in bare: x0, y0, x1, y1 = [round(v * K) for v in b]; z[y0:y1, x0:x1] = 1
     z = np.asarray(Image.fromarray((z * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4))).astype(np.float32)[..., None] / 255; return Image.fromarray((a * (1 - z * (1 - np.array(k, np.float32)))).astype(np.uint8))
 
@@ -37,6 +37,16 @@ def pile(rows):
 def capsule(im, x0, y0, x1, y1, r):
     """only what lies within r of the line from one point to the other"""
     a = np.asarray(im).copy(); yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]; dx, dy = x1 - x0, y1 - y0; t = np.clip(((xx - x0) * dx + (yy - y0) * dy) / max(1, dx * dx + dy * dy), 0, 1); a[..., 3] = np.minimum(a[..., 3], np.clip((r - np.hypot(xx - x0 - t * dx, yy - y0 - t * dy)) * 255, 0, 255)).astype(np.uint8); return Image.fromarray(a)
+
+def hollow(im, k):
+    """the wood of a hollow made dark, so that it is not taken for something that fills it"""
+    return Image.merge('RGBA', (*calm(im, (8, 8, im.width / K - 8, im.height / K - 8), k, hue=20).split(), im.getchannel('A')))
+def corners(im):
+    """the white paper outside a round frame becomes dark"""
+    a = np.asarray(im.convert('RGB')).copy(); h, w = a.shape[:2]; n = 40; m = (a.min(2) > 165) & (a.max(2).astype(int) - a.min(2) < 50)
+    for y in (slice(0, n), slice(h - n, h)):
+        for x in (slice(0, n), slice(w - n, w)): z = np.asarray(Image.fromarray((m[y, x] * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))) > 0; a[y, x][z] = (42, 22, 8)
+    return Image.fromarray(a)
 
 def grip():
     PITCH, X0 = 27.5, 50; P = {}
@@ -69,7 +79,19 @@ def pin():
     g = rd('PIN_BG'); o = pile([band(g, 0, 735), fill(band(g, 735, 840), 156), band(g, 840, 1205), fill(band(g, 1205, 1315), 156), band(g, 1315, 2064)])
     for y in (108, 251, 392): o = calm(o, (50, y, 383, y + 63), (.66, .58, .54), [(56, y + 2, 379, y + 60)])
     return P, o
-KINDS = {'grip': grip, 'walk': walk, 'pin': pin}
+
+def wedge():
+    P = {}
+    for n, i, w in (('lid0', 0, 84), ('lid1', 1, 84), ('lid2', 2, 84), ('bolt0', 3, 42), ('bolt1', 4, 14), ('prop0', 5, 32), ('prop1', 6, 30)): P[n] = wide(piece('WEDGE_ITEMS_1', i), w)
+    for i in range(3): p = piece('WEDGE_ITEMS_2', i); P[f'wedge{i}'] = wide(p, 32 * p.width / 282); P[f'head{i}'] = wide(p.crop((0, 0, p.width, 216)), 26 * p.width / 282); P[f'notch{i}'] = hollow(wide(piece('WEDGE_ITEMS_2', 3 + i), 48), (.3, .26, .26))
+    g = rd('WEDGE_BG'); o = pile([band(g, 0, 210), band(g, 210, 1740).resize((1290, 1350), Image.LANCZOS), band(g, 1740, 2064)]); return P, calm(corners(o), (15, 15, 415, 560), (.84, .8, .78))
+
+def breath():
+    P = {}
+    for i in range(5): P[f'bag{i}'] = wide(piece('BREATH_ITEMS_1', i), 90)
+    for n, i, w in (('latch0', 0, 92), ('latch1', 1, 92), ('disc', 2, 100), ('crank', 3, 62), ('pipe', 4, 44), ('drain', 6, 56)): P[n] = wide(piece('BREATH_ITEMS_2', i), w)
+    g = corners(rd('BREATH_BG').convert('RGB')).convert('RGBA'); wood = band(g, 612, 722); return P, calm(pile([band(g, 0, 1262), fill(wood, 55 * K), band(g, 1262, 1842), fill(wood, 60 * K), band(g, 1842, 2064)]), (16, 16, 414, 620), (.72, .66, .64), hue=20)
+KINDS = {'grip': grip, 'walk': walk, 'pin': pin, 'wedge': wedge, 'breath': breath}
 
 BODY = '''// The painted pieces of this kind, cut by lab/curse/try/cut.py: name → [x, y, width, height] in art/pieces.webp, three pixels to a point. The night is a blue wash, made once and kept
 const M = %s, K = 3, IMG = {}, kept = {};
