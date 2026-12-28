@@ -91,7 +91,13 @@ def breath():
     for i in range(5): P[f'bag{i}'] = wide(piece('BREATH_ITEMS_1', i), 90)
     for n, i, w in (('latch0', 0, 92), ('latch1', 1, 92), ('disc', 2, 100), ('crank', 3, 62), ('pipe', 4, 44), ('drain', 6, 56)): P[n] = wide(piece('BREATH_ITEMS_2', i), w)
     g = corners(rd('BREATH_BG').convert('RGB')).convert('RGBA'); wood = band(g, 612, 722); return P, calm(pile([band(g, 0, 1262), fill(wood, 55 * K), band(g, 1262, 1842), fill(wood, 60 * K), band(g, 1842, 2064)]), (16, 16, 414, 620), (.72, .66, .64), hue=20)
-KINDS = {'grip': grip, 'walk': walk, 'pin': pin, 'wedge': wedge, 'breath': breath}
+
+def rulers():
+    P = {}
+    for n, i, w in (('len2', 1, 122), ('len3', 0, 178), ('len4', 3, 234)): P[n] = wide(piece('RULERS_ITEMS_1', i), w)
+    for n, i, w in (('hub', 0, 40), ('rail', 1, 78), ('peg', 2, 38), ('hole', 3, 48), ('flag', 4, 22)): P[n] = wide(piece('RULERS_ITEMS_2', i), w)
+    g = rd('RULERS_BG'); return P, pile([band(g, 0, 330), band(g, 330, 1490).resize((1290, 348 * K), Image.LANCZOS), band(g, 1490, 2064)])
+KINDS = {'grip': grip, 'walk': walk, 'pin': pin, 'wedge': wedge, 'breath': breath, 'rulers': rulers}
 
 BODY = '''// The painted pieces of this kind, cut by lab/curse/try/cut.py: name → [x, y, width, height] in art/pieces.webp, three pixels to a point. The night is a blue wash, made once and kept
 const M = %s, K = 3, IMG = {}, kept = {};
