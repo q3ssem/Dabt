@@ -1,0 +1,59 @@
+// The gaps between the passers-by, painted: gaps of stone in the water, the paths between them, and the crossings of wood. Every crossing has a sign, and a ring of its own below with the same sign:
+// the beats when it may be entered are red, and the hand stands on the beat that is now. One who stands beside a seat waits by a touch on himself.
+import * as R from './rules.js'; import SAY from './text.js'; import { load, put, back, spark, ring, H } from './pieces.js'; import { stand, loadHero } from '../crew/crew.js'; import { rr } from '../../../../engines/lab/3/kit.js';
+const INK = '#3a2414', WHO = 'riwaa', TALL = 60, X = c => 61 + c % R.W * 77, Y = c => 62 + (c / R.W | 0) * 75, D = 537, TAU = Math.PI * 2, DOT = '#fff1d2';
+const dial = (st, i) => [215 + (i - (st.gates.length - 1) / 2) * 97, D], link = ([a, b]) => ({ x: (X(a) + X(b)) / 2, y: (Y(a) + Y(b)) / 2, r: Math.atan2(Y(b) - Y(a), X(b) - X(a)), up: a % R.W === b % R.W });
+/** the four signs, told apart by their shape */
+const sign = (g, i, x, y, r) => { g.beginPath(); if (i === 0) { g.moveTo(x, y - r); g.lineTo(x + r, y + r * .8); g.lineTo(x - r, y + r * .8); g.closePath(); } else if (i === 1) g.arc(x, y, r * .92, 0, 7); else if (i === 2) g.rect(x - r * .84, y - r * .84, r * 1.68, r * 1.68); else { const k = r * .36; for (const [u, v] of [[-k, -r], [k, -r], [k, -k], [r, -k], [r, k], [k, k], [k, r], [-k, r], [-k, k], [-r, k], [-r, -k], [-k, -k]]) g.lineTo(x + u, y + v); g.closePath(); } g.fill(); };
+const star = (g, x, y, r, fill) => { g.beginPath(); for (let i = 0; i < 8; i++) { const q = i * Math.PI / 4, k = i % 2 ? r * .42 : r; g.lineTo(x + Math.sin(q) * k, y - Math.cos(q) * k); } g.closePath(); g.lineJoin = 'round'; g.strokeStyle = INK; g.lineWidth = 3; g.stroke(); g.fillStyle = fill; g.fill(); };
+const plate = (g, x, y, w, h, night) => { g.fillStyle = night ? '#141a2c' : INK; g.strokeStyle = night ? '#9c8f6c' : '#f3dca6'; g.lineWidth = 1.8; rr(g, x - w / 2, y - h / 2, w, h, Math.min(w, h) / 2); g.fill(); g.stroke(); };
+function scene(g, b, api) {
+  const st = api.st, night = api.night, o = { night }; back(g, b, night); const all = new Set([...st.ways, ...st.gates].flatMap(w => w.slice(0, 2)));
+  for (const w of st.ways) { const { x, y, r } = link(w); put(g, 'way', x, y, { ...o, r: r % Math.PI, w: w[0] % R.W === w[1] % R.W ? 52 : 54, h: 25, shade: 3 }); }
+  for (const c of all) { put(g, c === st.goal ? 'goal' : st.wait.includes(c) ? 'seat' : 'gap' + (c * 7 + (c / R.W | 0)) % 3, X(c), Y(c), { ...o, shade: 3 }); if (st.wait.includes(c)) put(g, 'bench', X(c), Y(c) - 9, { ...o, shade: 2 }); }
+  star(g, X(st.goal), Y(st.goal), 13, night ? '#d8c27a' : '#ffe9a3');
+  st.gates.forEach((w, i) => {
+    const [x, y] = dial(st, i); put(g, 'dial', x, y, { ...o, shade: 3 }); g.save(); g.translate(x, y); g.fillStyle = night ? '#8a7565' : '#eec68a'; g.beginPath(); g.arc(0, 0, 36.6, 0, 7); g.arc(0, 0, 25, 0, 7, true); g.fill(); const a = TAU / st.L;
+    for (let t = 0; t < st.L; t++) { g.save(); g.rotate(t * a); if (R.open(w, t, st.L)) put(g, 'beat', 0, -31, { ...o, w: 31 * a + 1.4, h: 14 }); g.rotate(a / 2); g.strokeStyle = night ? '#2a2018' : '#8a5f33'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(0, -25); g.lineTo(0, -36.6); g.stroke(); g.restore(); } g.restore();
+    plate(g, x, y - 45, 26, 26, night); g.fillStyle = DOT; sign(g, i, x, y - 45, 7.5);
+  });
+}
+function make(api) {
+  const { snd } = api; let mv = null, bad = null, glow = null, show = null, face = 1, T = 0, tapped = null, beat = 0; const st = () => api.st;
+  const no = (x, y, word) => { bad = { x, y, t: 1 }; snd.cut('dull', { len: .18, vol: .4, rate: .7 }); api.say(SAY[word], 2600); api.wake(); };
+  const act = m => { const [c] = api.s; mv = { m, a: c, b: m === 'w' ? c : m, k: 0, len: m === 'w' ? .38 : .42 }; if (m !== 'w' && X(m) !== X(c)) face = Math.sign(X(m) - X(c)); snd.cut(m === 'w' ? 'hit' : 'dull', { len: .1, vol: .22, rate: m === 'w' ? .8 : 1.6 }); api.wake(); };
+  const done = () => { const { m } = mv; mv = null; api.commit(R.apply(st(), api.s, m)); beat = api.s[1]; };
+  const gate = (a, b) => st().gates.findIndex(([x, y]) => x === a && y === b || x === b && y === a), known = c => [...st().ways, ...st().gates].some(w => w[0] === c || w[1] === c);
+  const at = (x, y) => { let q = null, d = 34; for (let c = 0; c < 30; c++) { const e = Math.hypot(x - X(c), y - Y(c)); if (e < d && known(c)) { d = e; q = c; } } if (q !== null && d < 25) return q; const [me] = api.s, i = st().gates.findIndex(w => { const l = link(w); return Math.abs(x - l.x) < 22 && Math.abs(y - l.y) < 22; }); if (i >= 0) { const [a, b] = st().gates[i]; if (a === me || b === me) return a === me ? b : a; } return q; };
+  return {
+    get idle() { return !mv; }, way: m => [m === 'w' ? [X(api.s[0]), Y(api.s[0])] : [X(m), Y(m)]],
+    sync(all) { mv = bad = glow = show = tapped = null; beat = api.s[1]; if (all) face = 1; }, rush() { if (mv) done(); glow = null; },
+    down(x, y) { if (mv) return; const i = st().gates.findIndex((_, i) => { const [u, v] = dial(st(), i); return Math.hypot(x - u, y - v) < 50; }); tapped = i >= 0 ? { i } : { c: at(x, y) }; }, move() {},
+    up(x, y) {
+      const q = tapped; tapped = null; if (!q || mv) return; if (q.i !== undefined) { show = { i: q.i, t: 1 }; api.wake(); return; } const { c } = q; if (c === null || at(x, y) !== c) return; const [me] = api.s, m = c === me ? 'w' : c, w = R.why(st(), api.s, m); glow = null; if (!w) return act(m);
+      if (w === 'shut') { const l = link([me, c]); mv = { a: me, b: c, k: 0, len: .36, no: true }; if (X(c) !== X(me)) face = Math.sign(X(c) - X(me)); show = { i: gate(me, c), t: 1 }; return no(l.x, l.y, w); } no(X(c), Y(c), w);
+    },
+    tick(dt) {
+      T += dt; let live = !!glow; if (mv) { live = true; mv.k = Math.min(1, mv.k + dt / mv.len); if (!mv.no) beat = api.s[1] + mv.k; if (mv.k >= 1) { if (mv.no) mv = null; else done(); } }
+      if (bad) { bad.t -= dt * .9; live = true; if (bad.t <= 0) bad = null; } if (show) { show.t -= dt * .55; live = true; if (show.t <= 0) show = null; } return live;
+    },
+    async play(m) { const W = t => new Promise(q => setTimeout(q, t)); glow = null; act(m); while (mv) await W(16); await W(90); }, glow(m) { glow = { m }; },
+    draw(g, now) {
+      const s = st(), night = api.night, [me, t] = api.s, o = { night };
+      s.gates.forEach((w, i) => {
+        const l = link(w), on = R.open(w, t, s.L); put(g, on ? 'gate0' : 'gate1', l.x, l.y, { ...o, r: l.up ? Math.PI / 2 : 0, w: 62, h: 32, shade: 3 });
+        // its sign, and the way it is drawn
+        const px = l.up ? l.x + 27 : l.x, py = l.up ? l.y : l.y - 27, W = l.up ? 21 : 38; plate(g, px, py, W, l.up ? 38 : 21, night); g.fillStyle = DOT; const ax = Math.cos(l.r), ay = Math.sin(l.r); sign(g, i, px - ax * 8.5, py - ay * 8.5, 6); g.save(); g.translate(px + ax * 8, py + ay * 8); g.rotate(l.r); g.strokeStyle = '#ffd84d'; g.lineWidth = 3; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(-3.5, -5.5); g.lineTo(3, 0); g.lineTo(-3.5, 5.5); g.stroke(); g.restore();
+        const [x, y] = dial(s, i), h = 38; g.save(); g.translate(x, y); g.rotate(beat * TAU / s.L); const a = Math.PI / s.L; for (const [c, u] of [[INK, 6], ['#fff8dc', 2.8]]) { g.strokeStyle = c; g.lineWidth = u; g.lineJoin = 'round'; g.beginPath(); g.arc(0, 0, 38, -Math.PI / 2 - a, -Math.PI / 2 + a); g.arc(0, 0, 24, -Math.PI / 2 + a, -Math.PI / 2 - a, true); g.closePath(); g.stroke(); } put(g, 'hand', 0, -.346 * h, { ...o, w: 13, h, shade: 1.5 }); g.restore();
+        if (show?.i === i) { g.globalAlpha = Math.min(1, show.t * 3); ring(g, x, y - 5, 92, 100, now, 46); ring(g, l.x, l.y, l.up ? 34 : 64, l.up ? 64 : 34, now); g.globalAlpha = 1; }
+      });
+      if (!mv && !api.over && !api.busy) for (const c of [...R.near(s, me)]) if (!R.why(s, api.s, c)) { g.fillStyle = night ? 'rgba(255,240,200,.75)' : '#fff'; g.strokeStyle = INK; g.lineWidth = 1.6; g.beginPath(); g.ellipse(X(c), Y(c) + 8, 6, 4.4, 0, 0, 7); g.fill(); g.stroke(); }
+      if (glow) { const c = glow.m === 'w' ? me : glow.m; ring(g, X(c), Y(c), 56, 56, now, 28); }
+      const k = mv ? mv.k * mv.k * (3 - 2 * mv.k) : 0, f = mv?.no ? Math.sin(mv.k * Math.PI) * .3 : k, x = mv ? X(mv.a) + (X(mv.b) - X(mv.a)) * f : X(me), y = mv ? Y(mv.a) + (Y(mv.b) - Y(mv.a)) * f : Y(me), hop = mv ? Math.abs(Math.sin(mv.k * Math.PI)) * (mv.m === 'w' ? 3 : 6) : 0;
+      g.save(); g.translate(x, y + 17); g.fillStyle = 'rgba(30,12,0,.34)'; g.beginPath(); g.ellipse(0, 0, 14, 5, 0, 0, 7); g.fill(); g.translate(0, -hop); stand(g, WHO, TALL, face); g.restore();
+      if (glow?.m === 'w') { const y = Y(me) - 58; plate(g, X(me), y, 34, 24, false); g.fillStyle = '#ffe14d'; for (const i of [-1, 0, 1]) { g.beginPath(); g.arc(X(me) + i * 8, y, 2.6, 0, 7); g.fill(); } }
+      if (bad) spark(g, bad.x, bad.y, bad.t);
+    }
+  };
+}
+export default { load: () => Promise.all([load(), loadHero([WHO])]), sounds: ['dull', 'hit'], color: { day: '#1f6f78', night: '#0b2230' }, top: 0, bottom: H, scene, make };

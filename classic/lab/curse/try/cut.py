@@ -44,7 +44,14 @@ def grip():
     rows = [r if h is None else fill(r, h) for r, h in rows]; o = Image.new('RGBA', (1290, sum(r.height for r in rows))); y = 0
     for r in rows: print(y / K, r.height / K); o.paste(r, (0, y)); y += r.height
     return P, calm(o, (24, 34, 407, 443), (.62, .54, .5), [(50, 38, 380, 70)])
-KINDS = {'grip': grip}
+
+def walk():
+    P = {}
+    for n, i, w in (('gap0', 0, 54), ('gap1', 1, 55), ('gap2', 2, 55), ('seat', 3, 55), ('goal', 4, 56), ('way', 5, 58)): P[n] = wide(piece('WALK_ITEMS_1', i), w)
+    b = np.asarray(rd('WALK_ITEMS_1').crop((306, 926, 564, 1082))).copy(); P['bench'] = wide(Image.fromarray(b), 34)
+    for n, i, w in (('gate0', 0, 66), ('gate1', 1, 66), ('dial', 2, 88), ('hand', 3, 12), ('beat', 4, 26)): P[n] = wide(piece('WALK_ITEMS_2', i), w)
+    return P, rd('WALK_BG').resize((1290, 606 * K), Image.LANCZOS)
+KINDS = {'grip': grip, 'walk': walk}
 
 BODY = '''// The painted pieces of this kind, cut by lab/curse/try/cut.py: name → [x, y, width, height] in art/pieces.webp, three pixels to a point. The night is a blue wash, made once and kept
 const M = %s, K = 3, IMG = {}, kept = {};
@@ -72,5 +79,5 @@ export const spark = (g, x, y, t) => { const a = Math.min(1, t * 2.2), k = 1 + (
 export const ring = (g, x, y, w, h, now, r = 12) => { const p = 2 + Math.sin(now / 170) * 2; for (const [c, l] of [['rgba(40,16,0,.75)', 7], ['#ffe14d', 3.6]]) { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.roundRect(x - w / 2 - p, y - h / 2 - p, w + p * 2, h + p * 2, r); g.stroke(); } };
 '''
 for k in sys.argv[1:] or KINDS:
-    P, bg = KINDS[k](); S, M = pack(P); d = f'{OUT}/{k}'; os.makedirs(d + '/art', exist_ok=True); S.save(d + '/art/pieces.webp', quality=84, method=6, alpha_quality=88); bg.convert('RGB').save(d + '/art/bg.webp', quality=78, method=6)
+    P, bg = KINDS[k](); S, M = pack(P); d = f'{OUT}/{k}'; os.makedirs(d + '/art', exist_ok=True); S.save(d + '/art/pieces.webp', quality=86, method=6, alpha_quality=90); bg.convert('RGB').save(d + '/art/bg.webp', quality=82, method=6)
     open(d + '/pieces.js', 'w').write(BODY % (json.dumps(M, separators=(', ', ': ')).replace('"', ''), round(bg.height / K, 2))); print(k, S.size, bg.size, [os.path.getsize(f'{d}/art/{f}.webp') // 1024 for f in ('pieces', 'bg')], 'KB')
