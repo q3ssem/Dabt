@@ -43,7 +43,7 @@ def hollow(im, k):
     return Image.merge('RGBA', (*calm(im, (8, 8, im.width / K - 8, im.height / K - 8), k, hue=20).split(), im.getchannel('A')))
 def corners(im):
     """the white paper outside a round frame becomes dark"""
-    a = np.asarray(im.convert('RGB')).copy(); h, w = a.shape[:2]; n = 40; m = (a.min(2) > 165) & (a.max(2).astype(int) - a.min(2) < 50)
+    a = np.asarray(im.convert('RGB')).copy(); h, w = a.shape[:2]; n = 40; m = (a.min(2) > 110) & (a.max(2).astype(int) - a.min(2) < 46)
     for y in (slice(0, n), slice(h - n, h)):
         for x in (slice(0, n), slice(w - n, w)): z = np.asarray(Image.fromarray((m[y, x] * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))) > 0; a[y, x][z] = (42, 22, 8)
     return Image.fromarray(a)
