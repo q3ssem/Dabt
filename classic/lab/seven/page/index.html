@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الألعاب السبع برسم جبتي</title>
+<meta name="claude:search" content="Private Arabic trial page with seven playable puzzles: gates, taxi, weaving, theatre curtains, orchards, printing press and street crossings. Finished painted art is fitted game by game; the rest still show the first drawing.">
+<style>
+@font-face{font-family:T;font-weight:700;src:url(engines/type/1/tajawal-700.woff2);unicode-range:U+0600-06FF,U+060C,U+061B}
+@font-face{font-family:T;font-weight:700;src:url(engines/type/1/tajawal-latin-700.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:T;font-weight:400;src:url(engines/type/1/tajawal-400.woff2);unicode-range:U+0600-06FF,U+060C,U+061B}
+@font-face{font-family:T;font-weight:400;src:url(engines/type/1/tajawal-latin-400.woff2);unicode-range:U+0000-00FF}
+:root{color-scheme:light;--bg:#f0dcb4;--card:#fff8e8;--ink:#3a281e;--soft:#6b4a34;--line:#c9a26b;--sea:#17605e;--on:#fff6e3;--yes:#1d6f52;--mid:#8a5a08;--no:#a8322a}
+:root[data-theme=dark]{color-scheme:dark;--bg:#231c2b;--card:#33293a;--ink:#f6e8cf;--soft:#d6c2a6;--line:#5d4c5c;--sea:#1b6a66;--on:#fff6e3;--yes:#7ed3ac;--mid:#f0c266;--no:#ff9c8f}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 T,"Geeza Pro",Tahoma,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #e8a33d;outline-offset:2px}[hidden]{display:none!important}
+#menu{max-width:620px;margin:auto;padding-bottom:max(40px,env(safe-area-inset-bottom))}
+header{position:relative;min-height:238px;background:var(--day) center bottom/cover;padding:20px 18px;color:#3a281e}
+[data-theme=dark] header{background-image:var(--night);color:#fff3d8}
+header h1,header p{width:max-content;max-width:100%;background:#fff3d8e0;border-radius:12px;padding:3px 12px}[data-theme=dark] header h1,[data-theme=dark] header p{background:#231c2bd9}
+h1{font-size:36px;line-height:1.1;margin:0 0 4px}header p{margin:0;max-width:22em}
+#theme{position:absolute;inset:auto auto 14px 14px;min-height:46px;padding:0 18px;border-radius:23px;background:#3a281ee6;color:#fff3d8;font-weight:700}
+h2{font-size:24px;margin:26px 16px 10px;line-height:1.2}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px 12px 0}
+.g{display:flex;flex-direction:column;text-align:start;background:var(--card);border:2px solid #3a281e;border-radius:16px;overflow:hidden}
+.g:first-child{grid-column:1/-1}.g img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:2px solid #3a281e}.g:first-child img{aspect-ratio:2/1}
+.g div{padding:8px 11px 11px}.g b{display:block;font-size:19px;line-height:1.3}.g span{display:block;font-size:15px;line-height:1.4;color:var(--soft)}
+.g .tag{margin-top:4px;font-weight:700;color:var(--mid)}
+#marks{margin:0 12px;display:grid;gap:8px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}.m b{display:block;margin-bottom:6px}
+.m div,#ask .r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+[data-m]{min-height:46px;border-radius:12px;box-shadow:inset 0 0 0 2px currentColor;font-weight:700}
+.y{color:var(--yes)}.i{color:var(--mid)}.n{color:var(--no)}
+[data-m][aria-pressed=true]{background:currentColor}[data-m][aria-pressed=true] u{color:var(--card)}u{text-decoration:none}
+.go{display:block;min-height:52px;width:calc(100% - 24px);margin:14px 12px 0;border-radius:16px;background:var(--sea);color:var(--on);font-weight:700;font-size:18px}
+#note{min-height:24px;margin:8px 16px 0;text-align:center}
+#play{position:fixed;inset:0;background:var(--bg);z-index:4}iframe{width:100%;height:100%;border:0;display:block}
+#wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--bg);font-weight:700;font-size:20px;text-align:center;padding:20px}
+#wait img{width:200px;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:2px solid #3a281e}#wait button{min-height:48px;padding:0 22px;border-radius:14px;background:var(--sea);color:var(--on)}
+#ask{position:fixed;inset:0;background:#1a0e08aa;display:grid;place-items:end center;padding:14px;z-index:5}
+#ask>div{background:var(--card);border-radius:22px;padding:18px;width:100%;max-width:440px;text-align:center}#ask p{margin:0 0 12px;font-size:21px;font-weight:700}#ask [data-m]{min-height:60px;font-size:18px}
+#later{min-height:46px;margin-top:8px;color:var(--soft);width:100%}
+</style></head><body>
+<div id="menu">
+<header style="--day:url(pic/town.webp);--night:url(pic/town-n.webp)"><h1>الألعاب السبع</h1><p>العب، ثم قل رأيك في كل لعبة.</p><button id="theme">جرّب الليل</button></header>
+<div id="list"></div>
+<h2>رأيي</h2><div id="marks"></div><button class="go" id="copy">انسخ رأيي</button><button class="go" id="send" hidden>أرسل رأيي لكلود</button><p id="note" role="status"></p>
+</div>
+<div id="play" hidden><iframe id="frame" title="اللعبة" allow="autoplay"></iframe><div id="wait"><img id="wpic" alt=""><span id="wtext"></span><button id="wback" hidden>رجوع</button></div></div>
+<div id="ask" role="dialog" aria-modal="true" aria-labelledby="q" hidden><div><p id="q"></p><div class="r"></div><button id="later">بعدين</button></div></div>
+<script src="list.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), WORD = {y: 'تعجبني', i: 'عادية', n: 'لا'}, GAMES = window.GAMES;
+const get = (k, d) => { try { return JSON.parse(localStorage.getItem('s7-' + k)) ?? d; } catch { return d; } }, put = (k, v) => { try { localStorage.setItem('s7-' + k, JSON.stringify(v)); } catch {} };
+let marks = get('marks', {}), set = get('set', {theme: matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light', muted: false}), open = null, slow = 0;
+const frame = $('frame'), pic = g => `pic/${g.id}${set.theme === 'dark' ? '-n' : ''}.webp`, three = g => Object.entries(WORD).map(([k, w]) => `<button class="${k}" data-m="${k}" data-g="${g.id}" aria-pressed="${marks[g.id] === k}"><u>${w}</u></button>`).join('');
+const paint = () => {
+  document.documentElement.dataset.theme = set.theme; $('theme').textContent = set.theme === 'dark' ? 'ارجع للنهار' : 'جرّب الليل';
+  $('list').innerHTML = GAMES.map(g => { const label = get('label-' + g.id, ''); return `<button class="g" data-open="${g.id}"><img src="${pic(g)}" alt="" loading="lazy"><div><b>${g.name}</b><span>${g.brief}</span>${label ? `<span>أنجزت ${label.replace(/[<>&]/g, '')}</span>` : ''}</div></button>`; }).join('');
+  $('marks').innerHTML = GAMES.map(g => `<div class="m"><b>${g.name}</b><div>${three(g)}</div></div>`).join('');
+};
+const show = g => { open = g; $('wpic').src = pic(g); $('wtext').textContent = 'تُفتح ' + g.name + '…'; $('wback').hidden = true; $('wait').hidden = false; $('play').hidden = false; $('menu').inert = true; frame.title = g.name; frame.src = `beta/${g.id}/index.html`; clearTimeout(slow); slow = setTimeout(() => { $('wback').hidden = false; }, 9000); };
+const leave = () => { clearTimeout(slow); const g = open; open = null; frame.src = 'about:blank'; $('play').hidden = true; $('menu').inert = false; paint(); if (g && !marks[g.id]) { $('q').textContent = 'وش رأيك في «' + g.name + '»؟'; $('ask').querySelector('.r').innerHTML = three(g); $('ask').hidden = false; } };
+const mark = (g, k) => { marks[g] = marks[g] === k && $('ask').hidden ? undefined : k; put('marks', marks); $('ask').hidden = true; paint(); };
+addEventListener('message', e => { const m = e.data; if (e.source !== frame.contentWindow || !m || m.door !== 1 || !open) return; const post = v => frame.contentWindow.postMessage({core: 1, ...v}, '*');
+  if (m.type === 'hello') post({type: 'init', card: open, save: get('save-' + open.id, null), settings: {...set, fx: .5, calm: matchMedia('(prefers-reduced-motion:reduce)').matches, haptics: false, safe: [0, 0]}});
+  else if (m.type === 'ready') { clearTimeout(slow); $('wait').hidden = true; } else if (m.type === 'save') { put('save-' + open.id, m.data); put('label-' + open.id, / من /.test(m.label || '') ? m.label : ''); }
+  else if (m.type === 'set') { if (m.k === 'theme' || m.k === 'muted') { set[m.k] = m.v; put('set', set); } } else if (m.type === 'exit') leave();
+  else if (m.type === 'error') { clearTimeout(slow); $('wtext').textContent = 'توقفت اللعبة. ارجع وافتحها من جديد.'; $('wback').hidden = false; $('wait').hidden = false; } });
+document.addEventListener('click', e => { const o = e.target.closest('[data-open]'), m = e.target.closest('[data-m]'); if (o) show(GAMES.find(g => g.id === o.dataset.open)); else if (m) mark(m.dataset.g, m.dataset.m); });
+$('wback').onclick = leave; $('later').onclick = () => { $('ask').hidden = true; };
+$('theme').onclick = () => { set.theme = set.theme === 'dark' ? 'light' : 'dark'; put('set', set); paint(); };
+const words = () => 'رأيي في الألعاب السبع:\n' + GAMES.map(g => '- ' + g.name + ': ' + (WORD[marks[g.id]] || 'ما حكمت')).join('\n');
+$('copy').onclick = () => { const no = () => { $('note').textContent = 'ما انتسخ. صوّر القائمة.'; }; try { navigator.clipboard.writeText(words()).then(() => { $('note').textContent = 'انتسخ. الصقه في المحادثة.'; }, no); } catch { no(); } };
+window.claude?.use?.('room').then(async room => { const can = await room?.canSendToClaudeSession?.().catch(() => 'off'); $('send').hidden = can !== 'available'; const deliver = 'userActivation' in MessageEvent.prototype ? 'send' : 'stage'; $('send').onclick = () => { $('note').textContent = ''; room.sendToClaudeSession({رأيي: words()}, {deliver}).then(() => { $('note').textContent = 'راجع المحادثة.'; }).catch(() => { $('note').textContent = 'ربما لم يصل. انسخ رأيي والصقه.'; }); }; }).catch(() => {});
+paint();
+}
+</script></body></html>
