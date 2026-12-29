@@ -8,7 +8,7 @@ const HOME = (st, i) => { const two = st.strips.length > 4, k = two ? i >> 1 : i
 const cell = (g, m, x, y, w, k, o) => pic(g, m, x, y, w, k, o);
 const strip = (g, t, x, y, o = {}, w = c, k = h) => { g.save(); g.globalAlpha *= o.a ?? 1; if (o.lift) { g.fillStyle = 'rgba(40,14,6,.34)'; g.fillRect(x - t.length * w - 2, y - k / 2 + o.lift, t.length * w + 4, k); } pic(g, 'fr', x + 4, y, 9, k + 5, { night: o.night }); pic(g, 'fl', x - t.length * w - 4, y, 9, k + 5, { night: o.night });[...t].forEach((m, i) => cell(g, m, x - (i + .5) * w, y, w - 1, k, { night: o.night })); g.restore(); };
 function scene(g, b, api) {
-  const st = api.st, nt = api.night, night = nt ? .34 : 0; ground(g, b, nt); const rows = st.end > N ? 2 : 1, y0 = ROWS[0] - H / 2 - 26, y1 = ROWS[rows - 1] + H / 2 + 26; slice(g, 'loom', 215 - N * C / 2 - 33, y0 - 6, N * C + 66, y1 - y0 + 12, 58, 40, { night });
+  const st = api.st, nt = api.night, night = nt ? .18 : 0; ground(g, b, nt); const rows = st.end > N ? 2 : 1, y0 = ROWS[0] - H / 2 - 26, y1 = ROWS[rows - 1] + H / 2 + 26; slice(g, 'loom', 215 - N * C / 2 - 33, y0 - 6, N * C + 66, y1 - y0 + 12, 58, 40, { night });
   for (let i = 0; i < st.end; i++) { const [x, y] = at(i); g.beginPath(); g.roundRect(x - C / 2 + 1.5, y - H / 2, C - 3, H, 6); g.fillStyle = nt ? 'rgba(30,22,50,.55)' : 'rgba(96,52,24,.42)'; g.fill(); g.lineWidth = 1.4; g.strokeStyle = nt ? 'rgba(220,200,240,.35)' : 'rgba(255,240,210,.8)'; g.stroke(); }
   st.strips.forEach((t, i) => { const [x, y] = HOME(st, i); g.beginPath(); g.roundRect(x - t.length * c - 9, y - h / 2 - 4, t.length * c + 18, h + 8, 7); g.fillStyle = 'rgba(40,16,4,.24)'; g.fill(); });
 }
@@ -33,7 +33,7 @@ function make(api) {
     tick(dt) { let live = !!hold || glow >= 0; if (fly) { live = true; if ((fly.k += dt * 4) >= 1) land(); } if (bad) { live = true; if ((bad.t -= dt * 1.4) <= 0) bad = null; } return live; },
     async play(m) { lay(m); while (fly) await new Promise(r => setTimeout(r, 16)); await new Promise(r => setTimeout(r, 260)); }, glow(m) { if (m.back) return api.say(api.word('back', m.back), 4200); glow = m.m[0]; api.say(api.word('next'), 3000); },
     draw(g, now) {
-      const S = st(), s = api.s, t = R.cloth(S, s), E = R.ends(S, s), nt = api.night, night = nt ? .26 : 0, beat = .55 + .45 * Math.sin(now / 200);
+      const S = st(), s = api.s, t = R.cloth(S, s), E = R.ends(S, s), nt = api.night, night = nt ? .14 : 0, beat = .55 + .45 * Math.sin(now / 200);
       [...t].forEach((m, i) => { const [x, y] = at(i); cell(g, m, x, y, C - 1, H, { night }); }); s.forEach(([i, k], j) => { for (let q = 0; q < k; q++) { const [x, y] = at(E[j - 1] - k + q); pic(g, 'cross', x, y + H / 2 - 7, 15); } });
       if (s.length > 1) { const n = E[E.length - 1], L = S.strips[s[s.length - 1][0]].length; for (let q = n - L; q < n; q++) { const [x, y] = at(q); g.fillStyle = '#ffe08a'; g.fillRect(x - C / 2 + 2, y - H / 2 - 4, C - 4, 3.5); } }
       for (const p of S.pins) { const [x, y] = edge(p), ok = E.includes(p); pic(g, ok ? 'tied' : 'pin', x, y - 8, 15, 72, { night, lift: 2 }); }

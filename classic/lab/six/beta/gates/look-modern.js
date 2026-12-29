@@ -1,11 +1,23 @@
 // A quarter from above: channels between its yards, a red spring and a blue one, and houses that drink at the corners of their yards.
 import * as R from './rules.js'; import MAP from './pieces.js'; import { art, load, pic, ground, weave } from '../../engines/ink/2.js'; import * as ink from '../../engines/ink/1.js'; import { halo } from '../../engines/ink/3.js';
+// painted water: soft patches and short waves over one colour, laid as a pattern that drifts slowly
+const tiles = new Map();
+const water = (g, [deep, light], shift) => {
+  const id = deep + light; let t = tiles.get(id);
+  if (!t) { t = document.createElement('canvas'); t.width = t.height = 240; const h = t.getContext('2d'); let n = 7; const r = () => (n = (n * 16807) % 2147483647) / 2147483647, all = f => { for (const X of [-240, 0, 240]) for (const Y of [-240, 0, 240]) { h.save(); h.translate(X, Y); f(); h.restore(); } }; h.fillStyle = deep; h.fillRect(0, 0, 240, 240);
+    for (let i = 0; i < 26; i++) { const x = r() * 240, y = r() * 240, q = 18 + r() * 34, c = i % 2 ? light : '#1a1430', a = i % 2 ? .22 : .16; all(() => { const m = h.createRadialGradient(x, y, 0, x, y, q); m.addColorStop(0, c); m.addColorStop(1, c + '00'); h.globalAlpha = a; h.fillStyle = m; h.fillRect(x - q, y - q, q * 2, q * 2); }); }
+    h.lineCap = 'round'; for (let i = 0; i < 30; i++) { const x = r() * 240, y = r() * 240, w = 12 + r() * 20; all(() => { h.globalAlpha = .5; h.strokeStyle = light; h.lineWidth = 2.6; h.beginPath(); h.moveTo(x - w, y); h.quadraticCurveTo(x - w / 2, y - 7, x, y); h.quadraticCurveTo(x + w / 2, y + 7, x + w, y); h.stroke(); }); } tiles.set(id, t); }
+  const p = g.createPattern(t, 'repeat'); p.setTransform(new DOMMatrix().translate(shift % 80, (shift * .5) % 80).scale(1 / 3)); return p;
+};
 const lay = st => { const sx = st.w === 3 ? 150 : 124, sy = st.h === 4 ? 142 : 112, x0 = 215 - sx * (st.w - 1) / 2, y0 = 472 - sy * (st.h - 1) / 2; return { sx, sy, xy: p => [x0 + p % st.w * sx, y0 + (p / st.w | 0) * sy] }; };
 const RED = ['#c4362c', '#f08a72'], BLUE = ['#2b6fb0', '#8cc6ee'], MIX = ['#6a4468', '#a98aa2'], DRY = ['#8a6a4c', '#a88a66'], HALF = 13;
 function scene(g, b, api) {
-  const st = api.st, nt = api.night, night = nt ? .42 : 0, L = lay(st), a = L.xy(0), z = L.xy(st.w * st.h - 1); ground(g, b, nt);
+  const st = api.st, nt = api.night, night = nt ? .2 : 0, L = lay(st), a = L.xy(0), z = L.xy(st.w * st.h - 1); ground(g, b, nt);
   g.beginPath(); for (const [p, q] of st.ways) { const [x, y] = L.xy(p), [u, v] = L.xy(q); g.moveTo(x, y); g.lineTo(u, v); } g.lineCap = g.lineJoin = 'round'; for (const [w, c] of [[HALF * 2 + 15, nt ? '#1b2145' : '#4a2c1a'], [HALF * 2 + 11, nt ? '#6f6f92' : '#e3b273'], [HALF * 2 + 2, nt ? '#1b2145' : '#5b3620']]) { g.lineWidth = w; g.strokeStyle = c; g.stroke(); }
-  g.save(); g.lineWidth = 1.4; g.strokeStyle = nt ? 'rgba(20,24,60,.7)' : 'rgba(90,52,28,.7)'; for (const [p, q] of st.ways) { const [x, y] = L.xy(p), [u, v] = L.xy(q), h = y === v; for (let t = 34; t < (h ? L.sx : L.sy) - 22; t += 26) for (const s of [-1, 1]) { g.beginPath(); if (h) { g.moveTo(x + t, y + s * (HALF + 1)); g.lineTo(x + t, y + s * (HALF + 6)); } else { g.moveTo(x + s * (HALF + 1), y + t); g.lineTo(x + s * (HALF + 6), y + t); } g.stroke(); } } g.restore();
+  // the sides are laid of the painter's stones, one row along each side of a channel
+  const open = new Set(st.ways.flatMap(([p, q]) => [p + '>' + q, q + '>' + p])), step = (p, dx, dy) => { const X = p % st.w + dx, Y = (p / st.w | 0) + dy; return X < 0 || Y < 0 || X >= st.w || Y >= st.h ? -1 : Y * st.w + X; }, has = (p, dx, dy) => open.has(p + '>' + step(p, dx, dy)), E = HALF + 4;
+  for (const [p, q] of st.ways) { const [x, y] = L.xy(p), [u, v] = L.xy(q), h = y === v; for (const e of [-1, 1]) { // where no channel leaves on this side the stones run on, to the corner or to the next stretch
+    const end = (n, o) => (has(n, h ? 0 : e, h ? e : 0) ? HALF + .5 : has(n, h ? o : 0, h ? 0 : o) ? 0 : -E - 4), a = end(p, -1), z = end(q, 1), A = (h ? x : y) + a, Z = (h ? u : v) - z; g.save(); g.translate(h ? (A + Z) / 2 : x + e * E, h ? y + e * E : (A + Z) / 2); if (!h) g.rotate(Math.PI / 2); const n = Math.max(1, Math.round((Z - A) / 118)); for (let k = 0; k < n; k++) pic(g, 'kerb', ((k + .5) / n - .5) * (Z - A), 0, (Z - A) / n + .4, 9.5, { night }); g.restore(); } }
 }
 function make(api) {
   const { snd } = api; let bad = null, glow = null, drop = new Map(), flow = 1, was = null, mark = '';
@@ -18,9 +30,9 @@ function make(api) {
     tick(dt) { let live = !!glow || !api.calm.matches; for (const [i, t] of drop) if (t < 1) { drop.set(i, Math.min(1, t + dt * 6)); live = true; } if (flow < 1) { flow = Math.min(1, flow + dt * 2.4); live = true; } if (bad) { live = true; if ((bad.t -= dt * 1.4) <= 0) bad = null; } return live; },
     async play(i) { tap(i); await new Promise(r => setTimeout(r, 330)); }, glow(m) { glow = m.bad !== undefined ? { i: m.bad, c: '#e2482c' } : { i: m.next, c: '#ffd84d' }; api.say(api.word(m.bad !== undefined ? 'bad' : 'next'), 3400); },
     draw(g, now) {
-      const S = st(), s = api.s, L = lay(S), nt = api.night, night = nt ? .3 : 0, A = R.reach(S, s, S.a), B = R.reach(S, s, S.b), beat = .55 + .45 * Math.sin(now / 200), col = p => (A[p] >= 0 && B[p] >= 0 ? MIX : A[p] >= 0 ? RED : B[p] >= 0 ? BLUE : null), move = api.calm.matches ? 0 : now / 26;
+      const S = st(), s = api.s, L = lay(S), nt = api.night, night = nt ? .16 : 0, A = R.reach(S, s, S.a), B = R.reach(S, s, S.b), beat = .55 + .45 * Math.sin(now / 200), col = p => (A[p] >= 0 && B[p] >= 0 ? MIX : A[p] >= 0 ? RED : B[p] >= 0 ? BLUE : null), move = api.calm.matches ? 0 : now / 26;
       // water: every channel to its plank; the red runs in long waves and the blue in short ones
-      const run = (x, y, u, v, c, d) => { if (!c) return; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(u, v); g.lineWidth = HALF * 2 - 2; g.strokeStyle = c[0]; g.stroke(); if (nt) { g.strokeStyle = 'rgba(12,16,50,.25)'; g.stroke(); } g.beginPath(); g.moveTo(x, y); g.lineTo(u, v); g.lineWidth = 3; g.strokeStyle = c[1]; g.setLineDash(c === RED ? [18, 16] : c === BLUE ? [4, 11] : [9, 9]); g.lineDashOffset = -move * d; g.stroke(); g.setLineDash([]); };
+      const run = (x, y, u, v, c, d) => { if (!c) return; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(u, v); g.lineWidth = HALF * 2 - 2; g.strokeStyle = water(g, c, move * .16); g.stroke(); g.save(); g.globalAlpha = .55; g.beginPath(); g.moveTo(x, y); g.lineTo(u, v); g.lineWidth = 2.2; g.strokeStyle = c[1]; g.setLineDash(c === RED ? [16, 20] : c === BLUE ? [5, 12] : [9, 15]); g.lineDashOffset = -move * d; g.stroke(); g.restore(); if (nt) { g.strokeStyle = 'rgba(12,16,50,.25)'; g.stroke(); }  };
       S.ways.forEach(([p, q], i) => { const a = L.xy(p), b = L.xy(q), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (s.includes(i)) { const k = 9 / Math.hypot(m[0] - a[0], m[1] - a[1]); run(...a, m[0] + (a[0] - m[0]) * k, m[1] + (a[1] - m[1]) * k, col(p), 1); run(...b, m[0] + (b[0] - m[0]) * k, m[1] + (b[1] - m[1]) * k, col(q), 1); } else { const d = A[p] >= 0 ? A[q] - A[p] : B[q] - B[p]; run(...a, ...b, col(p), d < 0 ? -1 : 1); } });
       S.stone.forEach(i => { const [x, y, h] = mid(i); for (const k of [-1, 1]) pic(g, 'rocks', x + (h ? 0 : k * 21), y + (h ? k * 20 : 0), 23, null, { night }); });
       // the houses, their spouts and their troughs

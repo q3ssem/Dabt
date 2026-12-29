@@ -5,7 +5,7 @@ const lay = st => { const c = Math.min(62, 356 / st.w, 356 / st.h), x0 = 215 - s
 // where on a stamp's picture its two by two begins, and how wide one of its squares is, as parts of the picture's width
 const stamp = (g, t, x, y, c, o = {}) => pic(g, 'm' + t, x, y + c * .04, c * 2.06, null, o);
 function scene(g, b, api) {
-  const st = api.st, nt = api.night, night = nt ? .34 : 0, L = lay(st), { c } = L, m = 34; ground(g, b, nt); ink.soft(g, ink.box(L.x0 - m, L.y0 - m, st.w * c + 2 * m, st.h * c + 2 * m, 12), { y: 8, blur: 12, a: .45 });
+  const st = api.st, nt = api.night, night = nt ? .18 : 0, L = lay(st), { c } = L, m = 34; ground(g, b, nt); ink.soft(g, ink.box(L.x0 - m, L.y0 - m, st.w * c + 2 * m, st.h * c + 2 * m, 12), { y: 8, blur: 12, a: .45 });
   slice(g, 'bed', L.x0 - m, L.y0 - m, st.w * c + 2 * m, st.h * c + 2 * m + 6, 44, 44, { night });
   st.ask.forEach((v, p) => { if (!v) return; const [x, y] = L.xy(p); pic(g, 'q' + (p * 5 + (p / st.w | 0)) % 3, x, y, c * 1.04, null, { night: nt ? .16 : 0, lift: 2 }); if (v > 1) pic(g, 'gold', x, y - 1, c * .93, null, {}); });
   TRAY.forEach(x => pic(g, 'box', x, TY, 96, 96, { night, lift: 4 }));
@@ -28,7 +28,7 @@ function make(api) {
     tick(dt) { let live = !!hold || !!glow; if (fly) { live = true; if ((fly.k += dt * 3) >= 1) { const m = fly.m; fly = null; press(m); } } if (bad) { live = true; if ((bad.t -= dt * 1.5) <= 0) bad = null; } for (const w of wet) w.t -= dt * 2; if (wet.length) live = true; wet = wet.filter(w => w.t > 0); return live; },
     async play(m) { fly = { m, k: 0 }; api.wake(); while (fly) await new Promise(r => setTimeout(r, 16)); await new Promise(r => setTimeout(r, 160)); }, glow(m) { glow = m.bad !== undefined ? { m: api.s[m.bad], c: '#e2482c' } : { m: m.next, c: '#ffd84d' }; api.say(api.word(m.bad !== undefined ? 'bad' : 'next'), 3200); },
     draw(g, now) {
-      const S = st(), L = lay(S), { c } = L, nt = api.night, t = R.inked(S, api.s), beat = .55 + .45 * Math.sin(now / 200), night = nt ? .3 : 0;
+      const S = st(), L = lay(S), { c } = L, nt = api.night, t = R.inked(S, api.s), beat = .55 + .45 * Math.sin(now / 200), night = nt ? .16 : 0;
       t.forEach((v, p) => { if (!v) return; const [x, y] = L.xy(p), full = v === S.ask[p]; if (v === 1 && S.ask[p] === 2) pic(g, 'ink', x, y - 1, c * .72, null, { a: .5 }); else { pic(g, 'ink', x, y - 1, c * .72); if (v > 1) { g.beginPath(); g.arc(x, y - 1, c * .15, 0, 7); g.fillStyle = '#d9a441'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = '#7a2a18'; g.stroke(); } } if (full) { g.beginPath(); g.arc(x, y - 1, c * .4, 0, 7); g.fillStyle = 'rgba(206,48,32,.16)'; g.fill(); } });
       // a line round each print, so that it can be found again and lifted
       const edge = (m, col, a, w) => { const C = R.cells(S, m), has = p => C.includes(p); g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; for (const p of C) { const [x, y] = L.xy(p), h = c / 2 - 3; for (const [q, A] of [[p - 1, [-h, -h, -h, h]], [p + 1, [h, -h, h, h]], [p - S.w, [-h, -h, h, -h]], [p + S.w, [-h, h, h, h]]]) { const side = Math.abs(q - p) === 1 && (q / S.w | 0) !== (p / S.w | 0); if (has(q) && !side) continue; g.beginPath(); g.moveTo(x + A[0], y + A[1]); g.lineTo(x + A[2], y + A[3]); g.stroke(); } } g.restore(); };

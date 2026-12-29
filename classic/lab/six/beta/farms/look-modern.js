@@ -2,7 +2,7 @@
 import * as R from './rules.js'; import MAP from './pieces.js'; import { art, load, pic, ground, weave } from '../../engines/ink/2.js'; import * as ink from '../../engines/ink/1.js'; import { halo, slice } from '../../engines/ink/3.js';
 const lay = st => { const c = Math.min(400 / st.w, 470 / st.h, 74), x0 = 215 - st.w * c / 2, y0 = 500 - st.h * c / 2; return { c, x0, y0, xy: p => [x0 + (p % st.w + .5) * c, y0 + ((p / st.w | 0) + .5) * c], at: (x, y) => { const X = Math.floor((x - x0) / c), Y = Math.floor((y - y0) / c); return X < 0 || Y < 0 || X >= st.w || Y >= st.h ? -1 : Y * st.w + X; } }; };
 function scene(g, b, api) {
-  const st = api.st, nt = api.night, night = nt ? .42 : 0, L = lay(st), { c } = L, W = st.w * c, H = st.h * c; ground(g, b, nt); ink.soft(g, ink.box(L.x0 - 10, L.y0 - 10, W + 20, H + 20, 8), { y: 6, blur: 11, a: .45 });
+  const st = api.st, nt = api.night, night = nt ? .2 : 0, L = lay(st), { c } = L, W = st.w * c, H = st.h * c; ground(g, b, nt); ink.soft(g, ink.box(L.x0 - 10, L.y0 - 10, W + 20, H + 20, 8), { y: 6, blur: 11, a: .45 });
   slice(g, 'soil', L.x0 - 11, L.y0 - 11, W + 22, H + 22, 18, 13, { night }); g.lineWidth = 1.6; g.strokeStyle = nt ? 'rgba(20,20,50,.5)' : 'rgba(110,60,28,.45)'; g.setLineDash([5, 5]); g.beginPath(); for (let i = 1; i < st.w; i++) { g.moveTo(L.x0 + i * c, L.y0); g.lineTo(L.x0 + i * c, L.y0 + H); } for (let i = 1; i < st.h; i++) { g.moveTo(L.x0, L.y0 + i * c); g.lineTo(L.x0 + W, L.y0 + i * c); } g.stroke(); g.setLineDash([]);
 }
 function make(api) {
@@ -16,7 +16,7 @@ function make(api) {
     tick(dt) { let live = !!hold || !!glow || (api.s.length && !api.calm.matches); for (const [k, v] of grow) if (v < 1) { grow.set(k, Math.min(1, v + dt * 2)); live = true; } if (bad) { live = true; if ((bad.t -= dt * 1.2) <= 0) bad = null; } return live; },
     async play(q) { draw_(q); await new Promise(r => setTimeout(r, 420)); }, glow(m) { glow = m.bad ? { q: m.bad, c: '#e2482c' } : { q: m.next, c: '#ffd84d' }; api.say(api.word(m.bad ? 'bad' : 'next'), 3600); },
     draw(g, now) {
-      const S = st(), L = lay(S), { c } = L, nt = api.night, night = nt ? .34 : 0, beat = .55 + .45 * Math.sin(now / 200), rect = q => { const [a, z] = R.tidy(S, q).map(L.xy); return [a[0] - c / 2, a[1] - c / 2, z[0] - a[0] + c, z[1] - a[1] + c]; }, u = c / 60, move = api.calm.matches ? 0 : now / 30;
+      const S = st(), L = lay(S), { c } = L, nt = api.night, night = nt ? .18 : 0, beat = .55 + .45 * Math.sin(now / 200), rect = q => { const [a, z] = R.tidy(S, q).map(L.xy); return [a[0] - c / 2, a[1] - c / 2, z[0] - a[0] + c, z[1] - a[1] + c]; }, u = c / 60, move = api.calm.matches ? 0 : now / 30;
       const all = api.s.map(q => ({ q, hi: R.isHigh(S, q), r: rect(q), t: grow.get(id(q)) ?? 1, by: R.isHigh(S, q) ? [] : R.from(S, api.s, q) }));
       for (const o of all.filter(o => !o.hi)) { const [x, y, w, h] = o.r; slice(g, o.by.length ? 'wet' : 'dry', x + 1, y + 1, w - 2, h - 2, 22, 13 * u, { night, a: Math.min(1, o.t * 2) }); }
       for (const o of all.filter(o => o.hi)) { const [x, y, w, h] = o.r, i = art.high, H = i.height, f = .3, k = 17 * u; g.save(); g.globalAlpha = Math.min(1, o.t * 2); ink.soft(g, ink.box(x + 1, y + 1, w - 2, h - 2, 8), { y: 5, blur: 6, a: .45 }); slice(g, 'high', x + .5, y - 3 * u, w - 1, h + 2 * u, 40, 17 * u, { night }); g.restore(); }
