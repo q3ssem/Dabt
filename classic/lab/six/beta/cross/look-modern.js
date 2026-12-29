@@ -6,7 +6,7 @@ const V = { N: [0, -1], S: [0, 1], W: [-1, 0], E: [1, 0] }, H = 26, ROAD = 52, Z
 // people keep to the right: seen from the crossing, the lane that leaves is on the right hand, the one that comes on the left
 const street = (way, y, board, first, gap) => { const [dx, dy] = V[way], rx = -dy * H, ry = dx * H; return { way, y, board, dx, dy, in: [X - rx, y - ry], out: [X + rx, y + ry], first, gap, at(i) { const k = first + i * gap; return [X - rx + dx * k, y - ry + dy * k]; } }; };
 const PLAN = {
-  1: { streets: [street('N', 432, [304, 330], 80, 48), street('W', 432, [124, 352], 82, 53), street('E', 432, [304, 512], 82, 53), street('S', 432, [126, 514], 80, 48)], lamps: [82, 570] },
+  1: { streets: [street('N', 432, [352, 262], 80, 48), street('W', 432, [96, 262], 82, 53), street('E', 432, [340, 572], 82, 53), street('S', 432, [60, 612], 80, 48)], lamps: [82, 540] },
   2: { streets: [street('N', 330, [304, 242], 80, 48), street('W', 330, [124, 250], 82, 53), street('E', 330, [304, 410], 82, 53), street('S', 560, [126, 642], 80, 48), street('W', 560, [124, 480], 82, 53), street('E', 560, [304, 640], 82, 53)], lamps: [82, 420] }
 };
 const P = st => PLAN[st.map].streets, LONG = 700;

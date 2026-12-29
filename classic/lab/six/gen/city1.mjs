@@ -1,0 +1,19 @@
+// Three quarters of the town. A lattice of 4 streets down and 5 across; a cell is a crossing or the middle of a street, so the old rules hold as they are.
+// cut: streets that are not there (their two blocks grow into one). homes: middles of streets across, with a house above them whose door opens on that street
+import * as R from '../beta/taxi/rules.js'; import { rng, R_ } from './u.mjs'; import fs from 'fs';
+const N = 7, M = 9, id = (x, y) => y * N + x;
+export const CITY = [
+  { name: 'market', cut: [[3, 2], [2, 3], [5, 4], [4, 7], [1, 6]]},
+  { name: 'oasis', cut: [[2, 1], [1, 4], [4, 3], [5, 6], [3, 6]]},
+  { name: 'old', cut: [[5, 2], [2, 5], [4, 1], [3, 4], [1, 2], [4, 7]]}];
+for (const c of CITY) c.homes = [2, 4, 6, 8].flatMap(y => [1, 3, 5].map(x => [x, y])).filter(h => !c.cut.some(q => q[0] === h[0] && q[1] === h[1]));
+export const base = c => { const w = []; for (let y = 0; y < M; y++) for (let x = 0; x < N; x++) if ((x & 1 && y & 1) || c.cut.some(q => q[0] === x && q[1] === y)) w.push(id(x, y)); return { n: N, m: M, w, e: [], d: [] }; };
+const dist = (st, a, dn, free) => { const d = Array(N * M).fill(99), q = [a]; d[a] = 0; for (const p of q) for (const t of R.next(st, p, dn, free)) if (d[t] > 90) { d[t] = d[p] + 1; q.push(t); } return d; }, bits = x => x.toString(2).replace(/0/g, '').length;
+const trick = (st, mode) => { let s = R.fresh(st); for (let g = 0; g < 140; g++) { const r = R.read(st, s); if (r.dn === R.all(st)) return true; if (r.left <= 0) return false; const D = dist(st, r.p, r.dn), home = [], wait = []; st.a.forEach((p, i) => { if ((r.dn >> i) & 1) return; if ((r.on >> i) & 1) home.push(st.b[i]); else if (bits(r.on) < st.cap) wait.push(p); }); const c = mode === 1 && home.length ? home : mode === 2 && wait.length ? wait : [...home, ...wait], go = c.sort((x, y) => D[x] - D[y])[0]; if (D[go] > 90) return false; const B = dist(st, go, r.dn); s = [...s, R.next(st, r.p, r.dn).sort((x, y) => B[x] - B[y])[0]]; } return false; };
+if (process.argv[2]) {
+  const P = [[0, 3, 1, 20, 36], [0, 4, 1, 28, 44], [0, 4, 2, 32, 50], [0, 5, 2, 36, 56], [0, 5, 2, 44, 66]], out = []; let seed = 5;
+  for (const [ci, k, d, lo, hi] of P) { const c = CITY[ci], B = base(c), mids = [...Array(N * M).keys()].filter(p => !B.w.includes(p) && ((p % N) & 1 ^ ((p / N | 0) & 1))), homes = c.homes.map(h => id(...h)); if (homes.some(h => B.w.includes(h))) throw Error('home on no street ' + c.name); let best = null, seen = 0, tried = 0; const t0 = Date.now(), D0 = dist({ ...B }, homes[0], 0); if (mids.some(m => D0[m] > 90)) throw Error('cut off ' + c.name);
+    while (Date.now() - t0 < 25000) { tried++; const q = R_(rng(++seed * 2689 % 2147483646 + 1)), H = q.shuf(homes).slice(0, k), wait = q.shuf(mids.filter(m => !homes.includes(m))).slice(0, k + 1); let st = { ...B, w: B.w, cap: 2, s: wait[k], a: wait.slice(0, k), b: H, par: 90 }; if (st.a.some((x, i) => dist(st, x, 0)[st.b[i]] < 4)) continue; const who = q.shuf([...Array(k).keys()]), E = mids.filter(m => !homes.includes(m) && !wait.includes(m)).flatMap(m => R.next(B, m, 0).map(x => [m, x])); st.d = q.shuf(E).slice(0, d).map((e, i) => [...e, who[i]]); st = { ...st }; const W = R.way(st, { p: st.s, on: 0, dn: 0, left: 90 }); if (!W || W.length < lo || W.length > hi) continue; const F = R.way(st, { p: st.s, on: 0, dn: 0, left: 90 }, true); if (F.length >= W.length) continue; st.par = W.length; if ([0, 1, 2].some(m => trick(st, m))) continue; seen++; const score = W.length - F.length + W.length * .3; if (!best || score > best.score) best = { score, F: F.length, st: { ...st, sol: W } }; }
+    if (!best) { console.log(c.name, 'none', tried); continue; } console.log(c.name, 'streets', mids.length, 'riders', k, 'fuel', best.st.par, 'with open shutters', best.F, 'good boards', seen, 'of', tried); out.push({ city: ci + 1, ...best.st }); }
+  fs.writeFileSync('/tmp/city_stages.json', JSON.stringify(out));
+}
