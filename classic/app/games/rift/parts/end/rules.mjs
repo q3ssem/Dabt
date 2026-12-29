@@ -62,15 +62,6 @@ export function pushes(st, s0, cap = 60000, visit, far) {
     } }
   } return { path: null, n: F.size };
 }
-/** نقلات سحب كاملة من مسار الدفعات: يمشي كل منهما إلى خلف ما يدفعه، ويتنحّى الآخر إن وقف في الطريق */
-export function walkOut(st, path) {
-  let s = fresh(st); const sol = [], put = (r, d) => { const b = step(st, s, [r, d]); if (b.why) return false; s = b; const l = sol[sol.length - 1]; if (l && l[0] === r && l[1] === d) l[2]++; else sol.push([r, d, 1]); return true; };
-  const route = (r, to, avoid) => { const D = new Int16Array(A).fill(-1), q = [s.w[r]]; D[s.w[r]] = s.w[r]; for (let i = 0; i < q.length; i++) for (let d = 0; d < 4; d++) { const t = go(q[i], d); if (t >= 0 && D[t] < 0 && !st.walls.includes(t) && !s.p.includes(t) && !avoid.includes(t)) { D[t] = q[i]; q.push(t); } } const ok = typeof to === 'function' ? q.find(to) : to; if (ok === undefined || D[ok] < 0) return null; const o = []; for (let c = ok; c !== s.w[r]; c = D[c]) o.unshift([0, 1, 2, 3].find(d => go(D[c], d) === c)); return o; };
-  let budget = 160; const run = (i) => { if (i === path.length) return true; if (budget-- < 0) return false; const [r, d, c] = path[i], e = go(c, (d + 2) % 4), u = go(c, d), save = s, len = JSON.stringify(sol), back = () => { s = save; sol.length = 0; sol.push(...JSON.parse(len)); };
-    const spots = [null]; for (let x = 0; x < A; x++) if (route(1 - r, x, []) && x !== s.w[1 - r]) spots.push(x); const far = c => c === null ? 0 : Math.abs(X(c) - X(s.w[1 - r])) + Math.abs(Y(c) - Y(s.w[1 - r])); spots.sort((a, b) => far(a) - far(b));
-    let tries = 0; for (const x of spots) { if (tries > 3 || budget < 0) break; if (x !== null) { const q = route(1 - r, x, [s.w[r]]); if (!q) continue; if (!q.every(d => put(1 - r, d))) { back(); continue; } } const q = s.w[1 - r] === e || s.w[1 - r] === u ? null : route(r, e, [s.w[1 - r]]); if (q && q.every(d => put(r, d)) && put(r, d)) { tries++; if (run(i + 1)) return true; } back(); } return false; };
-  return run(0) ? sol : null;
-}
 /** التلميح: undefined يترك البحث للهيكل. push دفعة، وback لفّ الشريط */
 export function hint(st, s) {
   if (st.kind === 'pair') { const q = pushes(st, s); return q.path?.length ? { push: q.path[0] } : null; }

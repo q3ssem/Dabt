@@ -1,5 +1,5 @@
-// The story as the app sees it: how many scenes each part has, and how its four saves become one. The puzzles' own rules are in parts/*/rules.mjs.
-// set and redo are written by the parts themselves; they must stay as they are there, or a part begins anew.
+// The story as the app sees it: how many scenes each part has, and how its four saves become one. The puzzles' own rules are in parts/*/rules*.mjs.
+// set and redo stay as they are for good: they come with every player's saves.
 export const PARTS = { meet: { n: 12, set: 1205, redo: 8 }, before: { n: 18, set: 1801, redo: 3 }, end: { n: 6, set: 601, redo: 1 } }, ALL = 36;
 /** منتصف فصل من البيت (parts/home) */
 const HOUSE = 'lab-story-house:v1';

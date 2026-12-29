@@ -49,7 +49,7 @@ const CSS = `
 .ui.mp .nd.nw::after{content:"";position:absolute;z-index:-1;inset:-7%;border-radius:50%;background:#ffe9a0;box-shadow:0 0 12px 7px #ffd047,0 0 30px 14px #ffb92e99;animation:gl 1.8s ease-in-out infinite}@keyframes gl{50%{opacity:.55}}
 .ui .cd{--w:min(100vw - 28px,350px);inset:auto 0 max(var(--sbottom,env(safe-area-inset-bottom)),8px);width:var(--w);max-width:none;max-height:calc(100% - 16px);padding:calc(var(--w)*.645) calc(var(--w)*.125) calc(var(--w)*.215);border:1px solid transparent;border-radius:0;border-image:${u('card')} 600 210 240 210 fill/calc(var(--w)*.6529) calc(var(--w)*.2285) calc(var(--w)*.2612) stretch;background:none;box-shadow:none;filter:drop-shadow(0 10px 22px #000b);text-align:center;color:#2f1c0f}
 .ui .cd .rnd{position:absolute;left:50%;top:calc(var(--w)*.3865);width:calc(var(--w)*.412);aspect-ratio:1;translate:-50% -50%}.ui .cd h2{font-size:25px}.ui .cd p{margin:0 0 10px}.ui .cd p:empty{display:none}
-.ui .cd .sc{gap:6px;margin-bottom:8px}.ui .cd .sc button,.night.ui .cd .sc button{min-height:44px;padding:0 12px;border-radius:10px;background:#7a4a1f1c;box-shadow:inset 0 0 0 1.5px #a9793f88;font-size:16px}
+
 .ui .cd .rw{gap:6px}.ui .cd .rw button{${pill('grey')};min-height:52px;padding:0 6px;box-shadow:none;color:#2b1a0c;font-size:16px;white-space:nowrap}.ui .cd .rw .go{border-image-source:${u('gold')};background:none;color:#3a1c06;font-size:19px}.ui .cd .rw .go:not(:only-child){font-size:16px}
 .ui.ol .nv button,.ui.al .nv button{${pill('gold')};min-width:112px;box-shadow:none;color:#3a1c06}.ui.al .nv button:disabled{border-image-source:${u('grey')};opacity:.75}
 @media (prefers-reduced-motion:reduce){.ui *{animation:none!important;transition:none!important}}`;
