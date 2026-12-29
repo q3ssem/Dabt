@@ -1,7 +1,7 @@
 // The three parts prove their own answers; here also that the app's side agrees with them and that nothing kept is lost on the way.
 import { execFileSync } from 'node:child_process'; import { readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { PARTS, ALL, give, put } from './rules.js';
 export default async ok => {
-  try { const h = execFileSync(process.execPath, [fileURLToPath(new URL('parts/home/check.mjs', import.meta.url))], { encoding: 'utf8', maxBuffer: 1e8 }); ok(h.split('\n').filter(l => l.startsWith('الفصل ')).length === 11, 'البيت: الفصول 2–12 وعينة 14'); } catch (e) { ok(false, `البيت: ${(e.stdout || e.message).slice(-200)}`); }
+  try { const h = execFileSync(process.execPath, [fileURLToPath(new URL('parts/home/check.mjs', import.meta.url))], { encoding: 'utf8', maxBuffer: 1e8 }); ok(h.split('\n').filter(l => l.startsWith('الفصل ')).length === 16, 'البيت: الفصول 2–18'); } catch (e) { ok(false, `البيت: ${(e.stdout || e.message).slice(-200)}`); }
   for (const [p, q] of Object.entries(PARTS)) {
     let out = ''; try { out = execFileSync(process.execPath, [fileURLToPath(new URL(`parts/${p}/check.mjs`, import.meta.url))], { encoding: 'utf8', maxBuffer: 1e8 }); ok(true); } catch (e) { ok(false, `${p}: ${(e.stdout || '').split('\n').filter(l => l.startsWith('خطأ'))[0]}`); }
     ok(out.split('\n').filter(l => l.includes(': أقصر حل') || l.includes(': أقل')).length >= q.n - 1, `${p}: كل المشاهد مفحوصة`); const { STAGES } = await import(`./parts/${p}/stages.mjs`), src = readFileSync(new URL(`parts/${p}/app.mjs`, import.meta.url), 'utf8'), rev = +src.match(/rev: (\d+)/)[1], redo = +src.match(/redo: \[(\d+)/)[1];
