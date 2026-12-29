@@ -1,5 +1,5 @@
 // فصول البيت بعد الأول. كل فصل: قواعده في rulesN.mjs، وهنا نصه وما يفعله باللمس والرسم. api من play.mjs.
-import * as R2 from './rules2.mjs'; import * as R3 from './rules3.mjs'; import * as R4 from './rules4.mjs'; import { CHAPTERS } from '../meet/story.mjs';
+import * as R2 from './rules2.mjs'; import * as R3 from './rules3.mjs'; import * as R4 from './rules4.mjs'; import { CHAPTERS } from '../meet/story.mjs'; import { five, six } from './chapters5.mjs';
 const TAU = Math.PI * 2, NAME = { clock: 'الساعة', k: 'باب المطبخ', w: 'باب غرفة العمل', h: 'ممسحة الباب', books: 'خزانة الكتب', plant: 'الركن الأيسر', low: 'الطاولة المنخفضة', tea: 'طاولة الشاي', chair: 'الكرسي', chest: 'الصندوق', plates: 'خزانة الصحون', stove: 'الموقد', pans: 'رفّ القدور', drawers: 'خزانة الأدراج', basket: 'سلة الخبز', jug: 'الإبريق', barrel: 'البرميل', table: 'المائدة', crate: 'الصندوق الصغير', desk: 'المكتب' };
 const WARM = { L: { hearth: 'منذ أمس وهي دافئة. لم أطفئها.', stove: 'أصبح يشتعل من أول مرة.' }, F: { stove: 'أبقيه مشتعلًا، لتدفأ غرفتها.', hearth: 'مدفأتها أدفأ من مدفأتي. لا بأس.' } };
 /* ================= 2: الطرقة الثالثة ================= */
@@ -75,9 +75,9 @@ const four = api => {
       if (r.ev === 'lit') { [523, 659, 784, 1047].forEach((f, i) => api.tone(f, .8, .09, i * .1)); api.busy++; await api.wait(500); api.busy--; return api.say(T.lit); }
     },
     hint() { const s = api.s, h = T.hint, o = asked++; if (s.lit) return s.photo.L && s.photo.F ? h.rift : h.photo; if (!s.set) return s.hand.L ? h.set : h.gap; if (s.cover.L.some(Boolean)) return h.L; if (s.cover.F.some(Boolean)) return h.F; return R4.trace(s, 'L').hit ? h.b : R4.trace(s, 'F').hit ? h.a : o % 2 ? h.b : h.a; },
-    sprites(w, r, L) { if (r !== 'h') return; G.forEach(([, y], i) => L.push([y, () => glass(w, i)])); const s = api.s, [a, b] = R4.GOAL[w]; if (s.lit && !s.photo[w]) L.push([b, () => { api.glow(a, b, 44, '255,240,190', .8); g().drawImage(api.art[w === 'L' ? 'mem_photo_left' : 'mem_photo_right'], a - 17, b - 20, 34, 34); }]); },
+    sprites(w, r, L) { if (r !== 'h') return; G.forEach(([, y], i) => L.push([y, () => glass(w, i)])); const s = api.s, [a, b] = R4.GOAL[w]; if (s.lit && !s.photo[w]) L.push([b, () => { api.glow(a, b, 44, '255,240,190', .8); g().drawImage(api.ink[w === 'L' ? 'it_photo_left' : 'it_photo_right'], a - 19, b - 22, 38, 38); }]); },
     under(w, r) { if (r !== 'h') return; const [a, b] = R4.GOAL[w]; if (!api.s.lit) { const c = g(); c.save(); c.globalAlpha = .55; api.soft(a, b, 20, 9, .5); c.restore(); } },
     over(w, r) { if (r !== 'h') return; const c = g(), { P, hit } = R4.trace(api.s, w); c.save(); c.globalCompositeOperation = 'lighter'; c.lineJoin = 'round'; c.lineCap = 'round'; for (const [l, q] of [[13, 'rgba(255,190,80,.16)'], [6, 'rgba(255,214,120,.35)'], [2.2, 'rgba(255,246,210,.9)']]) { c.lineWidth = l + Math.sin(api.t * 4) * .5; c.strokeStyle = q; c.beginPath(); P.forEach(([x, y], i) => i ? c.lineTo(x, y - 9) : c.moveTo(x, y)); c.stroke(); } c.restore(); const [x, y] = P[P.length - 1]; api.glow(x, y - 9, hit ? 46 : 20, '255,226,150', .6); }
   };
 };
-export const PLUG = { 2: two, 3: three, 4: four }, COUNT = 4;
+export const PLUG = { 2: two, 3: three, 4: four, 5: five, 6: six }, COUNT = 6;
