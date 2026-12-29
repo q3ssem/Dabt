@@ -50,8 +50,12 @@ function make(api) {
     const joins = R.joins(st(), s, i), w = road(st(), i, b); trips.push({ a: i, b, k: KIND[st().map][b], w, d: -.01, n: s.n + (joins ? 0 : 1) }); if (!joins) { flash = 1; snd.cut('click', { len: .14, vol: .45, rate: .8 }); }
     glow = -1; snd.tone([523, 587, 659, 784][Math.min(3, joins ? s.g.length : 0)], .28, .07); api.commit(R.apply(st(), s, i)); api.wake();
   };
-  // the moving line that shows where a car goes
-  const dots = (g, w, d, now, c, al = 1) => { const i = along(w, Math.max(0, d))[4], q = w.o.slice(i).filter((_, j) => w.D[i + j] <= w.len); if (q.length < 2) return; g.save(); g.globalAlpha *= al; g.lineCap = g.lineJoin = 'round'; g.beginPath(); q.forEach((m, j) => (j ? g.lineTo(...m) : g.moveTo(...m))); g.setLineDash([.1, 13]); g.lineDashOffset = api.calm.matches ? 0 : -now / 26; g.lineWidth = 9; g.strokeStyle = '#3a281e'; g.stroke(); g.lineWidth = 5.5; g.strokeStyle = c; g.stroke(); g.restore(); };
+  // the arrow that shows where a car goes: one whole line, its head always in sight before the car
+  const dots = (g, w, d, now, c, al = 1) => {
+    const end = Math.min(w.clear === undefined ? w.len : Math.max(w.clear + 62, d + 46), w.D[w.D.length - 1]), a = along(w, Math.max(0, d)), z = along(w, end); if (end - d < 16) return;
+    const q = [[a[0], a[1]], ...w.o.filter((_, j) => w.D[j] > d + 1 && w.D[j] < end - 9)], line = () => { g.beginPath(); q.forEach((m, j) => (j ? g.lineTo(...m) : g.moveTo(...m))); g.stroke(); }, head = k => { g.beginPath(); g.moveTo(3 + k, 0); g.lineTo(-13 - k * .6, -11 - k); g.lineTo(-13 - k * .6, 11 + k); g.closePath(); g.fill(); };
+    g.save(); g.globalAlpha *= al; g.lineCap = g.lineJoin = 'round'; g.lineWidth = 10; g.strokeStyle = g.fillStyle = '#3a281e'; line(); g.save(); g.translate(z[0], z[1]); g.rotate(Math.atan2(z[3], z[2])); head(3); g.restore(); g.lineWidth = 6; g.strokeStyle = g.fillStyle = c; line(); g.translate(z[0], z[1]); g.rotate(Math.atan2(z[3], z[2])); head(0); g.restore();
+  };
   const trace = (g, w) => { g.save(); g.lineCap = g.lineJoin = 'round'; g.beginPath(); w.o.forEach((m, j) => { if (w.D[j] < 30 || w.D[j] > w.len) return; g.lineTo(...m); }); g.lineWidth = 20; g.strokeStyle = api.night ? 'rgba(96,206,130,.2)' : 'rgba(64,150,72,.26)'; g.stroke(); g.restore(); };
   return {
     get idle() { return !trips.length; }, way(i) { return [p()[i].at(0), p()[i].at(0)]; }, sync() { hold = glow = -1; bad = null; trips = []; step = step.map(() => 0); flash = 0; }, rush() { glow = -1; },

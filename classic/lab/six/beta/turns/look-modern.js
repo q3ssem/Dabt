@@ -19,7 +19,7 @@ function road(st, a, b, from) {
   if (far) { const l = B.y > cy ? X - H : X + H; if (lane === null) to(l, y); else if (lane !== l) { to(lane, cy); to(l, cy); } lane = l; }
   if (B.dy === 0) { if (lane !== null) to(lane, B.out[1]); else if (y !== B.out[1]) { to(X, y); to(X, B.out[1]); } to(X + B.dx * LONG, B.out[1]); }
   else { if (lane === null) to(B.out[0], y); else if (lane !== B.out[0]) { to(lane, B.y); to(B.out[0], B.y); } to(B.out[0], B.y + B.dy * LONG); }
-  return smooth(L);
+  const w = smooth(L), gone = w.o.findIndex((q, i) => i > 3 && ((q[0] - X) * B.dx + (q[1] - B.y) * B.dy) > 74); w.clear = gone > 0 ? w.D[gone] : 0; return w;
 }
 function smooth(L) {
   L = L.map(q => [q[0], q[1]]).filter((q, i, l) => !i || Math.hypot(q[0] - l[i - 1][0], q[1] - l[i - 1][1]) > .5); const o = [L[0]], add = (x, y) => { const q = o[o.length - 1], d = Math.hypot(x - q[0], y - q[1]), n = Math.max(1, Math.ceil(d / 5)); for (let i = 1; i <= n; i++) o.push([q[0] + (x - q[0]) * i / n, q[1] + (y - q[1]) * i / n]); };
@@ -56,8 +56,12 @@ function make(api) {
     trips.push({ a, b, k, w, d: 0 }); if (a < R.YARD) step[a] = 1; sel = -1; glow = null; snd.cut('scrape', { len: .5, vol: .2, rate: .7, low: 1400 }); if (b < R.YARD) snd.tone(523 + 60 * (api.s.o.reduce((x, y) => x + y, 0) % 6), .25, .07); api.commit(R.apply(st(), s, [a, b])); if (!api.busy && !api.over && !R.moves(st(), api.s).length && R.left(st(), api.s)) api.say(api.word('stop'), 4200); api.wake();
   };
   const tap = a => { const o = R.outs(st(), api.s, a); if (o.length === 1) return go(a, o[0]); if (o.length > 1) { sel = sel === a ? -1 : a; if (sel === a) { snd.cut('click', { len: .1, vol: .3 }); api.say(api.word('pick'), 2600); } return; } if (a >= R.YARD) return no(a, 'stay'); go(a, R.YARD); };
-  // the moving line that shows where a car goes
-  const dots = (g, w, d, now, c, al) => { const i = along(w, d)[4], q = w.o.slice(i).filter((_, j) => w.D[i + j] <= w.len); if (q.length < 2) return; g.save(); g.globalAlpha *= al; g.lineCap = g.lineJoin = 'round'; g.beginPath(); q.forEach((m, j) => (j ? g.lineTo(...m) : g.moveTo(...m))); g.setLineDash([.1, 13]); g.lineDashOffset = api.calm.matches ? 0 : -now / 26; g.lineWidth = 9; g.strokeStyle = '#3a281e'; g.stroke(); g.lineWidth = 5.5; g.strokeStyle = c; g.stroke(); g.restore(); };
+  // the arrow that shows where a car goes: one whole line, its head always in sight before the car
+  const dots = (g, w, d, now, c, al = 1) => {
+    const end = Math.min(w.clear === undefined ? w.len : Math.max(w.clear + 62, d + 46), w.D[w.D.length - 1]), a = along(w, Math.max(0, d)), z = along(w, end); if (end - d < 16) return;
+    const q = [[a[0], a[1]], ...w.o.filter((_, j) => w.D[j] > d + 1 && w.D[j] < end - 9)], line = () => { g.beginPath(); q.forEach((m, j) => (j ? g.lineTo(...m) : g.moveTo(...m))); g.stroke(); }, head = k => { g.beginPath(); g.moveTo(3 + k, 0); g.lineTo(-13 - k * .6, -11 - k); g.lineTo(-13 - k * .6, 11 + k); g.closePath(); g.fill(); };
+    g.save(); g.globalAlpha *= al; g.lineCap = g.lineJoin = 'round'; g.lineWidth = 10; g.strokeStyle = g.fillStyle = '#3a281e'; line(); g.save(); g.translate(z[0], z[1]); g.rotate(Math.atan2(z[3], z[2])); head(3); g.restore(); g.lineWidth = 6; g.strokeStyle = g.fillStyle = c; line(); g.translate(z[0], z[1]); g.rotate(Math.atan2(z[3], z[2])); head(0); g.restore();
+  };
   return {
     get idle() { return !trips.length; }, way([a, b]) { const [x, y] = spot(a); return [[x, y], b >= R.YARD ? [p().yard.x[0], p().yard.y] : p().streets[b].board]; },
     sync() { hold = bad = glow = null; trips = []; sel = -1; step = step.map(() => 0); turn = turn.map(() => 0); }, rush() { trips = []; glow = null; },
