@@ -41,8 +41,9 @@ function scene(g, b, api) {
   p.streets.forEach((q, j) => { if (st.out[j].length) for (const k of q.dx ? [104, 180] : [104, 188]) { g.save(); g.translate(q.out[0] + q.dx * k, q.out[1] + q.dy * k); g.rotate(Math.atan2(q.dy, q.dx)); g.globalAlpha = .75; g.beginPath(); g.moveTo(-15, -2.5); g.lineTo(2, -2.5); g.lineTo(2, -9); g.lineTo(15, 0); g.lineTo(2, 9); g.lineTo(2, 2.5); g.lineTo(-15, 2.5); g.closePath(); g.fill(); g.restore(); } });
   // the yard, open to the street beside it
   const [x, y, w, h] = p.yard.box; g.save(); g.beginPath(); g.roundRect(x, y, w, h, 7); g.fillStyle = st.map === 1 ? (nt ? '#58507c' : '#a87661') : nt ? '#3c4163' : '#5a5150'; g.fill();
-  if (art.ground) { g.clip(); for (let u = x; u < x + w; u += 60) for (let v = y; v < y + h; v += 60) pic(g, 'ground', u + 30, v + 30, 60.4, null, { night: nt ? .4 : 0 }); } g.restore(); g.fillStyle = st.map === 1 ? (nt ? '#58507c' : '#a87661') : nt ? '#3c4163' : '#5a5150'; g.fillRect(x + w - 12, y + 3, 24, 27);
-  g.beginPath(); g.roundRect(x, y, w, h, 7); g.lineWidth = 3; g.strokeStyle = nt ? '#231f45' : '#7c4d30'; g.stroke(); g.fillRect(x + w - 6, y + 4, 12, 25); g.lineWidth = 2.5; g.strokeStyle = nt ? '#231f45' : '#7c4d30'; mark(x + w - 1, y + 2, X - ROAD + 5, y + 2); mark(x + w - 1, y + 31, X - ROAD + 5, y + 31);
+  const edge = X - ROAD + 6, lay = () => { g.beginPath(); g.roundRect(x, y, w, h, 7); g.rect(x + w - 8, y + 2, edge - x - w + 8, 29); }; g.restore();
+  if (art.ground) { g.save(); lay(); g.clip(); for (let u = x; u < edge; u += 60) for (let v = y; v < y + h; v += 60) pic(g, 'ground', u + 30, v + 30, 60.4, null, { night: nt ? .4 : 0 }); g.restore(); }
+  g.beginPath(); g.moveTo(edge, y + 2); g.lineTo(x + 7, y + 2); g.quadraticCurveTo(x, y + 2, x, y + 9); g.lineTo(x, y + h - 7); g.quadraticCurveTo(x, y + h, x + 7, y + h); g.lineTo(x + w - 7, y + h); g.quadraticCurveTo(x + w, y + h, x + w, y + h - 7); g.lineTo(x + w, y + 31); g.lineTo(edge, y + 31); g.lineWidth = 3; g.strokeStyle = nt ? '#231f45' : '#7c4d30'; g.stroke();
   g.strokeStyle = chalk; for (let j = 0; j < st.yard; j++) { const c = p.yard.x[j]; g.beginPath(); g.moveTo(c - 22, p.yard.y - 23); g.lineTo(c - 22, p.yard.y + 22); g.lineTo(c + 22, p.yard.y + 22); g.lineTo(c + 22, p.yard.y - 23); g.stroke(); }
 }
 function make(api) {
