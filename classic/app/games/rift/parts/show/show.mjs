@@ -24,10 +24,8 @@ const ON = {
   b4a: { door: [850, 700], knob: [800, 1190], bread: [[1220, 1000], [560, 1000]] }, b4b: { clock: [800, 240], camera: [940, 905] }, b4c: { clock: [864, 243] }, b5a: { comb: [[640, 960], [445, 1290]], door: [1225, 560] }, b5b: { door: [800, 300], paper: [720, 1180] }, b6a: { cup2: [[850, 890], [1130, 1450]], switch: [780, 1480] },
   e19b: { driver: [[1180, 1310], [860, 1400]] }, e19a: { void: [640, 1220] }, e20b: { void: [[1050, 1300], [750, 900]] }, e20a: { void: [735, 1160] }, e21b: { void: [[1120, 1240], [830, 980]] }, e21a: { void: [840, 610] }
 };
-/** لوحات الحوار أم الرسم السابق. يختارها اللاعب من الغلاف */
-export const taste = { old: false };
 const kept = new Map();
-export const showOf = p => { if (taste.old || !p) return null; const q = SHOW[p.id]; return q && { ...q, id: p.id, o: ON[p.id] || {}, near: p.cut ? 1 : 0 }; };
+export const showOf = p => { if (!p) return null; const q = SHOW[p.id]; return q && { ...q, id: p.id, o: ON[p.id] || {}, near: p.cut ? 1 : 0 }; };
 export const load = id => { let q = kept.get(id); if (!q) { q = (async () => { const i = new Image(); i.src = new URL(`art/${id}.webp`, import.meta.url).href; await i.decode(); return i; })(); kept.set(id, q); q.catch(() => kept.delete(id)); if (kept.size > 4) kept.delete(kept.keys().next().value); } return q; };
 const mid = (a, b, k) => a + (b - a) * k, lim = (v, a, b) => Math.max(a, Math.min(b, v)), TAU = Math.PI * 2;
 /** اللوحة خلف المسرح: صورتان يذوب بينهما الانتقال، والكاميرا تقترب من المتكلم */

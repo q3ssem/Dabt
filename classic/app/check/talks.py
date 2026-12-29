@@ -4,7 +4,7 @@ act: يصل إلى فعل اللمس ثم يكمل الحوار حتى يُغل�
 import sys,pathlib;sys.path.insert(0,str(pathlib.Path(__file__).parent))
 from serve import serve;from playwright.sync_api import sync_playwright;from PIL import Image
 s=serve();eng,mode=sys.argv[1],sys.argv[2]
-JS='''async([part,key,old])=>{const r=p=>import(new URL('games/rift/parts/'+p,BASE));const sh=await r('show/show.mjs');sh.taste.old=!!old;const st=await r('meet/stage.mjs');let d,lines;
+JS='''async([part,key,old])=>{const r=p=>import(new URL('games/rift/parts/'+p,BASE));const sh=await r('show/show.mjs');const st=await r('meet/stage.mjs');let d,lines;
 if(part==='m'){const D=(await r('meet/direct.mjs')).DIRECT,C=(await r('meet/story.mjs')).CHAPTERS;d=D[key[0]][key[1]];lines=key[1]?C[key[0]].after:C[key[0]].before}
 if(part==='b'){const D=await r('before/direct.mjs');d=D.direct(key[0],key[1]);lines=(await r('before/story.mjs')).LINES?.(key[0],key[1])||Array.from({length:12},(_,i)=>['LF'[i%2],'سطر '+i,'calm'])}
 if(part==='s'){const D=(await r('story/direct.mjs')).DIRECT,T=(await r('story/text.mjs')).TEXT;d=D[key]||{paint:{id:'e21m'}};lines=T[key]}
