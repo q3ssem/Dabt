@@ -2,7 +2,6 @@
 import * as R from './rules14.mjs'; import { art } from '../meet/art.mjs'; import { HAND } from './art/figs_hold.mjs';
 const TAU = Math.PI * 2, X0 = 19, Y0 = 128, C = 56, OTHER = { L: 'F', F: 'L' }, ease = k => k * k * (3 - 2 * k), cx = c => X0 + (c % 7 + .5) * C, cy = c => Y0 + ((c / 7 | 0) + .5) * C, IX = { L: 0, F: 1 };
 /** أول حرف شعور الجملة كما في text.mjs. هذا الفصل فرح كله، فالهدوء فيه ابتسامة */
-const line = ([w, x, m]) => [w, (m === 'shock' ? '!' : m === 'angry' ? '#' : '+') + x];
 export const fourteen = (api, story) => {
   const T = {
     start: [['F', '+أنا من هذا الطرف، وأنتِ من ذاك. جاهزة؟'], ['L', '+جاهزة. وإذا ضاق المكان، يدور واحد منا حول الآخر.']], tip: 'المس الأرض لتحملا المائدة إليها، والمس السهم ليدور من اخترته',
@@ -30,7 +29,7 @@ export const fourteen = (api, story) => {
   /** بعد كل حركة: هل اكتمل المكان، أو تعبا؟ */
   const after = async () => {
     rest(); api.show(); if (api.dead) return; const s = api.s, S = st();
-    if (R.won(s)) { [523, 659, 784].forEach((f, i) => api.tone(f, .6, .08, i * .1)); api.cut('hit', { len: .2, vol: .4, rate: .7 }); await api.wait(420); if (api.dead) return; if (s.i === 2) { await api.say(T.won); if (api.dead) return; api.s = { ...api.s, done: 1 }; return api.finish(); } await api.say(story.mid[s.i].map(line)); if (api.dead) return; await api.turn(() => { api.s = { ...api.s, ...R.open(s.i + 1) }; back = null; place(); api.show(); }); if (T.tips[s.i + 1]) api.toast(T.tips[s.i + 1]); return; }
+    if (R.won(s)) { [523, 659, 784].forEach((f, i) => api.tone(f, .6, .08, i * .1)); api.cut('hit', { len: .2, vol: .4, rate: .7 }); await api.wait(420); if (api.dead) return; if (s.i === 2) { await api.say(T.won); if (api.dead) return; api.s = { ...api.s, done: 1 }; return api.finish(); } await api.mid(s.i); if (api.dead) return; await api.turn(() => { api.s = { ...api.s, ...R.open(s.i + 1) }; back = null; place(); api.show(); }); if (T.tips[s.i + 1]) api.toast(T.tips[s.i + 1]); return; }
     if (R.tired(s)) { tired = 1; await api.once('tired', T.tired); if (api.dead) return; await api.turn(() => { api.s = R.again(api.s); tired = 0; place(); api.show(); }); return; }
     const same = [...s.w].sort().join() === [...S.goal].sort().join(); if (same) api.toast(s.w[0] !== S.goal[0] ? T.turned : T.here);
   };

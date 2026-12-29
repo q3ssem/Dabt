@@ -14,7 +14,6 @@ const NO = 13, TEXT = {
   apart: { n: 4, base: 12, sad: 1, start: [['L', 'هو في الغرفة الأخرى. أمشي حين يبتعد.'], ['F', 'خطواتها قريبة. آخذ الباب الآخر.']], tip: [], wall: 'الطريق مسدود', meet: 'سيجتمعان في غرفة واحدة' },
   crack: { n: 5, base: 15, sad: 1, start: [['F', '!الأرض تتشقّق!'], ['L', '!كل خطوة نخطوها تُسقط بلاطة. امشِ إليّ على مهل.']], tip: ['المس بلاطة بجانب أحدهما. كل خطوة تُسقط بلاطة، والشقوق تدلّك على التالية'], wall: 'الطريق مسدود', hole: 'فراغ', falls: 'البلاطة التي تحت القدم ستسقط', end: 'لم يبقَ وقت. ارجعا خطوة', turn: { L: 'هذه خطوة ليان', F: 'هذه خطوة فادي' } }
 };
-const joyful = (sad, [w, x, m]) => [w, (m === 'shock' ? '!' : m === 'angry' ? '#' : sad ? m === 'soft' || m === 'laugh' ? '+' : '' : '+') + x];
 /** أقصر حل من هنا، بنقلات القواعد نفسها */
 export function solve(st, s0) { const seen = new Set([R.key(s0)]), Q = [[s0, null, null]]; for (const q of Q) { if (R.won(st, q[0])) { const L = []; for (let j = q; j[1]; j = j[2]) L.unshift(j[1]); return L; } if (Q.length > 90000) return null; for (const m of R.moves(st, q[0])) { const k = R.key(m.s); if (!seen.has(k)) { seen.add(k); Q.push([m.s, m.m, q]); } } } return null; }
 /** طريق شخص t إلى أقرب خانة من (x، y) بخطوات يقبلها الفصل */
@@ -54,7 +53,7 @@ export const past = kind => (api, story) => {
   const photo = n => { const c = document.createElement('canvas'); c.width = c.height = 270; const q = c.getContext('2d'); q.scale(6.4, 6.4); thing(q, n, 21, 21, 1.05); return c; };
   const win = async () => {
     joy = .01; idle(); [523, 659, 784].forEach((f, i) => api.tone(f, .6, .08, i * .1)); await api.wait(kind === 'crack' ? 900 : 600); if (api.dead) return; const i = api.s.i; if (i === 2) { api.s = { ...api.s, done: 1 }; api.busy--; api.busy++; return api.finish(); }
-    await api.say(story.mid[i].map(l => joyful(T.sad, l))); if (api.dead) return; await api.turn(() => { api.s = { ...api.s, ...open(i + 1) }; joy = 0; falls = []; drops = []; back = null; place(); api.show(); }); api.toast(tips(i + 1));
+    await api.mid(i); if (api.dead) return; await api.turn(() => { api.s = { ...api.s, ...open(i + 1) }; joy = 0; falls = []; drops = []; back = null; place(); api.show(); }); api.toast(tips(i + 1));
   };
   /* ---------- الأرض والثابت ---------- */
   const build = () => {

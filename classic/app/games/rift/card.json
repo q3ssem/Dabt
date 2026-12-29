@@ -5,5 +5,5 @@
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "count": "done", "of": 36 },
   "first": "\\.mjs$|/story/ui/|/story/art/main_", "tune": "own",
-  "limit": { "kb": 90000, "openMs": 3000 }
+  "limit": { "kb": 100000, "openMs": 3000 }
 }
