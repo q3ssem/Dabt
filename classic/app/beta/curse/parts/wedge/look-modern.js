@@ -1,6 +1,6 @@
 // Tongue and wedge, painted. Every lid has a row: the lid itself over what it hides, and beside it its tongues, each over its notch. Above the tongues lie the steps of the lid, the first one lowest: a stud over every tongue that must be pressed for that step.
 // A lid that lies under another has its row inside the row of that one, behind bars while the other is shut. A touch pulls a tongue; a finger carries a wedge.
-import * as R from './rules.js'; import SAY from './text.js'; import { load, size, put, back, spark, ring, H } from './pieces.js'; import { clamp, rr } from '../../../../engines/lab/3/kit.js';
+import * as R from './rules.js'; import SAY from './text.js'; import { load, size, put, back, spark, ring, ways, tap, H } from './pieces.js'; import { clamp, rr } from '../../../../engines/lab/3/kit.js';
 const INK = '#3a2414', LIT = '#ffd84d', TOP = 20, RH = 143, LX = 68, CX = j => 170 + j * 68, SHELF = 512, TRAY = w => 107 + w * 108, RISE = 44;
 // the bars stand between the notches, and on both sides of what is shown on the lid: none of them crosses a shape or a stud
 const BARS = [40, 96, 204, 272, 340, 398];
@@ -14,12 +14,15 @@ function scene(g, b, api) {
   st.tongues.forEach(([, s], t) => put(g, 'notch' + s, P.col[t], P.y[t], { night, shade: 3 }));
 }
 function make(api) {
-  const { snd } = api; let P, hs = [], pos = [], mv = null, hold = null, bad = null, glow = null, press = null; const st = () => api.st, N = () => st().lids.length;
+  const { snd } = api; let P, hs = [], pos = [], mv = null, hold = null, bad = null, glow = null, press = null, tip = null, off = null; const st = () => api.st, N = () => st().lids.length;
   const open = l => R.reach(st(), api.s, l), rest = l => api.s[l] === st().lids[l].steps.length, wedged = t => api.s.indexOf(t, N()) >= 0;
   /** where a wedge lies: on the shelf, in a notch, or under a lid */
   const seat = (p, w) => p === -1 ? [TRAY(w), SHELF - 33] : p >= 0 ? [P.col[p], P.y[p]] : [LX, P.row[-2 - p] + 94];
   const no = (pts, word) => { bad = { pts, t: 1 }; snd.cut('dull', { len: .18, vol: .4, rate: .7 }); api.say(SAY[word], 2600); api.wake(); };
-  const commit = m => { const was = api.s; api.commit(R.apply(st(), was, m)); const up = st().lids.some((_, l) => api.s[l] > was[l]), down = st().lids.some((_, l) => api.s[l] < was[l]); if (up) snd.cut('creak', { len: .5, vol: .4 }); if (down) snd.cut('dull', { len: .3, vol: .5, rate: .6, at: .18 }); if (!up && !down) snd.cut('hit', { len: .1, vol: .3 }); if (st().lids.some((_, l) => rest(l) && was[l] !== api.s[l])) snd.seal(); };
+  /** what a thing means, said when it is touched, with a line round it. A touch where there is nothing says again how it is played */
+  const tell = (word, ...pts) => { tip = { pts, t: 1 }; api.say(SAY[word], 4600); api.wake(); };
+  const mean = (x, y) => { const l = st().lids.findIndex((_, l) => y > P.row[l] + 2 && y < P.row[l] + 52); if (l < 0 || x < 128) return tell('help'); const X = st().tongues.flatMap(([a], t) => a === l ? [P.col[t]] : []), n = st().lids[l].steps.length, a = X[0] - 36, b = X[X.length - 1] + 24; if (x > b + 20) return tell('help'); tell('step', [(a + b) / 2, P.row[l] + 42 - (n - 1) * 7.25, b - a, n * 14.5 + 4]); };
+  const commit = m => { const was = api.s; api.commit(R.apply(st(), was, m)); const up = st().lids.some((_, l) => api.s[l] > was[l]), down = st().lids.some((_, l) => api.s[l] < was[l]); if (up) snd.cut('creak', { len: .5, vol: .4 }); if (down) snd.cut('dull', { len: .3, vol: .5, rate: .6, at: .18 }); if (!up && !down) snd.cut('hit', { len: .1, vol: .3 }); const calm = st().lids.findIndex((_, l) => rest(l) && was[l] !== api.s[l]); if (calm >= 0) snd.seal(); if (api.over || api.busy) return; if (down) { const l = st().lids.findIndex((_, l) => api.s[l] < was[l]); tell('drop', [LX, P.row[l] + 91, 86, 84]); } else if (calm >= 0) tell('set', [LX, P.row[calm] + 47, 86, 84]); };
   const pull = t => {
     const m = ['p', t], w = R.why(st(), api.s, m), l = st().tongues[t][0]; glow = null; press = { t, k: 1 }; if (!w) return commit(m);
     if (w === 'slips') { hs[l] = Math.min(st().lids[l].steps.length, api.s[l] + 1) - .15; return no([[LX, P.row[l] + 128]], w); } if (w !== 'tongue') return no([[P.col[t], P.y[t] - 42]], w);
@@ -31,18 +34,18 @@ function make(api) {
   return {
     get idle() { return !mv; }, rush,
     way([a, b]) { if (a === 'p') return [[P.col[b], P.y[b] - (wedged(b) ? 0 : 20)]]; const p = seat(api.s[N() + a], a), q = seat(b, a); return [p, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], q]; },
-    sync(all) { P = plan(st()); mv = hold = bad = glow = press = null; if (all || !hs.length) hs = st().lids.map((_, l) => api.s[l]); pos = st().wedges.map((_, w) => seat(api.s[N() + w], w)); },
-    down(x, y) { if (mv) return; const w = grab(x, y), t = notch(x, y); if (w >= 0) hold = { w, t: api.s[N() + w] >= 0 ? api.s[N() + w] : -1, x, y }; else if (t >= 0) hold = { w: -1, t, x, y }; else { const l = st().lids.findIndex((_, l) => Math.abs(x - LX) < 42 && y > P.row[l] && y < P.row[l] + 134); if (l >= 0) hold = { w: -1, t: -1, l, x, y }; } },
+    sync(all) { P = plan(st()); mv = hold = bad = glow = press = tip = off = null; if (all || !hs.length) hs = st().lids.map((_, l) => api.s[l]); pos = st().wedges.map((_, w) => seat(api.s[N() + w], w)); },
+    down(x, y) { if (mv) return; tip = off = null; const w = grab(x, y), t = notch(x, y); if (w >= 0) hold = { w, t: api.s[N() + w] >= 0 ? api.s[N() + w] : -1, x, y }; else if (t >= 0) hold = { w: -1, t, x, y }; else { const l = st().lids.findIndex((_, l) => Math.abs(x - LX) < 42 && y > P.row[l] && y < P.row[l] + 134); if (l >= 0) hold = { w: -1, t: -1, l, x, y }; else off = [x, y]; } },
     move(x, y) { if (!hold || hold.w < 0) return; if (!hold.on) { if (Math.hypot(x - hold.x, y - hold.y) < 8) return; hold.on = true; glow = null; snd.cut('hit', { len: .06, vol: .2, rate: 1.7 }); } pos[hold.w] = [x, y - 16]; hold.over = notch(x, y - 10, 40); },
     up(x, y) {
-      const q = hold; hold = null; if (!q || mv) return; if (q.on) { const w = q.w, was = api.s[N() + w], n = notch(x, y - 10, 40), to = n >= 0 ? n : y > SHELF - 74 ? -1 : was; if (to === was) return; const e = R.why(st(), api.s, [w, to]); if (e) return e === 'same' ? null : no([[...seat(to, w)]], e); return commit([w, to]); }
-      if (q.t >= 0 && Math.hypot(x - q.x, y - q.y) < 40) return pull(q.t); if (q.l !== undefined) no([[LX, P.row[q.l] + 128]], !open(q.l) ? 'shut' : rest(q.l) ? 'rests' : 'tongue');
+      const q = hold, o = off; hold = off = null; if (mv) return; if (o && Math.hypot(x - o[0], y - o[1]) < 14) mean(x, y); if (!q) return; if (q.on) { const w = q.w, was = api.s[N() + w], n = notch(x, y - 10, 40), to = n >= 0 ? n : y > SHELF - 74 ? -1 : was; if (to === was) return; const e = R.why(st(), api.s, [w, to]); if (e) return e === 'same' ? null : no([[...seat(to, w)]], e); return commit([w, to]); }
+      if (q.t >= 0 && Math.hypot(x - q.x, y - q.y) < 40) return pull(q.t); if (q.l !== undefined) no([[LX, P.row[q.l] + 128]], !open(q.l) ? 'shut' : rest(q.l) ? 'rests' : !api.s[q.l] && api.s.indexOf(-2 - q.l, N()) >= 0 ? 'hid' : 'lid');
     },
     tick(dt) {
       let live = !!glow || !!hold?.on; if (mv) { live = true; mv.k = Math.min(1, mv.k + dt / .42); const e = mv.k * mv.k * (3 - 2 * mv.k); pos[mv.m[0]] = [mv.a[0] + (mv.b[0] - mv.a[0]) * e, mv.a[1] + (mv.b[1] - mv.a[1]) * e - Math.sin(e * Math.PI) * 26]; if (mv.k >= 1) rush(); }
       st().lids.forEach((_, l) => { const to = api.s[l]; if (hs[l] === to) return; const v = to > hs[l] ? 4.5 : 9; hs[l] += clamp(to - hs[l], -v * dt, v * dt); if (Math.abs(hs[l] - to) < .005) hs[l] = to; live = true; });
       st().wedges.forEach((_, w) => { if (hold?.on && hold.w === w || mv?.m[0] === w) return; const q = seat(api.s[N() + w], w), p = pos[w]; if (p[0] === q[0] && p[1] === q[1]) return; const k = Math.min(1, dt * 14); pos[w] = Math.hypot(p[0] - q[0], p[1] - q[1]) < .4 ? q : [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k]; live = true; });
-      if (press) { press.k -= dt * 2.2; live = true; if (press.k <= 0) press = null; } if (bad) { bad.t -= dt * .9; live = true; if (bad.t <= 0) bad = null; } return live;
+      if (press) { press.k -= dt * 2.2; live = true; if (press.k <= 0) press = null; } if (tip) { tip.t -= dt * .3; live = true; if (tip.t <= 0) tip = null; } if (bad) { bad.t -= dt * .9; live = true; if (bad.t <= 0) bad = null; } return live;
     },
     async play(m) { const W = t => new Promise(q => setTimeout(q, t)); glow = null; if (m[0] === 'p') { pull(m[1]); api.wake(); await W(620); } else { const [w, to] = m; mv = { m, k: 0, a: seat(api.s[N() + w], w), b: seat(to, w) }; api.wake(); while (mv) await W(16); await W(260); } }, glow(m) { glow = m; },
     draw(g, now) {
@@ -65,7 +68,9 @@ function make(api) {
       // what lies under a shut lid is behind bars
       s.lids.forEach((q, l) => { if (q.in < 0) return; const k = 1 - clamp(hs[q.in] * 1.4, 0, 1); if (k < .02) return; const y = P.row[l] + 3, h = RH - 14; g.save(); g.beginPath(); g.roundRect(25, y, 380, h, 12); g.clip(); g.fillStyle = `rgba(10,4,2,${(night ? .06 : .22) * k})`; g.fillRect(25, y, 380, h); g.translate(0, -h * (1 - k)); for (const x of BARS) { for (const [c, u] of [[INK, 7], [night ? '#7c859c' : '#87827c', 4.4], [night ? '#a7b0c6' : '#b9b3aa', 1.4]]) { g.strokeStyle = c; g.lineWidth = u; g.beginPath(); g.moveTo(x, y - 2); g.lineTo(x, y + h + 2); g.stroke(); } } g.restore(); });
       if (hold?.on) { const [k] = s.wedges[hold.w], [x, y] = pos[hold.w]; if (hold.over >= 0) ring(g, P.col[hold.over], P.y[hold.over], 48, 48, now); put(g, 'wedge' + k, x, y, { ...o, shade: 9 }); } if (mv) put(g, 'wedge' + s.wedges[mv.m[0]][0], ...pos[mv.m[0]], { ...o, shade: 9 });
+      if (api.count === 0 && !mv && !hold && !glow && !tip && !api.busy) { s.tongues.forEach(([l], t) => { if (open(l) && !wedged(t)) tap(g, P.col[t], P.y[t] - 44); }); s.wedges.forEach((_, w) => { if (S[N() + w] === -1) ways(g, TRAY(w) + 32, SHELF - 38, Math.PI / 2, 0, [-1]); }); }
       if (glow) { const [a, b] = glow; if (a === 'p') ring(g, P.col[b], P.y[b] - 38, 44, 40, now); else { const [x, y] = pos[a], [u, v] = seat(b, a); ring(g, x, y, api.s[N() + a] >= 0 ? 48 : 38, api.s[N() + a] >= 0 ? 48 : 70, now); if (b >= 0) ring(g, u, v, 48, 48, now); else ring(g, u, v, 50, 72, now, 24); } }
+      if (tip) { g.globalAlpha = Math.min(1, tip.t * 4); for (const [x, y, w, h, r] of tip.pts) ring(g, x, y, w, h, now, r); g.globalAlpha = 1; }
       if (bad) for (const [x, y] of bad.pts) spark(g, x, y, bad.t);
     }
   };
