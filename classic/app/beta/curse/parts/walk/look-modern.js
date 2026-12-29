@@ -19,29 +19,35 @@ function scene(g, b, api) {
   });
 }
 function make(api) {
-  const { snd } = api; let mv = null, bad = null, glow = null, show = null, face = 1, T = 0, tapped = null, beat = 0; const st = () => api.st;
+  const { snd } = api; let mv = null, bad = null, glow = null, show = null, tip = null, seen = {}, face = 1, T = 0, tapped = null, beat = 0; const st = () => api.st;
   const no = (x, y, word) => { bad = { x, y, t: 1 }; snd.cut('dull', { len: .18, vol: .4, rate: .7 }); api.say(SAY[word], 2600); api.wake(); };
+  /** what a thing means, said when it is touched, with a line round it. A touch where there is nothing says again how it is played */
+  const tell = (word, ...pts) => { tip = { pts, t: 1 }; api.say(SAY[word], 4600); api.wake(); };
+  const once = (word, ...pts) => { if (seen[word] || api.over || api.busy) return; seen[word] = 1; tell(word, ...pts); };
+  /** a crossing touched at its sign or on its boards, from afar */
+  const board = (x, y) => st().gates.findIndex(w => { const l = link(w); return Math.hypot(x - l.x, y - l.y) < 20 || Math.hypot(x - (l.up ? l.x + 27 : l.x), y - (l.up ? l.y : l.y - 27)) < 22; });
   const act = m => { const [c] = api.s; mv = { m, a: c, b: m === 'w' ? c : m, k: 0, len: m === 'w' ? .38 : .42 }; if (m !== 'w' && X(m) !== X(c)) face = Math.sign(X(m) - X(c)); snd.cut(m === 'w' ? 'hit' : 'dull', { len: .1, vol: .22, rate: m === 'w' ? .8 : 1.6 }); api.wake(); };
-  const done = () => { const { m } = mv; mv = null; api.commit(R.apply(st(), api.s, m)); beat = api.s[1]; };
+  const done = () => { const { m } = mv; mv = null; api.commit(R.apply(st(), api.s, m)); beat = api.s[1]; const [c] = api.s; if (st().wait.includes(c)) once('seat', [X(c), Y(c), 60, 60, 30]); else if (st().gates.some(w => w[1] === c)) once('back', ...st().gates.filter(w => w[1] === c).map(w => { const l = link(w); return [l.x, l.y, l.up ? 34 : 64, l.up ? 64 : 34]; })); };
   const gate = (a, b) => st().gates.findIndex(([x, y]) => x === a && y === b || x === b && y === a), known = c => [...st().ways, ...st().gates].some(w => w[0] === c || w[1] === c);
   const at = (x, y) => { let q = null, d = 34; for (let c = 0; c < 30; c++) { const e = Math.hypot(x - X(c), y - Y(c)); if (e < d && known(c)) { d = e; q = c; } } if (q !== null && d < 25) return q; const [me] = api.s, i = st().gates.findIndex(w => { const l = link(w); return Math.abs(x - l.x) < 22 && Math.abs(y - l.y) < 22; }); if (i >= 0) { const [a, b] = st().gates[i]; if (a === me || b === me) return a === me ? b : a; } return q; };
   return {
     get idle() { return !mv; }, way: m => [m === 'w' ? [X(api.s[0]), Y(api.s[0])] : [X(m), Y(m)]],
-    sync(all) { mv = bad = glow = show = tapped = null; beat = api.s[1]; if (all) face = 1; }, rush() { if (mv) done(); glow = null; },
-    down(x, y) { if (mv) return; const i = st().gates.findIndex((_, i) => { const [u, v] = dial(st(), i); return Math.hypot(x - u, y - v) < 50; }); tapped = i >= 0 ? { i } : { c: at(x, y) }; }, move() {},
+    sync(all) { mv = bad = glow = show = tapped = tip = null; beat = api.s[1]; if (all) { face = 1; seen = {}; } }, rush() { if (mv) done(); glow = null; },
+    down(x, y) { if (mv) return; tip = null; const i = st().gates.findIndex((_, i) => { const [u, v] = dial(st(), i); return Math.hypot(x - u, y - v) < 50; }); tapped = i >= 0 ? { i } : { c: at(x, y) }; }, move() {},
     up(x, y) {
-      const q = tapped; tapped = null; if (!q || mv) return; if (q.i !== undefined) { show = { i: q.i, t: 1 }; api.wake(); return; } const { c } = q; if (c === null || at(x, y) !== c) return; const [me] = api.s, m = c === me ? 'w' : c, w = R.why(st(), api.s, m); glow = null; if (!w) return act(m);
+      const q = tapped; tapped = null; if (!q || mv) return; if (q.i !== undefined) { show = { i: q.i, t: 1 }; return tell('dial'); } const { c } = q, [me] = api.s, far = board(x, y); if (at(x, y) !== c) return; if (far >= 0 && !(st().gates[far].includes(me) && st().gates[far].includes(c)) && !(c !== null && Math.hypot(x - X(c), y - Y(c)) < 25)) { show = { i: far, t: 1 }; return tell('gate'); } if (c === null) return tell('help'); const m = c === me ? 'w' : c, w = R.why(st(), api.s, m); glow = null; if (!w) return act(m);
       if (w === 'shut') { const l = link([me, c]); mv = { a: me, b: c, k: 0, len: .36, no: true }; if (X(c) !== X(me)) face = Math.sign(X(c) - X(me)); show = { i: gate(me, c), t: 1 }; return no(l.x, l.y, w); } no(X(c), Y(c), w);
     },
     tick(dt) {
       T += dt; let live = !!glow; if (mv) { live = true; mv.k = Math.min(1, mv.k + dt / mv.len); if (!mv.no) beat = api.s[1] + mv.k; if (mv.k >= 1) { if (mv.no) mv = null; else done(); } }
-      if (bad) { bad.t -= dt * .9; live = true; if (bad.t <= 0) bad = null; } if (show) { show.t -= dt * .55; live = true; if (show.t <= 0) show = null; } return live;
+      if (tip) { tip.t -= dt * .3; live = true; if (tip.t <= 0) tip = null; } if (bad) { bad.t -= dt * .9; live = true; if (bad.t <= 0) bad = null; } if (show) { show.t -= dt * .55; live = true; if (show.t <= 0) show = null; } return live;
     },
     async play(m) { const W = t => new Promise(q => setTimeout(q, t)); glow = null; act(m); while (mv) await W(16); await W(90); }, glow(m) { glow = { m }; },
     draw(g, now) {
       const s = st(), night = api.night, [me, t] = api.s, o = { night };
       s.gates.forEach((w, i) => {
-        const l = link(w), on = R.open(w, t, s.L); put(g, on ? 'gate0' : 'gate1', l.x, l.y, { ...o, r: l.up ? Math.PI / 2 : 0, w: 62, h: 32, shade: 3 });
+        // whoever stands at its end finds it open: back against the arrow is always free
+        const l = link(w), on = R.open(w, t, s.L) || !mv && me === w[1]; put(g, on ? 'gate0' : 'gate1', l.x, l.y, { ...o, r: l.up ? Math.PI / 2 : 0, w: 62, h: 32, shade: 3 });
         // its sign, and the way it is drawn
         const px = l.up ? l.x + 27 : l.x, py = l.up ? l.y : l.y - 27, W = l.up ? 21 : 38; plate(g, px, py, W, l.up ? 38 : 21, night); g.fillStyle = DOT; const ax = Math.cos(l.r), ay = Math.sin(l.r); sign(g, i, px - ax * 8.5, py - ay * 8.5, 6); g.save(); g.translate(px + ax * 8, py + ay * 8); g.rotate(l.r); g.strokeStyle = '#ffd84d'; g.lineWidth = 3; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(-3.5, -5.5); g.lineTo(3, 0); g.lineTo(-3.5, 5.5); g.stroke(); g.restore();
         const [x, y] = dial(s, i), h = 38; g.save(); g.translate(x, y); g.rotate(beat * TAU / s.L); const a = Math.PI / s.L; for (const [c, u] of [[INK, 6], ['#fff8dc', 2.8]]) { g.strokeStyle = c; g.lineWidth = u; g.lineJoin = 'round'; g.beginPath(); g.arc(0, 0, 38, -Math.PI / 2 - a, -Math.PI / 2 + a); g.arc(0, 0, 24, -Math.PI / 2 + a, -Math.PI / 2 - a, true); g.closePath(); g.stroke(); } put(g, 'hand', 0, -.346 * h, { ...o, w: 13, h, shade: 1.5 }); g.restore();
@@ -51,7 +57,8 @@ function make(api) {
       if (glow) { const c = glow.m === 'w' ? me : glow.m; ring(g, X(c), Y(c), 56, 56, now, 28); }
       const k = mv ? mv.k * mv.k * (3 - 2 * mv.k) : 0, f = mv?.no ? Math.sin(mv.k * Math.PI) * .3 : k, x = mv ? X(mv.a) + (X(mv.b) - X(mv.a)) * f : X(me), y = mv ? Y(mv.a) + (Y(mv.b) - Y(mv.a)) * f : Y(me), hop = mv ? Math.abs(Math.sin(mv.k * Math.PI)) * (mv.m === 'w' ? 3 : 6) : 0;
       g.save(); g.translate(x, y + 17); g.fillStyle = 'rgba(30,12,0,.34)'; g.beginPath(); g.ellipse(0, 0, 14, 5, 0, 0, 7); g.fill(); g.translate(0, -hop); stand(g, WHO, TALL, face); g.restore();
-      if (glow?.m === 'w') { const y = Y(me) - 58; plate(g, X(me), y, 34, 24, false); g.fillStyle = '#ffe14d'; for (const i of [-1, 0, 1]) { g.beginPath(); g.arc(X(me) + i * 8, y, 2.6, 0, 7); g.fill(); } }
+      if (glow?.m === 'w' || !mv && !api.over && !api.busy && s.wait.includes(me)) { const y = Y(me) - 58; plate(g, X(me), y, 34, 24, false); g.fillStyle = '#ffe14d'; for (const i of [-1, 0, 1]) { g.beginPath(); g.arc(X(me) + i * 8, y, 2.6, 0, 7); g.fill(); } }
+      if (tip) { g.globalAlpha = Math.min(1, tip.t * 4); for (const [x, y, w, h, r] of tip.pts) ring(g, x, y, w, h, now, r); g.globalAlpha = 1; }
       if (bad) spark(g, bad.x, bad.y, bad.t);
     }
   };
