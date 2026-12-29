@@ -11,3 +11,5 @@ export const ROOMS = {
 };
 export const PICK = { L: { k: ['scratch', 'mem_scratch', 318, 494, 'crate'] }, F: { k: ['flower', 'mem_flower', 318, 494, 'crate'] } }; // ذكرى اختيارية تحت قطعة تُدفع في المطبخ
 export const size = (o, b, mix) => { const k = Z * (o.s || 1) / (mix ? 3.3 : 3); return [b[2] * k, b[3] * k]; };
+/** غرف رُسمت بالحبر (R37). اللوحة 1400×2100 بكسل: free قطعها المنفصلة، وfix ما يُلمس فيها، وdoor إطار الباب وفتحته */
+export const INK = { Lh: { room: 'room_lh', free: { rug: [392, 1105, 1008, 1452], tea: [175, 1099, 385, 1335], chair: [1028, 1187, 1264, 1433] }, fix: { clock: [362, 0, 518, 435], books: [846, 0, 1048, 433], plant: [76, 1705, 320, 1942], low: [790, 1692, 1290, 1950] }, door: { w: [142, 78, 335, 398, 178, 108, 300], k: [1068, 78, 1257, 398, 1103, 108, 1223] } } };
