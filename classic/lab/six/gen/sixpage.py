@@ -9,7 +9,7 @@ with P() as p:
         g.on('pageerror',lambda e:E.append(str(e)[:200]));g.on('response',lambda r:r.status>399 and 'favicon' not in r.url and E.append(r.url))
         g.goto(f'http://127.0.0.1:{s.server_port}/index.html');g.wait_for_timeout(900);g.screenshot(path=f'/home/claude/work/s6/page_{eng}.png',full_page=True)
         print(eng,'overflow',g.evaluate('document.documentElement.scrollWidth-innerWidth'))
-        for id in 'cross taxi press thread farms gates'.split():
+        for id in 'cross turns taxi press thread farms gates'.split():
             g.click(f'[data-open={id}]');g.wait_for_selector('#wait',state='hidden',timeout=20000);f=[x for x in g.frames if f'beta/{id}/' in x.url][0];f.wait_for_function('self.__game&&__game.loaded');g.wait_for_timeout(500)
             f.evaluate('typeof __game.open');out=[]
             B=lambda t:f.locator('button',has_text=t).first
