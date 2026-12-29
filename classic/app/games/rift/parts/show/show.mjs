@@ -3,6 +3,7 @@
 import { body } from './live.mjs';
 const at = (L, F, ...lit) => ({ L, F, lit });
 const SHOW = {
+  /* R38 */ c02_a1: at([969, 381], null), c02_a2: at(null, [840, 493]), c02_a3: at([318, 532], [1203, 532]), c02_b1: at([743, 497], null), c02_b2: at(null, [850, 595]), c02_b3: at([470, 526], [1053, 482]), c03_a1: at([622, 582], [1075, 582]), c03_a2: at(null, [673, 537]), c03_a3: at([896, 437], null), c03_b1: at([610, 560], [1086, 549]), c03_b2: at([526, 448], [1086, 515]), c03_b3: at([605, 560], [952, 560]), c04_a1: at([482, 694], [1232, 672]), c04_a2: at([661, 739], [896, 728]), c04_a3: at([470, 560], [1154, 549]), c04_b1: at([588, 549], [1019, 560]), c04_b2: at([627, 661], [1266, 504]), c04_b3: at([470, 392], [1098, 392]), c05_a1: at([851, 582], null), c05_a2: at([513, 555], [1106, 580]), c05_a3: at([829, 594], null), c05_b1: at([851, 549], null), c05_b2: at([504, 381], [1036, 358]), c05_b3: at([493, 437], [1008, 448]), c06_a1: at([560, 549], [1042, 560]), c06_a2: at([627, 582], [1154, 594]), c06_a3: at([941, 627], null), c06_b1: at([582, 582], [997, 594]), c06_b2: at([181, 524], [1203, 511]), c06_b3: at([627, 414], [1120, 370]), /* / */
   open_1: at([885, 470], null), open_2: at(null, [790, 582]), open_3: at([437, 414], [1120, 381]), c01_a3: at([538, 526], null),
   c01_a1: at([498, 539], [1064, 528]), c01_a2: at([644, 638], [1131, 610]), c01_b1: at([594, 582], [952, 571]), c01_b2: at([806, 638], null), c01_b3: at([627, 526], [952, 515]),
   m1a: at([530, 610], [1030, 620], [480, 310, 330]), m1b: at([590, 680], [1020, 600], [260, 150, 300]), m2a: at([610, 630], [1080, 520], [485, 300, 330]), m2b: at([530, 620], [1080, 600], [310, 240, 300]),
@@ -20,6 +21,7 @@ const SHOW = {
 };
 /** أين الأداة في اللوحة، فيقع الفعل عليها ولا تُرسم فوقها أداة ثانية: موضع واحد، أو [من، إلى] للسحب */
 const ON = {
+  /* R38 */ c02_a3: { door: [737, 825] }, c02_b1: { flower: [[331, 810], [1290, 1023]] }, c03_a2: { reel: [1050, 1004] }, c03_b1: { reel: [1016, 958] }, c04_a1: { mirror: [846, 812] }, c04_b1: { photoR: [[1131, 1131], [795, 1131]] }, c05_a2: { paper: [1005, 1274] }, c05_b1: { paper: [784, 1142] }, c06_a1: { book: [582, 1075] }, c06_b2: { book: [[701, 786], [1243, 860]] }, /* / */
   c01_b1: { scratch: [737, 988] },
   m1a: { chest: [[836, 1122], [560, 880]] }, m1b: { scratch: [775, 1080] }, m2a: { door: [790, 650] }, m2b: { flower: [[420, 1000], [690, 960]] }, m3a: { reel: [605, 1085] }, m3b: { reel: [1008, 1250] }, m4a: { mirror: [810, 860] }, m4b: { photoR: [[965, 1090], [700, 1240]] },
   m5a: { paper: [1000, 1270] }, m5b: { paper: [620, 1200] }, m6a: { book: [650, 830] }, m6b: { book: [[840, 790], [1190, 860]] }, m7a: { clock: [864, 1103] }, m7b: { candle: [860, 900] }, m9a: { thread: [[640, 1000], [930, 1040]] }, m9b: { thread: [720, 1170] },
@@ -29,7 +31,7 @@ const ON = {
   e19b: { driver: [[1180, 1310], [860, 1400]] }, e19a: { void: [640, 1220] }, e20b: { void: [[1050, 1300], [750, 900]] }, e20a: { void: [735, 1160] }, e21b: { void: [[1120, 1240], [830, 980]] }, e21a: { void: [840, 610] }
 };
 const kept = new Map();
-export const showOf = p => { if (!p) return null; const q = SHOW[p.id]; return q && { ...q, id: p.id, o: ON[p.id] || {}, near: p.cut ? 1 : 0 }; };
+export const showOf = p => { if (!p) return null; const q = SHOW[p.id]; return q && { ...q, id: p.id, o: ON[p.id] || {}, near: p.cut ? 1 : 0, ink: /^c\d/.test(p.id) }; };
 export const load = id => { let q = kept.get(id); if (!q) { q = (async () => { const i = new Image(); i.src = new URL(`art/${id}.webp`, import.meta.url).href; await i.decode(); return i; })(); kept.set(id, q); q.catch(() => kept.delete(id)); if (kept.size > 4) kept.delete(kept.keys().next().value); } return q; };
 const mid = (a, b, k) => a + (b - a) * k, lim = (v, a, b) => Math.max(a, Math.min(b, v)), TAU = Math.PI * 2;
 /** اللوحة خلف المسرح: صورتان يذوب بينهما الانتقال، والكاميرا تقترب من المتكلم */
@@ -41,9 +43,9 @@ export function easel(el) {
     /** i اللوحة، وq قطعها الحية إن وصلت */
     put(p, i, q) { if (now?.id === p.id) { now = p; return; } old?.remove(); old = img; now = p; k = old ? 0 : 1; const pic = i.cloneNode(); pic.alt = ''; img = document.createElement('div'); img.append(pic); img.style.opacity = k; box.append(img); live = body(img, p.id, q); },
     /** spk المتكلم، push شدة الاقتراب، drag الإصبع */
-    draw({ W, H, t, dt, spk, push, drag, shake, fade, calm }) {
-      if (!now) return; const w = Math.max(W * 1.06, H * 1568 / 2357), h = w * 2357 / 1568, f = now[spk], z = 1.015 + now.near * .09 + (f ? .035 + push * .035 : 0) + (calm ? 0 : Math.sin(t * .16) * .008), both = now.L && now.F ? [(now.L[0] + now.F[0]) / 2, (now.L[1] + now.F[1]) / 2] : now.L || now.F, aim = f ? [mid(both[0], f[0], .22), mid(both[1], f[1], .6)] : both, s = calm ? 0 : shake * 9;
-      const tx = -(aim[0] / 1568 - .5) * w * z * .9 - drag[0] * 16 + (calm ? 0 : Math.sin(t * .21) * 3), ty = -(z - 1) * aim[1] / 2357 * h * .8 + drag[1] * 8; c ||= { x: tx, y: ty, z: z + .045 }; const e = Math.min(1, dt * 1.15); c.x = mid(c.x, tx, e); c.y = mid(c.y, ty, e); c.z = mid(c.z, z, e); const room = Math.max(0, (w * c.z - W) / 2 - s);
+    draw({ W, H, t, dt, spk, push, drag, shake, fade, calm, eye }) {
+      if (!now) return; const w = Math.max(W * 1.06, H * 1568 / 2357), h = w * 2357 / 1568, f = now[spk], z = 1.015 + now.near * .09 + (f ? .035 + push * .035 : 0) + (calm ? 0 : Math.sin(t * .16) * .008), both = now.L && now.F ? [(now.L[0] + now.F[0]) / 2, (now.L[1] + now.F[1]) / 2] : now.L || now.F, far = now.L && now.F ? lim((Math.abs(now.F[0] - now.L[0]) - 740) / 160, 0, 1) : 0, aim = f ? [mid(both[0], f[0], .22 + far * .7), mid(both[1], f[1], .6)] : eye || both, s = calm ? 0 : shake * 9;
+      const tx = -(aim[0] / 1568 - .5) * w * z * .9 - drag[0] * 16 + (calm ? 0 : Math.sin(t * .21) * 3), ty = -(z - 1) * aim[1] / 2357 * h * .8 + drag[1] * 8; c ||= { x: tx, y: ty, z: z + .045 }; const e = Math.min(1, dt * (eye ? 3 : 1.15)); c.x = mid(c.x, tx, e); c.y = mid(c.y, ty, e); c.z = mid(c.z, z, e); const room = Math.max(0, (w * c.z - W) / 2 - s);
       c.w = w * c.z; c.h = h * c.z; c.l = W / 2 - c.w / 2 + lim(c.x, -room, room) + Math.sin(t * 61) * s; c.t = Math.max(Math.min(0, H - c.h), Math.min(0, c.y + (Math.sin(t * 53) - 1) * s)); k = Math.min(1, k + dt * 1.25); if (k >= 1 && old) { old.remove(); old = null; }
       for (const q of [old, img]) if (q) { q.style.width = w + 'px'; q.style.height = h + 'px'; q.style.transform = `translate3d(${c.l}px,${c.t}px,0) scale(${c.z})`; } img.style.opacity = k * k * (3 - 2 * k) * fade;
     },

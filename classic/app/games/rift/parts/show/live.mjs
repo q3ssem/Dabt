@@ -2,7 +2,7 @@
 import { PIECES } from './pieces.mjs';
 import { MOODS } from './moods.mjs';
 /** السحب: إلى أين تنزاح الأداة ببكسل لوحة عرضها 1568، وsh ظلها على الأرض. وflame لهب يضيء ما حوله ما دامت قطعة start ظاهرة */
-const TO = { m1a: { d: [-170, 16], sh: 1 }, m6b: { d: [340, 92] }, m7b: { flame: [861, 838] } };
+const TO = { c04_b1: { d: [-336, 0] }, m1a: { d: [-170, 16], sh: 1 }, m6b: { d: [340, 92] }, m7b: { flame: [861, 838] } };
 const kept = new Map();
 /** القطع إضافة: إن لم تصل فالحوار يعمل بلوحته */
 export const pieces = id => { if (!PIECES[id]) return Promise.resolve(null); let q = kept.get(id); if (!q) { q = (async () => { const i = new Image(); i.src = new URL(`art/live/${id}.webp`, import.meta.url).href; await i.decode(); return i; })().catch(() => { kept.delete(id); return null; }); kept.set(id, q); if (kept.size > 3) kept.delete(kept.keys().next().value); } return q; };
