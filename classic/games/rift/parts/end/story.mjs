@@ -14,7 +14,7 @@ export const PARTS = 2, CHAPTERS = [
 export const chap = i => CHAPTERS[i / PARTS | 0], part = i => i % PARTS;
 const at = (i, end) => { const c = chap(i), p = part(i); return end ? p ? `${c.n}-after` : '' : p ? `${c.n}-mid` : `${c.n}-before`; }, near = (q, x, y, z) => { const h = w => w && { ...w, x: (w.x - x) / z, y: (w.y - y) / z, s: w.s / z }; return { ...q, cut: [x, y, z], L: h(q.L), F: h(q.F) }; };
 /** الحوار القصير إطار أقرب من لوحة الفصل. وحوار 21 الأوسط لفادي وحده في البيت */
-const dir = k => k in DIRECT ? DIRECT[k] : k === '19-mid' ? { paint: near(DIRECT['19-before'].paint, .05, .1, .9) } : k === '20-mid' ? { paint: near(DIRECT['20-before'].paint, .04, .1, .9) } : { place: ['place_kitchen_back'], solo: 'F' };
+const dir = k => k in DIRECT ? DIRECT[k] : k === '19-mid' ? { paint: near(DIRECT['19-before'].paint, .05, .1, .9) } : k === '20-mid' ? { paint: near(DIRECT['20-before'].paint, .04, .1, .9) } : { paint: { id: 'e21m' } };
 export const tell = async (host, i, end, snd, more) => {
   const c = chap(i), k = at(i, end); if (k) await perform(host, { title: c.name, sub: c.scenes[part(i)], lines: TEXT[k], dir: dir(k), snd, base: new URL('../meet/stage.mjs', import.meta.url), end: !!end, more, last: !!end && i === 5, extra: { ...NEW, big: { cup: 'cup_blue' } }, turn: snd?.turn });
   // لوحة واحدة ترتسم على الفصول الثلاثة: خطوطها، ثم حبرها، ثم لونها
