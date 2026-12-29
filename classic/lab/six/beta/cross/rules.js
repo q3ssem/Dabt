@@ -1,36 +1,28 @@
-// Streets that meet at a crossing. A street is a row of cars, from its far end to the crossing: the last one is the first to leave, and whoever comes in stands behind the rest.
-// st: { map: 1 one crossing with four streets | 2 two crossings with three each and a passage between them, cap: places, go: the kind that lives in each street (-1 none), start }
-// the passage (6 in map 2) has two mouths: its first car stands at the upper crossing, its last at the lower.
-export const PASS = 6;
-export const side = (st, i) => (st.map === 1 ? 1 : i === PASS ? 3 : i < 3 ? 1 : 2);
-export const near = (st, a, b) => a !== b && !!(side(st, a) & side(st, b));
-/** which car of street a would leave for street b: its place in the row, or -1 */
-export const front = (st, s, a, b) => (!s[a].length ? -1 : a === PASS && side(st, b) === 1 ? 0 : s[a].length - 1);
-export const fresh = st => st.start.map(r => [...r]);
-export const can = (st, s, [a, b]) => near(st, a, b) && s[a].length > 0 && s[b].length < st.cap[b];
-export const apply = (st, s, [a, b]) => {
-  const o = s.map(r => [...r]), k = o[a].splice(front(st, s, a, b), 1)[0];
-  if (b === PASS && side(st, a) === 1) o[b].unshift(k); else o[b].push(k);
-  return o;
+// Streets of two lanes that meet at a crossing. On the lane that comes in, cars stand in a row and only the first can move. By the lane that goes out there is a board with the kinds the street lets out, one after another.
+// A car whose kind is next on a board drives out by that street and is gone. Any other can wait in a place of the yard.
+// st: { map: 1 one crossing with four streets | 2 two crossings with three each, yard: how many places, in: kinds by street, the first is at the crossing, out: kinds by street in their turn, par, sol }
+// s: { i: how many left each street, o: how many each board let out, y: who stands in the yard (-1 nobody) }. m: [from, to]: a street, or YARD + place
+export const YARD = 10;
+export const fresh = st => ({ i: st.in.map(() => 0), o: st.out.map(() => 0), y: Array(st.yard).fill(-1) });
+export const who = (st, s, a) => (a >= YARD ? s.y[a - YARD] ?? -1 : st.in[a]?.[s.i[a]] ?? -1);
+export const asks = (st, s, b) => st.out[b]?.[s.o[b]] ?? -1;
+export const outs = (st, s, a) => { const k = who(st, s, a); return k < 0 ? [] : st.out.map((_, b) => b).filter(b => asks(st, s, b) === k); };
+export const place = s => { const p = s.y.indexOf(-1); return p < 0 ? -1 : YARD + p; };
+export const can = (st, s, [a, b]) => who(st, s, a) >= 0 && (b >= YARD ? a < YARD && s.y[b - YARD] === -1 : asks(st, s, b) === who(st, s, a));
+export const apply = (st, s, [a, b]) => { const k = who(st, s, a), n = { i: [...s.i], o: [...s.o], y: [...s.y] }; if (a >= YARD) n.y[a - YARD] = -1; else n.i[a]++; if (b >= YARD) n.y[b - YARD] = k; else n.o[b]++; return n; };
+export const left = (st, s) => st.out.reduce((n, r, b) => n + r.length - s.o[b], 0);
+export const won = (st, s) => !left(st, s);
+export const key = s => s.i.join('') + '|' + s.o.join('') + '|' + [...s.y].sort().join('');
+/** every move that differs: all empty places of the yard are one, and so are two cars of one kind in it */
+export const moves = (st, s) => {
+  const m = [], p = place(s); st.in.forEach((_, a) => { for (const b of outs(st, s, a)) m.push([a, b]); if (p >= 0 && who(st, s, a) >= 0) m.push([a, p]); });
+  s.y.forEach((k, j) => { if (k >= 0 && s.y.indexOf(k) === j) for (const b of outs(st, s, YARD + j)) m.push([YARD + j, b]); });
+  return m.map(m => ({ m, s: apply(st, s, m) }));
 };
-export const moves = (st, s) => s.flatMap((_, a) => s.map((_, b) => [a, b])).filter(m => can(st, s, m)).map(m => ({ m, s: apply(st, s, m) }));
-export const home = (st, s, i) => st.go[i] >= 0 && s[i].every(k => k === st.go[i]);
-export const won = (st, s) => s.every((r, i) => (st.go[i] < 0 ? !r.length : home(st, s, i)));
-export const key = s => s.map(r => r.join('')).join('|');
-export const done = st => { const n = Array(9).fill(0); for (const r of st.start) for (const k of r) n[k]++; return st.go.map(k => (k < 0 ? [] : Array(n[k]).fill(k))); };
-/** the shortest way home from s, looked for from both ends at once. Every move can be taken back, so the second search is a forward one too */
-export function path(st, s, most = 500000, goals = [done(st)]) {
-  const A = new Map([[key(s), null]]), B = new Map(goals.map(q => [key(q), null])); if (B.has(key(s))) return []; let a = [s], b = [...goals];
-  const walk = (M, k) => { const W = []; for (; M.get(k); k = M.get(k)[0]) W.push(M.get(k)[1]); return W; };
-  while (a.length && b.length && A.size + B.size < most) {
-    const mine = a.length <= b.length, M = mine ? A : B, O = mine ? B : A, N = [];
-    for (const x of mine ? a : b) for (const { m, s: t } of moves(st, x)) { const k = key(t); if (M.has(k)) continue; M.set(k, [key(x), m]); N.push(t); }
-    const hit = N.find(t => O.has(key(t))); if (hit) return [...walk(A, key(hit)).reverse(), ...walk(B, key(hit)).map(([p, q]) => [q, p])]; if (mine) a = N; else b = N;
-  }
+/** the shortest way to empty streets, or null */
+export function path(st, s) {
+  const from = new Map([[key(s), null]]); let q = [s]; if (won(st, s)) return [];
+  while (q.length) { const N = []; for (const x of q) for (const n of moves(st, x)) { const k = key(n.s); if (from.has(k)) continue; from.set(k, [x, n.m]); if (won(st, n.s)) { const W = []; for (let e = from.get(k); e; e = from.get(key(e[0]))) W.push(e[1]); return W.reverse(); } N.push(n.s); } q = N; }
   return null;
 }
-/** the next move: along the known way if s stands on it, else the shortest way home, and from too far away the shortest way back to the known one */
-export function hint(st, s) {
-  const road = new Map(), all = []; let z = fresh(st); for (const m of st.sol) { road.set(key(z), m); all.push(z); z = apply(st, z, m); }
-  return road.get(key(s)) ?? (path(st, s, 12000) || path(st, s, 120000, [...all, z]))?.[0] ?? null;
-}
+export const hint = (st, s) => path(st, s)?.[0] ?? { back: 1 };
