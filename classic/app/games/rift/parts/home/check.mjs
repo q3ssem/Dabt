@@ -64,3 +64,14 @@ const R7 = await import('./rules7.mjs'), R9 = await import('./rules9.mjs'), R10 
       if (S.kind === 'lamp') for (let c = 0; c < 63; c++) { const s = B.fresh(S), L = P.path(S, s, s.l, c % 7 + .5, (c / 7 | 0) + .5); run(s, L.map(d => [s.l, d])); } }
     console.log(`الفصل ${n}: أقصر حلوله ${len.join(' و')} لمسة، وأبطأ تلميح ${Math.round(slow)} مللي${dead ? `، ويحتاج الرجوع خطوة في ${dead} من ${all}` : ''}`); }
 }
+
+/* ================= الخاتمة: الفصول 19–21 مشيًا ================= */
+{ const L = await import('./last.mjs'), B = await import('../end/rules.mjs'), bad = m => { console.log('خلل:', m); process.exit(1); }; let rnd = 9; const R = n => (rnd = rnd * 48271 % 2147483647) % n;
+  // ينفّذ التلميح كما ينفّذه اللاعب باللمس: يتنحّى الآخر إن طُلب، ويمشي إلى خلف الشيء ثم يدفعه
+  const play = (S, s, cap) => { let n = 0; while (!B.won(S, s)) { const m = L.next(S, s); if (!m) return null; if (++n > cap) bad(`${S.kind}: التلميح يدور ${B.key(s)}`); const to = (r, c) => { for (let g = 0; s.w[r] !== c; g++) { const p = L.path(S, s, r, c % 7 + .5, (c / 7 | 0) + .5, 1); if (!p?.length || g > 9) bad(`${S.kind}: لا يصل إلى ${c} ${B.key(s)}`); for (const d of p) { const b = B.step(S, s, [r, d]), k = s.k; if (b.why) bad(`${S.kind}: خطوة مرفوضة`); s = b; if (s.k !== k) break; } } };
+    if (m.aside !== undefined) to(1 - m.push[0], m.aside); else if (!Array.isArray(m)) { const [r, d, c] = m.push; to(r, B.go(c, (d + 2) % 4)); const b = B.step(S, s, [r, d]); if (b.why) bad(`pair: دفعة مرفوضة ${b.why}`); s = b; } else for (let i = 0; i < m[2] && !B.won(S, s); i++) { const b = B.step(S, s, [m[0], m[1]]); if (b.why) bad(`${S.kind}: نقلة مرفوضة ${b.why}`); s = b; } } return n; };
+  for (const [no, a] of [[19, 0], [20, 2], [21, 4]]) { const len = []; let slow = 0, dead = 0, all = 0;
+    for (const S of L.PLACES.slice(a, a + 2)) { if ([].concat(S.at, S.items.map(q => q[1]), S.shelf || [], S.notes || [], S.goal || [], S.place || []).some(c => S.walls.includes(c))) bad(`الفصل ${no}: شيء فوق جدار`); const n = play(S, B.fresh(S), 90); if (!n) bad(`الفصل ${no} بلا حل`); len.push(n);
+      for (let t = 0; t < 40; t++) { let s = B.fresh(S); for (let j = 0; j < 6 + R(60) && !B.won(S, s); j++) { const b = B.step(S, s, [S.kind === 'strip' || S.kind === 'home' ? 2 : R(2), R(4)]); if (!b.why) s = b; } if (B.won(S, s)) continue; all++; const t0 = performance.now(), m = L.next(S, s); slow = Math.max(slow, performance.now() - t0); if (!m) { if (S.kind === 'tape' || S.kind === 'dry' || S.kind === 'home') bad(`الفصل ${no} يعلق ${B.key(s)}`); dead++; } else play(S, s, 120); } }
+    console.log(`الفصل ${no}: بالتلميح ${len.join(' و')} نقلة، وأبطأ تلميح ${Math.round(slow)} مللي${dead ? `، ويحتاج الرجوع خطوة في ${dead} من ${all}` : ''}`); }
+}

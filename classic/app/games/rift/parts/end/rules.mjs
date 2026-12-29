@@ -45,19 +45,20 @@ export const apply = (st, s, [t, d, n]) => { for (; n--;) { const b = step(st, s
 
 /* ---------- لكل شيء اثنان: بحث بالدفعات. المشي مجاني، فالحالة مواضع النسخ ومنطقة كل منهما ---------- */
 const NB = Array.from({ length: A }, (_, c) => [0, 1, 2, 3].map(d => go(c, d))), Q = new Int8Array(A);
-export function pushes(st, s0, cap = 60000, visit) {
+/** far(p) تقدير ما بقي: معه يُبحث الأقرب أولًا، فيصل سريعًا إلى حل جيد لا إلى أقصر حل */
+export function pushes(st, s0, cap = 60000, visit, far) {
   const M = st.at2.length, B = new Uint8Array(A), solid = p => { B.fill(0); for (const c of st.walls) B[c] = 1; for (const c of p) if (c >= 0) B[c] = 1; };
   /** منطقة المشي من خانة: بتات في S، وتعيد أصغر خانة فيها، والحجم في n */
   let n = 0; const flood = (S, from) => { S.fill(0); if (B[from]) return -1; S[from] = 1; Q[0] = from; n = 1; let lo = from; for (let i = 0; i < n; i++) { const c = Q[i]; if (c < lo) lo = c; for (let d = 0; d < 4; d++) { const t = NB[c][d]; if (t >= 0 && !S[t] && !B[t]) { S[t] = 1; Q[n++] = t; } } } return lo; };
   const T = new Uint8Array(A), D = [new Uint8Array(A), new Uint8Array(A)], Z = [0, 0], done = full(st), key = (p, a, b) => { let k = a * 64 + b; for (const c of p) k = k * 75 + (c + 11); return k; };
-  solid(s0.p); const S0 = { p: s0.p, k: s0.k, r: s0.w.map(c => flood(T, c)), from: null }, F = new Set([key(S0.p, ...S0.r)]), q = [S0];
-  for (let i = 0; i < q.length; i++) {
-    const a = q[i]; visit?.(a); if (a.k === done) { const path = []; for (let z = a; z.from; z = z.from) path.unshift(z.m); return { path, n: F.size }; } if (F.size > cap) return { cap: true };
+  solid(s0.p); const S0 = { p: s0.p, k: s0.k, r: s0.w.map(c => flood(T, c)), from: null }, F = new Set([key(S0.p, ...S0.r)]), q = far ? [] : [S0], heap = [], put = o => { if (!far) return q.push(o); const f = o.g + far(o.p, o.k) * 2 | 0; (heap[f] ||= []).push(o); }; if (far) { S0.g = 0; put(S0); }
+  for (let i = 0; far || i < q.length; i++) {
+    const b0 = far && heap.find(h => h?.length); if (far && !b0) break; const a = far ? b0.pop() : q[i]; visit?.(a); if (a.k === done) { const path = []; for (let z = a; z.from; z = z.from) path.unshift(z.m); return { path, n: F.size }; } if (F.size > cap) return { cap: true };
     solid(a.p); for (const r of [0, 1]) { flood(D[r], a.r[r]); Z[r] = n; }
     for (const r of [0, 1]) for (let j = 0; j < M / 2; j++) { if (a.k >> j & 1) continue; const one = a.p[j * 2] === a.p[j * 2 + 1], c = a.p[j * 2 + (one ? 0 : r)]; for (let d = 0; d < 4; d++) {
       const e = NB[c][(d + 2) % 4], u = NB[c][d]; if (e < 0 || u < 0 || !D[r][e]) continue; const O = D[1 - r], left = Z[1 - r] - O[e] - O[u]; if (left < 1) continue; // لا مكان للآخر غير الطريق
       const twin = a.p[j * 2 + 1 - r]; if (B[u] && (one || u !== twin)) continue; const p = a.p.slice(); if (one) p[j * 2] = p[j * 2 + 1] = u; else p[j * 2 + r] = u; let k = a.k; if (p[j * 2] === p[j * 2 + 1] && (!st.place || st.place[j] === u)) { k |= 1 << j; if (!st.place) p[j * 2] = p[j * 2 + 1] = -9 - j; }
-      const keep = B.slice(), OO = O.slice(); solid(p); const me = flood(T, c), seen = []; for (let x = 0; x < A; x++) if (OO[x] && x !== u && x !== e && !B[x]) { const z = flood(T, x); if (seen.includes(z)) continue; seen.push(z); const R = [0, 0]; R[r] = me; R[1 - r] = z; const h = key(p, ...R); if (!F.has(h)) { F.add(h); q.push({ p, k, r: R, from: a, m: [r, d, c], e: visit ? (a.e || 0) + 1 : 0 }); } } B.set(keep);
+      const keep = B.slice(), OO = O.slice(); solid(p); const me = flood(T, c), seen = []; for (let x = 0; x < A; x++) if (OO[x] && x !== u && x !== e && !B[x]) { const z = flood(T, x); if (seen.includes(z)) continue; seen.push(z); const R = [0, 0]; R[r] = me; R[1 - r] = z; const h = key(p, ...R); if (!F.has(h)) { F.add(h); put({ p, k, r: R, from: a, m: [r, d, c], g: (a.g || 0) + 1, e: visit ? (a.e || 0) + 1 : 0 }); } } B.set(keep);
     } }
   } return { path: null, n: F.size };
 }

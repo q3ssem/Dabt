@@ -1,6 +1,6 @@
 // موعد عند الشق، اللعبة الواحدة: غلاف، وخريطة واحد وعشرين تشابترًا، وألبوم، وانتقالات. اللعب نفسه من مجلدي meet وbefore بلا نسخ.
 import { SLOTS } from './places.mjs'; import { NODES, PATH } from './road.mjs'; import { TEXT } from './text.mjs'; import { DIRECT } from './direct.mjs'; import { CHAPTERS as MEET } from '../meet/story.mjs'; import { CHAPTERS as BEFORE } from '../before/story.mjs'; import { CHAPTERS as LAST } from '../end/story.mjs'; import { perform } from '../meet/stage.mjs'; import { inkArt } from '../meet/ink.mjs'; import { sound } from '../meet/kit.mjs'; import { ear as engine } from '../meet/ear.mjs'; import { box } from '../meet/box.mjs'; import { music } from '../meet/music.mjs'; import { dressUp, tool, medal } from './ui.mjs'; import { css as oldCss, leaf, show, place, OLD } from './old.mjs'; import { PLATES } from '../home/plates.mjs'; import { OPEN } from '../home/text.mjs';
-const url = f => new URL(`art/${f}.webp`, import.meta.url).href, MB = new URL('../meet/app.mjs', import.meta.url).href, KEY = 'lab-story:v1', HOUSE = 'lab-story-house:v1', HOMES = 18, inHome = c => c.n <= HOMES, hid = c => c.g === 'meet' ? c.st[0] : 100 + c.n; // الفصول 1–18 تُلعب مشيًا في البيت (parts/home). hid رقم الفصل في الحفظ المنتصف
+const url = f => new URL(`art/${f}.webp`, import.meta.url).href, MB = new URL('../meet/app.mjs', import.meta.url).href, KEY = 'lab-story:v1', HOUSE = 'lab-story-house:v1', HOMES = 21, inHome = c => c.n <= HOMES, hid = c => c.g === 'meet' ? c.st[0] : 100 + c.n; // الفصول كلها تُلعب مشيًا في البيت (parts/home). hid رقم الفصل في الحفظ المنتصف
 const read = box.read, write = box.write;
 export const PARTS = ['اللقاء', 'الشقّ', 'قبل الموعد', 'الخاتمة'];
 /** التشابترات بالترتيب: اللعبة، وأرقام مراحلها فيها */
@@ -116,7 +116,7 @@ export function run({ host = document.body, home = null, ear = null, pref: out =
     const c = CH[k], i = hid(c), key = `lab-story-${c.g}:v1`, h0 = read(HOUSE).half, { house } = await import('../home/play.mjs'); if (dead) return; hush(); again = null; el?.remove(); el = null;
     house(host, { pref, chapter: c.n, open: c.n === 1 && !sv.link.HOME, half: h0?.i === i ? h0 : null, hold: f => { leave = f; }, opened() { sv.link.HOME = 1; save(); },
       keep: h => write(HOUSE, h ? { half: { i, ...h } } : {}), done(n) { const v = read(key); v.done = { ...v.done }; for (const j of c.st) v.done[j] ??= n; write(key, v); },
-      async next() { leave = null; if (await after(c)) resume(k + 1); }, async home(why) { leave = null; if (dead) return; if (why !== 'done' || await after(c)) map(); if (why === 'net') toast('لم تصل صور البيت. جرّب ثانية'); } });
+      async next() { leave = null; if (await after(c)) c.n === 21 ? finale() : resume(k + 1); }, async home(why) { leave = null; if (dead) return; if (why !== 'done' || await after(c)) map(); if (why === 'net') toast('لم تصل صور البيت. جرّب ثانية'); } });
   }
   function stop() { dead = true; leave?.(); leave = null; hush(); for (const t of TOUCH) removeEventListener(t, wake, { capture: true }); document.removeEventListener('visibilitychange', vis); el?.remove(); el = null; }
   cover(); window.__story = { vault, page, found, finale, map, album, enter, cover, CH, get el() { return el; }, sv, save }; return stop;
