@@ -21,5 +21,6 @@ A=', '.join(f"{k.lower()}: at({json.dumps(q(k,l))}, {json.dumps(q(k,f))})" for k
 B=', '.join(f"{k.lower()}: {{ {v[0]}: {json.dumps([q(k,x) for x in v[1:]] if len(v)>2 else q(k,v[1]))} }}" for k,v in ONE.items())
 s=s.replace('const SHOW = {\n','const SHOW = {\n  /* R38 */ '+A+', /* / */\n',1).replace('const ON = {\n','const ON = {\n  /* R38 */ '+B+', /* / */\n',1);F.write_text(s)
 src=(Path(__file__).parent/'order.py').read_text();ns={};exec(src[src.index('P={2:'):src.index('def card')],ns);P=ns['P']
-row=lambda c,s:', '.join(f"[{p[1]}, {{ id: 'c{c:02d}_{p[0].lower()}' }}]" for p in P[c][2] if p[0][0]==s)
-(G/'home/plates.mjs').write_text("// ينشئه check/art/r38/install.py: لوحات حوار كل فصل قبل اللعب وبعده. [أول جملة، اللوحة]\nexport const R38 = {\n"+',\n'.join(f"  {c}: {{ before: [{row(c,'A')}], after: [{row(c,'B')}] }}" for c in P)+'\n};\n')
+row=lambda L:'['+', '.join(f"[{n}, {{ id: '{i}' }}]" for n,i in L)+']';D=lambda L:f"{{ paint: {{ id: '{L[0][1]}' }}, plates: {row(L)} }}"
+one={'before':[(0,'c01_a1'),(2,'c01_a2'),(4,'c01_a3')],'after':[(0,'c01_b1'),(2,'c01_b2'),(3,'c01_b3')]};pl=lambda c,s:[(p[1],f"c{c:02d}_{p[0].lower()}") for p in P[c][2] if p[0][0]==s]
+(G/'home/plates.mjs').write_text("// ينشئه check/art/r38/install.py: لوحات الفصول 1–6 من حوارها. plates: [أول جملة، اللوحة]. open بداية القصة\nexport const PLATES = {\n  open: { L: "+D([(0,'open_1')])+", F: "+D([(0,'open_2'),(1,'open_3')])+", all: "+D([(0,'open_1'),(1,'open_2'),(2,'open_3')])+" },\n"+',\n'.join(f"  {c}: [{D(one['before'] if c==1 else pl(c,'A'))}, {D(one['after'] if c==1 else pl(c,'B'))}]" for c in range(1,7))+'\n};\n')

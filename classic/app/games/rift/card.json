@@ -1,9 +1,9 @@
 {
-  "id": "rift", "name": "موعد عند الشق", "brief": "قصة ليان وفادي، يحلّانها معًا من بيتين", "world": "story", "order": 2, "ver": "1.1.0",
+  "id": "rift", "name": "موعد عند الشق", "brief": "قصة ليان وفادي، يحلّانها معًا من بيتين", "world": "story", "order": 2, "ver": "1.2.0",
   "tags": ["منطق", "قصة", "ليان", "فادي", "شق", "بيت", "لوحات", "مخطوطات", "لغز", "مراحل"],
   "uses": ["door/1", "type/1"],
   "looks": { "modern": "الحديث" },
   "save": 1, "label": { "count": "done", "of": 36 },
   "first": "\\.mjs$|/story/ui/|/story/art/main_", "tune": "own",
-  "limit": { "kb": 72000, "openMs": 3000 }
+  "limit": { "kb": 68000, "openMs": 3000 }
 }

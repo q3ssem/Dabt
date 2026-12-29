@@ -3,12 +3,9 @@
 import { perform } from './stage.mjs'; import { inkArt } from './ink.mjs'; import { DIRECT } from './direct.mjs';
 export const CHAPTERS = [
   { name: 'الصندوق', won: 'أحسّ كل منهما بالآخر', mem: ['glasses', 'scarf'], hide: ['scratch', 'flower'], find: [
-    'نظارتك مطويّة كما تركتَها.', 'شالك. ما زال فيه عطرك.', 'خدش مقوّس في الخشب. من أين جاء؟', 'زهرة يابسة. لم أقطفها أنا.'], before: [
-    ['L', 'لماذا أغلقتَ الباب في وجهي يا فادي؟ مضت سنة على موتك، وما زلتُ أسألك.', 'sad'],
-    ['F', 'سنة وأنا أزور قبركِ يا ليان وأسألكِ: لماذا أغلقتِ الباب في وجهي؟', 'sad'],
-    ['L', 'الطقّة آخر ما أذكره. ما بعدها فراغ.', 'sad'],
-    ['F', 'آخر ما أذكره تلك الطقّة. بعد ذلك لا شيء.'],
-    ['L', 'شيء يدفع الصندوق من جهتك.', 'shock']], after: [
+    'نظارتك مطويّة كما تركتَها.', 'شالك. ما زال فيه عطرك.', 'خدش مقوّس في الخشب. من أين جاء؟', 'زهرة يابسة. لم أقطفها أنا.'], before: [ // لا ينادي أحدهما الآخر باسمه وهو يكلّمه قبل وصول الشال (get_shawl)، فالتعرّف هناك
+    ['L', 'كل ليلة أسأل هذا الباب: لماذا أغلقه فادي في وجهي؟', 'sad'], ['F', 'هذا سؤالي أنا. سنة وأنا أسأله عند قبرها. من هناك؟', 'sad'],
+    ['L', 'هذا صوته. لا، مستحيل. أنا دفنتُه.', 'shock'], ['F', 'هذا صوت ليان. لكنها…', 'sad'], ['L', 'الصندوق تحرّك! من يدفعه؟', 'shock']], after: [
     ['L', 'رويدك على الخشب. تعرف هذا الخدش المقوّس؟'],
     ['F', 'دفعة قصيرة. ثم توقّف. لا يتدحرج هكذا من تلقائه.'],
     ['L', 'في قاع الصندوق رسائل عام كامل. لم أبعث واحدة.', 'sad'],
@@ -157,5 +154,5 @@ export const CHAPTERS = [
 export const MEMORY = { glasses: 'نظارته', scarf: 'شالها', cup: 'كوبه', letter: 'الرسالة', page: 'الصفحة الثانية', watch: 'ساعته', photoL: 'نصف الصورة', photoR: 'النصف الآخر', book: 'دفتره', key: 'مفتاح البيت', ring: 'الخاتم', comb: 'مشطها' };
 /** يعرض حوار فصل على المسرح: part صفر قبل اللغز، وواحد بعده. ينتهي الوعد حين يفرغ الحوار أو يُتخطى */
 /** لوحة الحبر بعد كل فصلين */
-export const tell = async (host, i, part, snd, more, dir) => { await talk(host, i, part, snd, more, dir); if (part && i % 2 && host.isConnected) await inkArt(host, { url: new URL(`./art/ink_${i + 1}`, import.meta.url).href, step: 0, snd, go: i === CHAPTERS.length - 1 && !more ? 'النهاية' : 'أكمل' }); };
-const talk = (host, i, part, snd, more, dir) => { const c = CHAPTERS[i]; return perform(host, { title: c.name, lines: part ? c.after : c.before, dir: dir ? { ...dir, acts: DIRECT[i][part].acts } : DIRECT[i][part], snd, base: import.meta.url, end: !!part, turn: snd?.turn, more, last: !!part && i === CHAPTERS.length - 1 }); };
+export const tell = async (host, i, part, snd, more) => { await talk(host, i, part, snd, more); if (part && i % 2 && host.isConnected) await inkArt(host, { url: new URL(`./art/ink_${i + 1}`, import.meta.url).href, step: 0, snd, go: i === CHAPTERS.length - 1 && !more ? 'النهاية' : 'أكمل' }); };
+const talk = (host, i, part, snd, more) => { const c = CHAPTERS[i]; return perform(host, { title: c.name, lines: part ? c.after : c.before, dir: DIRECT[i][part], snd, base: import.meta.url, end: !!part, turn: snd?.turn, more, last: !!part && i === CHAPTERS.length - 1 }); };
