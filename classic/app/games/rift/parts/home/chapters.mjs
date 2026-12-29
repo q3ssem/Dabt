@@ -1,5 +1,5 @@
 // فصول البيت بعد الأول. كل فصل: قواعده في rulesN.mjs، وهنا نصه وما يفعله باللمس والرسم. api من play.mjs.
-import * as R2 from './rules2.mjs'; import * as R3 from './rules3.mjs'; import * as R4 from './rules4.mjs'; import { CHAPTERS } from '../meet/story.mjs'; import { five, six } from './chapters5.mjs';
+import * as R2 from './rules2.mjs'; import * as R3 from './rules3.mjs'; import * as R4 from './rules4.mjs'; import { CHAPTERS } from '../meet/story.mjs'; import { five, six } from './chapters5.mjs'; import { seven, eight, nine } from './chapters7.mjs'; import { ten, eleven, twelve } from './chapters10.mjs';
 const TAU = Math.PI * 2, NAME = { clock: 'الساعة', k: 'باب المطبخ', w: 'باب غرفة العمل', h: 'ممسحة الباب', books: 'خزانة الكتب', plant: 'الركن الأيسر', low: 'الطاولة المنخفضة', tea: 'طاولة الشاي', chair: 'الكرسي', chest: 'الصندوق', plates: 'خزانة الصحون', stove: 'الموقد', pans: 'رفّ القدور', drawers: 'خزانة الأدراج', basket: 'سلة الخبز', jug: 'الإبريق', barrel: 'البرميل', table: 'المائدة', crate: 'الصندوق الصغير', desk: 'المكتب' };
 const WARM = { L: { hearth: 'منذ أمس وهي دافئة. لم أطفئها.', stove: 'أصبح يشتعل من أول مرة.' }, F: { stove: 'أبقيه مشتعلًا، لتدفأ غرفتها.', hearth: 'مدفأتها أدفأ من مدفأتي. لا بأس.' } };
 /* ================= 2: الطرقة الثالثة ================= */
@@ -80,4 +80,4 @@ const four = api => {
     over(w, r) { if (r !== 'h') return; const c = g(), { P, hit } = R4.trace(api.s, w); c.save(); c.globalCompositeOperation = 'lighter'; c.lineJoin = 'round'; c.lineCap = 'round'; for (const [l, q] of [[13, 'rgba(255,190,80,.16)'], [6, 'rgba(255,214,120,.35)'], [2.2, 'rgba(255,246,210,.9)']]) { c.lineWidth = l + Math.sin(api.t * 4) * .5; c.strokeStyle = q; c.beginPath(); P.forEach(([x, y], i) => i ? c.lineTo(x, y - 9) : c.moveTo(x, y)); c.stroke(); } c.restore(); const [x, y] = P[P.length - 1]; api.glow(x, y - 9, hit ? 46 : 20, '255,226,150', .6); }
   };
 };
-export const PLUG = { 2: two, 3: three, 4: four, 5: five, 6: six }, COUNT = 6;
+export const PLUG = { 2: two, 3: three, 4: four, 5: five, 6: six, 7: seven, 8: eight, 9: nine, 10: ten, 11: eleven, 12: twelve }, COUNT = 12;

@@ -1,6 +1,6 @@
 // موعد عند الشق، اللعبة الواحدة: غلاف، وخريطة واحد وعشرين تشابترًا، وألبوم، وانتقالات. اللعب نفسه من مجلدي meet وbefore بلا نسخ.
 import { SLOTS } from './places.mjs'; import { NODES, PATH } from './road.mjs'; import { TEXT } from './text.mjs'; import { DIRECT } from './direct.mjs'; import { CHAPTERS as MEET } from '../meet/story.mjs'; import { CHAPTERS as BEFORE } from '../before/story.mjs'; import { CHAPTERS as LAST } from '../end/story.mjs'; import { perform } from '../meet/stage.mjs'; import { inkArt } from '../meet/ink.mjs'; import { sound } from '../meet/kit.mjs'; import { ear as engine } from '../meet/ear.mjs'; import { box } from '../meet/box.mjs'; import { music } from '../meet/music.mjs'; import { dressUp, tool, medal } from './ui.mjs'; import { css as oldCss, leaf, show, place, OLD } from './old.mjs'; import { PLATES } from '../home/plates.mjs'; import { OPEN } from '../home/text.mjs';
-const url = f => new URL(`art/${f}.webp`, import.meta.url).href, MB = new URL('../meet/app.mjs', import.meta.url).href, KEY = 'lab-story:v1', HOUSE = 'lab-story-house:v1', HOMES = 6; // الفصول 1–6 تُلعب مشيًا في البيت (parts/home)
+const url = f => new URL(`art/${f}.webp`, import.meta.url).href, MB = new URL('../meet/app.mjs', import.meta.url).href, KEY = 'lab-story:v1', HOUSE = 'lab-story-house:v1', HOMES = 12; // الفصول 1–6 تُلعب مشيًا في البيت (parts/home)
 const read = box.read, write = box.write;
 export const PARTS = ['اللقاء', 'الشقّ', 'قبل الموعد', 'الخاتمة'];
 /** التشابترات بالترتيب: اللعبة، وأرقام مراحلها فيها */
