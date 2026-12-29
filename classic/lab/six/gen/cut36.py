@@ -28,7 +28,9 @@ def ink(i): # TEMP: a full red flower out of the thin ring
     al=N.gaussian_filter((m&(d>.23)&(g>5)).astype(float),1.6);n=N.gaussian_filter(np.random.default_rng(3).normal(size=(H,W)),1.4)*24;o=np.zeros((H,W,4))
     for k,v in enumerate((205,48,38)):o[...,k]=np.clip(v+n+(1-d)*10,0,255)
     o[...,3]=al*245;return Image.fromarray(o.astype('uint8'),'RGBA')
+ONLY=__import__('sys').argv[1:]
 def make(id,P,bgs):
+    if ONLY and id not in ONLY:return
     A=O+id+'/art/';shutil.rmtree(O+id+'/art',ignore_errors=True);os.makedirs(A)
     items=[]
     for n,(sheet,r,w,*f) in P.items():
@@ -67,3 +69,26 @@ make('gates',G,bg('GATES'))
 make('press',dict(bed=('PRESS_ITEMS',(75,85,700,698),200),q0=('PRESS_ITEMS',(851,101,398,398),66),q1=('PRESS_ITEMS',(1311,100,398,399),66),q2=('PRESS_ITEMS',(1770,101,400,399),66),ink=('PRESS_ITEMS',(2231,100,299,299),52,ink),ring=('PRESS_ITEMS',(851,591,368,369),58),gold=('PRESS_ITEMS',(1291,591,368,369),58),box=('PRESS_ITEMS',(1730,591,379,379),90),m2=('PRESS_ITEMS',(76,1100,399,430),130),m3=('PRESS_ITEMS',(650,1100,399,430),130),m0=('PRESS_ITEMS',(1225,1100,400,430),130),m1=('PRESS_ITEMS',(1800,1100,400,430),130)),bg('PRESS'))
 make('farms',dict(soil=('FARMS_ITEMS',(60,55,699,694),220),high=('FARMS_ITEMS',(820,57,519,513),160),wet=('FARMS_ITEMS',(1401,57,519,515),160),dry=('FARMS_ITEMS',(1982,56,514,514),160),t0=('FARMS_ITEMS',(61,815,338,420),52),t1=('FARMS_ITEMS',(461,817,338,416),52),t2=('FARMS_ITEMS',(860,815,360,418),52),t3=('FARMS_ITEMS',(1280,815,360,420),52),dead=('FARMS_ITEMS',(1700,815,320,418),48),up=('FARMS_ITEMS',(60,1295,400,439),60),low=('FARMS_ITEMS',(521,1297,398,436),60),sd=('FARMS_ITEMS',(981,1296,149,209),24),sr=('FARMS_ITEMS',(1190,1296,229,139),34),drop=('FARMS_ITEMS',(1481,1296,149,188),20)),bg('FARMS'))
 make('thread',dict(loom=('THREAD_ITEMS',(62,60,895,898),240),S=('THREAD_ITEMS',(1020,60,440,548),46),M=('THREAD_ITEMS',(1520,60,439,550),46),D=('THREAD_ITEMS',(2020,60,438,549),46),P=('THREAD_ITEMS',(1020,670,440,550),46),O=('THREAD_ITEMS',(1520,671,440,548),46),back=('THREAD_ITEMS',(2020,671,440,618),46),fr=('THREAD_ITEMS',(60,1021,100,617),9),fl=('THREAD_ITEMS',(220,1021,100,619),9),cross=('THREAD_ITEMS',(2520,740,140,140),15),pin=('THREAD_ITEMS',(380,1021,129,619),16),tied=('THREAD_ITEMS',(570,1021,130,619),16),open=('THREAD_ITEMS',(760,1021,199,617),24),shut=('THREAD_ITEMS',(2521,60,199,620),24)),bg('THREAD'))
+# crossing R36: the new cars and signs when their sheets are here, else the old cars on the new ground
+import sys
+new=all(os.path.exists(S+n+'.png') for n in('CROSS_CARS_A','CROSS_CARS_B','CROSS_ITEMS'))
+C={}
+if new:
+    for k,(sh,c) in {0:('CROSS_CARS_A',0),1:('CROSS_CARS_A',1),2:('CROSS_CARS_A',2),3:('CROSS_CARS_B',0),5:('CROSS_CARS_B',1)}.items():
+        for n,r,q in(('s',0,.0785),('f',1,.104),('b',2,.104)):
+            box=(c*920+20,r*600+20,880,540);i=crop(sh,(max(12,box[0]),max(12,box[1]),box[2],box[3]));C[f'{n}{k}']=(sh,(max(12,box[0]),max(12,box[1]),box[2],box[3]),i.width*q)
+    for n,r,w in(('board',(60,60,900,240),150),('panel',(1060,60,1200,240),150),('on',(60,400,220,220),24),('next',(380,400,220,220),24),('off',(700,400,220,220),24),('arrow',(1060,400,240,240),26),('ground',(60,740,600,600),120),('bar',(800,740,500,180),60)):C[n]=('CROSS_ITEMS',r,w)
+else:
+    S0,S='/home/claude/r36/','/home/claude/r35/'
+    red=lambda i:hue(i,.005,1.15,1.15);grn=lambda i:hue(i,.27,1.0,.86);rose=lambda i:hue(i,.9,1.0,.95)
+    for k,(sh,sd,fr,bk,f) in {0:('CROSS_CARS_A',(629,241,399,300),(684,841,289,300),(683,1441,290,300),red),1:('CROSS_CARS_B',(60,186,432,350),(114,785,323,353),(114,1384,324,353),grn),2:('CROSS_CARS_B',(581,161,492,376),(668,760,319,378),(668,1359,319,379),None),3:('CROSS_CARS_B',(2239,166,491,370),(2319,765,329,372),(2319,1365,330,372),None),5:('CROSS_CARS_B',(581,161,492,376),(668,760,319,378),(668,1359,319,379),rose)}.items():
+        for n,r,w in(('s',sd,60),('f',fr,46),('b',bk,46)):C[f'{n}{k}']=(sh,r,w)+((f,) if f else ())
+    crop('CROSS_CARS_A',(629,241,399,300));crop('CROSS_CARS_B',(60,186,432,350))
+    S=S0
+for n,r,w in(('s',(97,172,999,648),60),('f',(1195,171,678,649),46),('b',(1973,171,687,649),46)):C[n+'4']=('TAXI_CARS',r,w)
+if not new:C['plaque']=('SHARED_ITEMS',(421,1201,419,258),74)
+make('cross',C,{'bg_day':'CROSS_BG_1','bg_night':'CROSS_BG_1_N','bg2_day':'CROSS_BG_2','bg2_night':'CROSS_BG_2_N'})
+for d in('art','sfx'):shutil.rmtree(O+'turns/'+d,ignore_errors=True);shutil.copytree(O+'cross/'+d,O+'turns/'+d)
+shutil.copy(O+'cross/pieces.js',O+'turns/pieces.js')
+for q in('','-n'):shutil.copy(f'/home/claude/six/pic/cross{q}.webp',f'/home/claude/six/pic/turns{q}.webp')
+print('crossing with','the new cars' if new else 'the OLD cars')

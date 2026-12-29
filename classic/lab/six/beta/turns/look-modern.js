@@ -1,11 +1,11 @@
 // The market crossing seen from its roofs. Each street has two lanes: on one the cars wait with their faces to the crossing, and by the other they leave and are gone. A board by the lane that leaves shows whose turn it is.
 import * as R from './rules.js'; import MAP from './pieces.js'; import { loader } from '../../engines/lab/2/art.js'; import { art, pic } from '../../engines/ink/2.js'; import * as ink from '../../engines/ink/1.js'; import { halo, slice } from '../../engines/ink/3.js';
-const V = { N: [0, -1], S: [0, 1], W: [-1, 0], E: [1, 0] }, H = 22, ROAD = 44, Z = .86, X = 215;
+const V = { N: [0, -1], S: [0, 1], W: [-1, 0], E: [1, 0] }, H = 26, ROAD = 52, Z = .87, X = 215;
 // people keep to the right: seen from the crossing, the lane that leaves is on the right hand, the one that comes on the left
 const street = (way, y, board, first, gap) => { const [dx, dy] = V[way], rx = -dy * H, ry = dx * H; return { way, y, board, dx, dy, in: [X - rx, y - ry], out: [X + rx, y + ry], first, gap, at(i) { const k = first + i * gap; return [X - rx + dx * k, y - ry + dy * k]; } }; };
 const PLAN = {
-  1: { streets: [street('N', 432, [345, 330], 90, 52), street('W', 432, [86, 366], 88, 51), street('E', 432, [345, 503], 88, 51), street('S', 432, [86, 596], 90, 52)], yard: { x: [142, 92, 42], y: 540, lane: 500, box: [14, 482, 155, 88], by: 0 } },
-  2: { streets: [street('N', 322, [345, 236], 76, 52), street('W', 322, [86, 256], 82, 51), street('E', 322, [345, 394], 82, 51), street('S', 542, [86, 630], 76, 52), street('W', 542, [86, 478], 82, 51), street('E', 542, [345, 612], 82, 51)], yard: { x: [142, 92, 42], y: 426, lane: 388, box: [14, 370, 155, 86], by: 0 } }
+  1: { streets: [street('N', 432, [349, 326], 80, 48), street('W', 432, [81, 354], 82, 53), street('E', 432, [349, 512], 82, 53), street('S', 432, [81, 589], 80, 48)], yard: { x: [138, 88, 38], y: 542, lane: 503, box: [8, 488, 155, 80], by: 0 } },
+  2: { streets: [street('N', 330, [349, 246], 80, 48), street('W', 330, [81, 252], 82, 53), street('E', 330, [349, 408], 82, 53), street('S', 560, [81, 638], 80, 48), street('W', 560, [81, 486], 82, 53), street('E', 560, [349, 638], 82, 53)], yard: { x: [138, 88, 38], y: 439, lane: 400, box: [8, 385, 155, 80], by: 0 } }
 };
 const P = st => PLAN[st.map], LONG = 700;
 /** the way of a car as many near points: along its lane, round the corners, and out of sight or into the yard */
@@ -19,27 +19,31 @@ function road(st, a, b, from) {
   if (far) { const l = B.y > cy ? X - H : X + H; if (lane === null) to(l, y); else if (lane !== l) { to(lane, cy); to(l, cy); } lane = l; }
   if (B.dy === 0) { if (lane !== null) to(lane, B.out[1]); else if (y !== B.out[1]) { to(X, y); to(X, B.out[1]); } to(X + B.dx * LONG, B.out[1]); }
   else { if (lane === null) to(B.out[0], y); else if (lane !== B.out[0]) { to(lane, B.y); to(B.out[0], B.y); } to(B.out[0], B.y + B.dy * LONG); }
-  const w = smooth(L), gone = w.o.findIndex((q, i) => i > 3 && ((q[0] - X) * B.dx + (q[1] - B.y) * B.dy) > 74); w.clear = gone > 0 ? w.D[gone] : 0; return w;
+  const w = smooth(L), gone = w.o.findIndex((q, i) => i > 3 && ((q[0] - X) * B.dx + (q[1] - B.y) * B.dy) > 88); w.clear = gone > 0 ? w.D[gone] : 0; return w;
 }
 function smooth(L) {
   L = L.map(q => [q[0], q[1]]).filter((q, i, l) => !i || Math.hypot(q[0] - l[i - 1][0], q[1] - l[i - 1][1]) > .5); const o = [L[0]], add = (x, y) => { const q = o[o.length - 1], d = Math.hypot(x - q[0], y - q[1]), n = Math.max(1, Math.ceil(d / 5)); for (let i = 1; i <= n; i++) o.push([q[0] + (x - q[0]) * i / n, q[1] + (y - q[1]) * i / n]); };
-  for (let i = 1; i < L.length; i++) { const [x, y] = L[i], q = L[i + 1], w = L[i - 1]; if (!q) { add(x, y); break; } const d0 = Math.hypot(x - w[0], y - w[1]), d1 = Math.hypot(q[0] - x, q[1] - y), r = Math.min(20, d0 / 2, d1 / 2), A = [x + (w[0] - x) * r / d0, y + (w[1] - y) * r / d0], B = [x + (q[0] - x) * r / d1, y + (q[1] - y) * r / d1]; add(...A); for (let t = 1; t <= 6; t++) { const u = t / 6, v = 1 - u; o.push([v * v * A[0] + 2 * u * v * x + u * u * B[0], v * v * A[1] + 2 * u * v * y + u * u * B[1]]); } }
+  for (let i = 1; i < L.length; i++) { const [x, y] = L[i], q = L[i + 1], w = L[i - 1]; if (!q) { add(x, y); break; } const d0 = Math.hypot(x - w[0], y - w[1]), d1 = Math.hypot(q[0] - x, q[1] - y), r = Math.min(24, d0 / 2, d1 / 2), A = [x + (w[0] - x) * r / d0, y + (w[1] - y) * r / d0], B = [x + (q[0] - x) * r / d1, y + (q[1] - y) * r / d1]; add(...A); for (let t = 1; t <= 6; t++) { const u = t / 6, v = 1 - u; o.push([v * v * A[0] + 2 * u * v * x + u * u * B[0], v * v * A[1] + 2 * u * v * y + u * u * B[1]]); } }
   const D = [0]; for (let i = 1; i < o.length; i++) D.push(D[i - 1] + Math.hypot(o[i][0] - o[i - 1][0], o[i][1] - o[i - 1][1])); return { o, D, len: D[D.length - 1] };
 }
 const along = (w, d) => { let i = 1; while (i < w.D.length - 1 && w.D[i] < d) i++; const t = Math.min(1, (d - w.D[i - 1]) / (w.D[i] - w.D[i - 1] || 1)), a = w.o[i - 1], b = w.o[i]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, b[0] - a[0], b[1] - a[1], i]; };
 // how a car looks when it goes some way: the front coming down, the back going up, the side
 const view = (dx, dy) => (Math.abs(dx) > Math.abs(dy) ? ['s', dx > 0 ? 1 : -1] : [dy > 0 ? 'f' : 'b', 1]);
 function car(g, k, [v, f], x, y, { night = 0, s = 1, lift = 0, a = 1 } = {}) { const n = v + k, i = art[n]; s *= Z; const w = i.width / 3 * s, h = i.height / 3 * s; g.save(); g.globalAlpha *= a; g.fillStyle = 'rgba(40,14,10,.32)'; g.beginPath(); g.ellipse(x, y + h * .42 + lift, w * .5, 6, 0, 0, 7); g.fill(); g.translate(x, y - lift); g.scale(f, 1); pic(g, n, 0, 0, w, h, { night }); if (night) ink.glow(g, v === 's' ? w * .5 : 0, h * .14, v === 'f' ? 24 : 13, v === 'b' ? .12 : .4); g.restore(); }
+/** a board with nothing on it, as wide as it must be */
+const sign = (g, n, x, y, w, h, nt) => (art[n] ? slice(g, n, x, y, w, h, n === 'panel' ? 12 : 9, n === 'panel' ? 12 : 8, { night: nt ? .16 : 0 }) : slice(g, 'plaque', x, y, w, h, 14, 9, { night: nt ? .2 : 0 }));
 function scene(g, b, api) {
   const st = api.st, nt = api.night, p = P(st), i = art[(st.map === 1 ? 'bg_' : 'bg2_') + (nt ? 'night' : 'day')], chalk = nt ? 'rgba(206,218,255,.55)' : 'rgba(255,246,226,.92)';
   for (let u = Math.floor(b.x / 430); u * 430 < b.x + b.w; u++) for (let v = Math.floor(b.y / 932); v * 932 < b.y + b.h; v++) { const X = u & 1, Y = v & 1; g.save(); g.translate((u + (X ? 1 : 0)) * 430, (v + (Y ? 1 : 0)) * 932); g.scale(X ? -1 : 1, Y ? -1 : 1); g.drawImage(i, 0, 0, 430.4, 932.4); g.restore(); }
   // the line between the lanes, and arrows on the lane that leaves
-  const k0 = st.map === 1 ? 66 : 50, mark = (x0, y0, x1, y1) => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }; g.strokeStyle = chalk; g.fillStyle = chalk; g.lineWidth = 3; g.lineCap = 'butt'; g.setLineDash([15, 11]);
-  for (const q of p.streets) mark(X + q.dx * k0, q.y + q.dy * k0, X + q.dx * LONG, q.y + q.dy * LONG); if (st.map === 2) mark(X, 322 + k0, X, 542 - k0); g.setLineDash([]);
-  p.streets.forEach((q, j) => { if (st.out[j].length) for (const k of q.dx ? [96, 176] : [100, 190]) { g.save(); g.translate(q.out[0] + q.dx * k, q.out[1] + q.dy * k); g.rotate(Math.atan2(q.dy, q.dx)); g.globalAlpha = .75; g.beginPath(); g.moveTo(-15, -2.5); g.lineTo(2, -2.5); g.lineTo(2, -9); g.lineTo(15, 0); g.lineTo(2, 9); g.lineTo(2, 2.5); g.lineTo(-15, 2.5); g.closePath(); g.fill(); g.restore(); } });
+  const k0 = 60, mark = (x0, y0, x1, y1) => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }; g.strokeStyle = chalk; g.fillStyle = chalk; g.lineWidth = 3; g.lineCap = 'butt'; g.setLineDash([15, 11]);
+  for (const q of p.streets) mark(X + q.dx * k0, q.y + q.dy * k0, X + q.dx * LONG, q.y + q.dy * LONG); if (st.map === 2) mark(X, 330 + k0, X, 560 - k0); g.setLineDash([]);
+  p.streets.forEach((q, j) => { if (st.out[j].length) for (const k of q.dx ? [104, 180] : [104, 188]) { g.save(); g.translate(q.out[0] + q.dx * k, q.out[1] + q.dy * k); g.rotate(Math.atan2(q.dy, q.dx)); g.globalAlpha = .75; g.beginPath(); g.moveTo(-15, -2.5); g.lineTo(2, -2.5); g.lineTo(2, -9); g.lineTo(15, 0); g.lineTo(2, 9); g.lineTo(2, 2.5); g.lineTo(-15, 2.5); g.closePath(); g.fill(); g.restore(); } });
   // the yard, open to the street beside it
-  const [x, y, w, h] = p.yard.box; g.beginPath(); g.roundRect(x, y, w, h, 9); g.fillStyle = nt ? '#3b4478' : '#c98b78'; g.fill(); g.lineWidth = 3.5; g.strokeStyle = nt ? '#1c2244' : '#7c4d30'; g.stroke(); g.fillRect(x + w - 6, y + 4, X - ROAD - x - w + 10, 30); g.lineWidth = 2.5; mark(x + w - 3, y + 2.5, X - ROAD, y + 2.5); mark(x + w - 3, y + 35.5, X - ROAD, y + 35.5);
-  g.strokeStyle = chalk; for (let j = 0; j < st.yard; j++) { const c = p.yard.x[j]; g.beginPath(); g.moveTo(c - 22, p.yard.y - 23); g.lineTo(c - 22, p.yard.y + 23); g.lineTo(c + 22, p.yard.y + 23); g.lineTo(c + 22, p.yard.y - 23); g.stroke(); }
+  const [x, y, w, h] = p.yard.box; g.save(); g.beginPath(); g.roundRect(x, y, w, h, 7); g.fillStyle = st.map === 1 ? (nt ? '#58507c' : '#a87661') : nt ? '#3c4163' : '#5a5150'; g.fill();
+  if (art.ground) { g.clip(); for (let u = x; u < x + w; u += 60) for (let v = y; v < y + h; v += 60) pic(g, 'ground', u + 30, v + 30, 60.4, null, { night: nt ? .4 : 0 }); } g.restore(); g.fillStyle = st.map === 1 ? (nt ? '#58507c' : '#a87661') : nt ? '#3c4163' : '#5a5150'; g.fillRect(x + w - 12, y + 3, 24, 27);
+  g.beginPath(); g.roundRect(x, y, w, h, 7); g.lineWidth = 3; g.strokeStyle = nt ? '#231f45' : '#7c4d30'; g.stroke(); g.fillRect(x + w - 6, y + 4, 12, 25); g.lineWidth = 2.5; g.strokeStyle = nt ? '#231f45' : '#7c4d30'; mark(x + w - 1, y + 2, X - ROAD + 5, y + 2); mark(x + w - 1, y + 31, X - ROAD + 5, y + 31);
+  g.strokeStyle = chalk; for (let j = 0; j < st.yard; j++) { const c = p.yard.x[j]; g.beginPath(); g.moveTo(c - 22, p.yard.y - 23); g.lineTo(c - 22, p.yard.y + 22); g.lineTo(c + 22, p.yard.y + 22); g.lineTo(c + 22, p.yard.y - 23); g.stroke(); }
 }
 function make(api) {
   const { snd } = api; let hold = null, sel = -1, trips = [], bad = null, glow = null, step = [0, 0, 0, 0, 0, 0], turn = [0, 0, 0, 0, 0, 0];
@@ -48,7 +52,7 @@ function make(api) {
   const way = (a, b, from) => { const f = from || spot(a); return road(st(), a, b, b >= R.YARD ? [f[0], f[1], Y(b - R.YARD)[0]] : f); };
   const goals = a => { const o = R.outs(st(), api.s, a), y = a < R.YARD ? R.place(api.s) : -1; return y >= 0 ? [...o, y] : o; };
   // what is under the finger: a place of the yard, a car of a row, a street
-  const over = (x, y) => { const [bx, by, bw, bh] = p().yard.box; if (x > bx - 6 && x < bx + bw + 4 && y > by - 2 && y < by + bh + 6) { let j = 0; p().yard.x.slice(0, st().yard).forEach((c, i, l) => { if (Math.abs(c - x) < Math.abs(l[j] - x)) j = i; }); return { yard: j, b: R.YARD }; } let b = -1, d = 0; p().streets.forEach((q, i) => { const lx = x - X, ly = y - q.y, f = lx * q.dx + ly * q.dy, side = Math.abs(lx * q.dy + ly * q.dx); if (f > 36 && side < 46 && (q.dx || f < 330) && !(st().map === 2 && q.dy && (i === 0) === (y > q.y))) b = i; if (st().out[i].length && Math.abs(x - q.board[0]) < 84 && Math.abs(y - q.board[1]) < 21) { b = i; d = 1; } }); return b < 0 ? null : { b, board: d, in: !d && Math.abs(p().streets[b].dx ? y - p().streets[b].in[1] : x - p().streets[b].in[0]) < 24 }; };
+  const over = (x, y) => { const [bx, by, bw, bh] = p().yard.box; if (x > bx - 6 && x < bx + bw + 4 && y > by - 2 && y < by + bh + 6) { let j = 0; p().yard.x.slice(0, st().yard).forEach((c, i, l) => { if (Math.abs(c - x) < Math.abs(l[j] - x)) j = i; }); return { yard: j, b: R.YARD }; } let b = -1, d = 0; p().streets.forEach((q, i) => { const lx = x - X, ly = y - q.y, f = lx * q.dx + ly * q.dy, side = Math.abs(lx * q.dy + ly * q.dx); if (f > 54 && side < 58 && (q.dx || f < 330) && !(st().map === 2 && q.dy && (i === 0) === (y > q.y))) b = i; if (st().out[i].length && Math.abs(x - q.board[0]) < 84 && Math.abs(y - q.board[1]) < 21) { b = i; d = 1; } }); return b < 0 ? null : { b, board: d, in: !d && Math.abs(p().streets[b].dx ? y - p().streets[b].in[1] : x - p().streets[b].in[0]) < 27 }; };
   const no = (a, w) => { bad = { a, t: 1 }; snd.cut('dull', { len: .2, vol: .45, rate: .7 }); api.say(api.word(w), 2800); api.wake(); };
   const go = (a, b, from) => {
     const s = api.s, k = R.who(st(), s, a); if (k < 0) return; if (b >= R.YARD) { if (a >= R.YARD) return no(a, 'stay'); b = R.place(s); if (b < 0) return no(a, 'full'); } else if (R.asks(st(), s, b) !== k) return no(a, 'turn');
@@ -79,11 +83,11 @@ function make(api) {
       for (const t of trips) { const [x, y, dx, dy] = along(t.w, t.d); all.push({ k: t.k, v: view(dx, dy), x, y }); }
       all.sort((a, b) => a.y - b.y); for (const c of all) { car(g, c.k, c.v, c.x, c.y, { night, lift: c.up && !c.drag ? 4 + 2.5 * beat : 0, a: c.drag ? .4 : 1 }); if (c.bad) halo(g, c.x, c.y, 50, 48, { c: '#e2482c', a: Math.min(1, bad.t * 2) }); }
       // the boards: whose turn it is stands first, on the right, in a light frame
-      q.streets.forEach((Q, i) => { const r = S.out[i], n = r.length; if (!n) return; const [x, y] = Q.board, U = Math.min(35, 136 / n), w = 24 + n * U, left = n - s.o[i], e = turn[i], sh = U * e * e; slice(g, 'plaque', x - w / 2, y - 20, w, 40, 14, 9, { night: nt ? .2 : 0 }); const x1 = x + w / 2 - 12 - U / 2;
+      q.streets.forEach((Q, i) => { const r = S.out[i], n = r.length; if (!n) return; const [x, y] = Q.board, U = Math.min(35, 136 / n), w = 24 + n * U, left = n - s.o[i], e = turn[i], sh = U * e * e; sign(g, 'board', x - w / 2, y - 19, w, 38, nt); const x1 = x + w / 2 - 12 - U / 2;
         if (!left && !e) { g.beginPath(); g.moveTo(x - 9, y); g.lineTo(x - 2, y + 7); g.lineTo(x + 11, y - 8); g.lineWidth = 5; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#3f7d2a'; g.stroke(); return; }
         if (left) { g.beginPath(); g.roundRect(x1 - U / 2 + .5, y - 14, U - 1, 28, 6); g.fillStyle = '#ffd84d'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = '#7a4a12'; g.stroke(); } g.save(); g.beginPath(); g.rect(x - w / 2 + 8, y - 16, w - 16, 32); g.clip(); for (let j = 0; j < left; j++) pic(g, 's' + r[s.o[i] + j], x1 - j * U - sh, y, U * (j ? .86 : .92), null, { a: j ? .92 : 1, night: nt ? .08 : 0 }); g.restore(); });
       if (hold?.go) { const k = R.who(S, s, hold.a); if (k >= 0) car(g, k, ['s', 1], hold.X, hold.Y - 30, { night, s: 1.2, lift: 5 }); }
     }
   };
 }
-export default { load: loader(MAP, [], ['bg', 'bg2']), rev: 21, wait: 2300, sounds: ['dull', 'scrape', 'click', 'hit'], color: { day: '#e7b98f', night: '#2c3358' }, top: 176, bottom: 712, scene, make };
+export default { load: loader(MAP, [], ['bg', 'bg2']), rev: 22, wait: 2300, sounds: ['dull', 'scrape', 'click', 'hit'], color: { day: '#e7b98f', night: '#2c3358' }, top: 176, bottom: 712, scene, make };
