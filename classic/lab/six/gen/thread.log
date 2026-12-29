@@ -1,0 +1,5 @@
+MDMM MMDMD MDM MMSP pins [] end 9 solutions 1 dead ends 20
+SDMPS SSMPS SMPSS SPSPD pins [ 9 ] end 16 solutions 1 dead ends 19
+PPDM PSPD DMSPP PDMS MSP pins [ 11 ] end 15 solutions 1 dead ends 38
+PPOO OOMO PSPO PSDPP OOSPS pins [ 11 ] end 15 solutions 1 dead ends 26
+SSDD MMS DMP SSD DDMM SDSS pins [ 10, 12 ] end 16 solutions 1 dead ends 80
