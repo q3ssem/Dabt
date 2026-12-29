@@ -2,6 +2,8 @@
 import MAP from './art/board.mjs'; import { loader as base, young } from '../meet/art.mjs';
 export const pic = {}; const wait = {}, get = n => wait[n] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(pic[n] = i); i.onerror = () => { delete wait[n]; no(Error(n)); }; i.src = new URL(`art/${n}.webp`, import.meta.url); });
 const cut = () => wait.cut ||= get('board').then(i => { for (const [n, [x, y, w, h]] of Object.entries(MAP)) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(i, x, y, w, h, 0, 0, w, h); pic[n] = c; } });
+/** قطع اللوح وحدها، للبيت */
+export const board = () => cut().then(() => pic);
 const own = base(['house', 'home', 'mix', ...['warm', 'cool', 'street', 'newhome', 'kitchen', 'apart', 'stone'].map(n => 'place_' + n)], []);
 export const load = night => Promise.all([own(night), young(), cut()]);
 /** قطعة ومحورها على النقطة، ومقاسها ثلث البكسل */
