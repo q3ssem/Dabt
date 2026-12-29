@@ -18,7 +18,7 @@ export function body(frame, id, sheet) {
   return { has: n => !!el[n], show, to: to?.d, flame: to?.flame, glow: () => +el.start?.style.opacity || 0,
     /** الوجوه: رمشة كل بضع ثوان، والفم يتحرك مع الكلمات. من رُسم فمه مفتوحًا يغلقه حين يتكلم الآخر */
     mood: { L: 'P', F: 'P' },
-    face(t, spk, talking, mood, dt) { if (mood && (spk === 'L' || spk === 'F')) this.mood[spk] = MOODS[id]?.[spk]?.[mood] || 'P';
+    face(t, spk, talking, mood, dt) { if (mood && (spk === 'L' || spk === 'F')) this.mood[spk] = MOODS[id]?.[spk]?.[mood] || 'P'; if (spk === 'T') Object.assign(this.mood, MOODS[id]?.T);
       for (const w of ['L', 'F']) for (const x of ['x1', 'x2']) if (el[x + w]) { const k = x + w; fade[k] = Math.max(0, Math.min(1, (fade[k] || 0) + (this.mood[w] === x ? dt : -dt) * 4)); show(k, fade[k]); }
       for (const w of ['L', 'F']) { if (t > wink[w] + .13) wink[w] = t + 2.2 + Math.random() * 3.6; show('e' + w, t > wink[w] ? 1 : 0); const shut = D.shut?.includes(w), me = spk === w; show('m' + w, me && talking ? (Math.sin(t * 19) + Math.sin(t * 11.3) > 0 ? 1 : 0) : shut && (spk === 'L' || spk === 'F') && !me ? 1 : 0); } } };
 }

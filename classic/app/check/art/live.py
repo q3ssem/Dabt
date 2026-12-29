@@ -6,7 +6,7 @@ R=pathlib.Path(__file__).parent;SHOW=R.parent.parent/'games/rift/parts/show';BOX
 old={};f=SHOW/'pieces.mjs'
 if f.exists():
     for m in re.finditer(r"^  (\w+): (\{.*\}),?$",f.read_text(),re.M):old[m[1]]=json.loads(m[2])
-ids=sys.argv[3:] or sorted({p.name.split('_')[0] for p in D.glob('*_face.png')})
+ids=sys.argv[3:] or sorted({p.name.split('_')[0] for p in D.glob('*_*.png')})
 def newest(n):
     v=sorted(D.glob(n+'.png'))+sorted(D.glob(n+'-v*.png'),key=lambda p:int(re.search(r'-v(\d+)',p.name)[1]));return v[-1] if v else None
 def cut(rgb,b,soft=6):
@@ -25,8 +25,9 @@ for i in ids:
     c=BOX[i];src=O/(i+'.png');base=np.asarray(Image.open(src).convert('RGB'));P=[]
     def diff(n):
         im=np.asarray(Image.open(n).convert('RGB'));assert im.shape==base.shape,(n,im.shape);return im,np.abs(im.astype(int)-base).max(2)>0
-    n=newest(i+'_face');im,d=diff(n)
-    for w,v in c['face'].items():
+    n=newest(i+'_face')
+    if n:im,d=diff(n)
+    for w,v in c['face'].items() if n else ():
         e,m=v['eyes'],v['mouth'];mid=(e[3]+m[1])/2 if m else e[3]+30
         if v['eyesDo']=='c':
             b=bound(d,(e[0]-60,e[1]-50,e[2]+60,mid))
@@ -37,13 +38,13 @@ for i in ids:
     for x in ('x1','x2'):
         n=newest(f'{i}_{x}')
         if not n:continue
-        im,d=diff(n);C={w:((v['eyes'][0]+v['eyes'][2])/2) for w,v in c['face'].items()};mid=sum(C.values())/len(C)
-        for w in C:
-            lo,hi=(0,base.shape[1]) if len(C)<2 else (0,mid) if C[w]<mid else (mid,base.shape[1]);b=bound(d,(lo,0,hi,base.shape[0]))
+        im,d=diff(n);
+        for w,v in c['face'].items():
+            e,m=v['eyes'],v['mouth'] or v['eyes'];b=bound(d,(min(e[0],m[0])-90,e[1]-120,max(e[2],m[2])+90,m[3]+90))
             if b:P.append((x+w,skin(im,d,b),b))
     for s in c['act']:
         n=newest(f'{i}_{s}')
-        if not n:print('ناقص',i,s);continue
+        if not n:continue
         if s=='item':
             q=Image.open(n);b=q.getchannel('A').point(lambda v:255 if v>6 else 0).getbbox();P.append((s,q.crop(b),b));continue
         im,d=diff(n)
@@ -57,6 +58,6 @@ for i in ids:
         at[n]=(x,y);x+=q.width+2;h=max(h,q.height+2)
     S=Image.new('RGBA',(W,y+h),(0,0,0,0));old[i]={'p':{}}
     for n,q,b in Q:S.paste(q,at[n]);old[i]['p'][n]=[*at[n],q.width,q.height,round(b[0]*K,1),round(b[1]*K,1)]
-    shut=[w for w,v in c['face'].items() if v['mouthDo'] in 'sr'];shut and old[i].update(shut=''.join(shut))
+    shut=[w for w,v in c['face'].items() if v['mouthDo'] in 'sr' and newest(i+'_face')];shut and old[i].update(shut=''.join(shut))
     (SHOW/'art/live').mkdir(exist_ok=True);g=SHOW/f'art/live/{i}.webp';S.save(g,quality=84,method=6,alpha_quality=90);print(i,S.size,round(g.stat().st_size/1024),'KB',list(old[i]['p']))
 f.write_text('// ينشئه check/art/live.py. لكل قطعة: موضعها في الصورة المجمعة وقياسها، ثم موضعها في لوحة عرضها 1240\nexport const PIECES = {\n'+',\n'.join(f'  {k}: {json.dumps(v,separators=(",",":"))}' for k,v in sorted(old.items()))+'\n};\n')
