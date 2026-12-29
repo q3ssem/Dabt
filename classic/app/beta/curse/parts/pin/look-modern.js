@@ -1,7 +1,8 @@
 // The captive pin, painted: three bores, and in each a pin with its teeth. A finger along the bore slides the pin, a finger across it turns the pin a quarter for every step.
+// A tooth wears the mark of the side it points to, and a wall that of the side it stands on: the same mark on both means that they meet.
 // The four faces have four marks: an arrow up, a point for what comes towards us, an arrow down, a cross for what goes away. The foot of a pin wears the mark of its face; a wall wears the mark of the side it stands on.
 // A tongue hangs over a bore, and the anchor with its sign lies under the bore of the pin that lifts it, with the mark of the face that is wanted there.
-import * as R from './rules.js'; import SAY from './text.js'; import { load, put, back, spark, ring, H } from './pieces.js'; import { clamp, rr } from '../../../../engines/lab/3/kit.js';
+import * as R from './rules.js'; import SAY from './text.js'; import { load, put, back, spark, ring, ways, H } from './pieces.js'; import { clamp, rr } from '../../../../engines/lab/3/kit.js';
 const INK = '#3a2414', CREAM = '#fff1d2', LIT = '#ffd84d', X0 = 51, S = 66.4, Y = [138.5, 281.5, 423], TURN = 40, X = p => X0 + (p + .5) * S, EDGE = k => X0 + k * S, FACE = [['up', .703], ['near', .454], ['down', .295], ['far', .59]], mod = v => (v % 4 + 4) % 4;
 const PIVOT = i => Y[i] - 53, ANCHOR = i => Y[i] + 54;
 const plate = (g, x, y, w, h, night, on) => { g.fillStyle = on ? LIT : night ? '#141a2c' : INK; g.strokeStyle = on ? INK : night ? '#9c8f6c' : '#f3dca6'; g.lineWidth = 1.8; rr(g, x - w / 2, y - h / 2, w, h, Math.min(w, h) / 2); g.fill(); g.stroke(); };
@@ -15,13 +16,19 @@ const wall = (g, f, x, y, night) => { if (f === 0) put(g, 'wall', x, y - 17, { n
 function scene(g, b, api) {
   const { st, night } = api; back(g, b, night);
   st.pins.forEach((p, i) => {
-    const x = EDGE(st.D), w = 383 - x, q = g.createLinearGradient(x, 0, 383, 0); q.addColorStop(0, night ? 'rgba(120,150,220,.12)' : 'rgba(255,236,170,.2)'); q.addColorStop(1, night ? 'rgba(150,180,240,.4)' : 'rgba(255,240,190,.75)'); g.fillStyle = q; g.fillRect(x, Y[i] - 30, w, 60); if (!i) star(g, X(st.D), Y[i], 15, night ? '#d8c27a' : '#ffe9a3');
+    const x = EDGE(st.D), w = 383 - x, q = g.createLinearGradient(x, 0, 383, 0); q.addColorStop(0, night ? 'rgba(120,150,220,.12)' : 'rgba(255,236,170,.2)'); q.addColorStop(1, night ? 'rgba(150,180,240,.4)' : 'rgba(255,240,190,.75)'); g.fillStyle = q; g.fillRect(x, Y[i] - 30, w, 60); if (!i) star(g, X(st.D) + 4, Y[i] - 47, 12, night ? '#d8c27a' : '#ffe9a3');
     g.strokeStyle = night ? 'rgba(255,236,190,.2)' : 'rgba(255,236,190,.34)'; g.lineWidth = 1.6; g.setLineDash([3, 5]); g.beginPath(); for (let k = 1; k <= st.D; k++) { g.moveTo(EDGE(k), Y[i] - 28); g.lineTo(EDGE(k), Y[i] + 28); } g.stroke(); g.setLineDash([]);
   });
 }
 function make(api) {
-  const { snd } = api; let D = [], F = [], mv = null, hold = null, bad = null, glow = null, told = false, lift = []; const st = () => api.st, at = i => [api.s[2 * i], api.s[2 * i + 1]];
+  const { snd } = api; let D = [], F = [], mv = null, hold = null, bad = null, glow = null, told = false, lift = [], tip = null, off = null; const st = () => api.st, at = i => [api.s[2 * i], api.s[2 * i + 1]];
   const no = (x, y, word) => { bad = { x, y, t: 1 }; snd.cut('dull', { len: .18, vol: .4, rate: .7 }); api.say(SAY[word], 2800); api.wake(); };
+  /** what a thing means, said when it is touched, with a line round it. A touch where there is nothing says again how it is played */
+  const tell = (word, ...pts) => { tip = { pts, t: 1 }; api.say(SAY[word], 4600); api.wake(); };
+  /** an anchor or a tongue, touched outside the bores: the two that belong together are shown */
+  const mean = (x, y) => { const t = st().ties.findIndex(([i, d, , j, k]) => Math.abs(x - X(d) + 9) < 32 && Math.abs(y - ANCHOR(i)) < 24 || Math.hypot(x - EDGE(k), y - PIVOT(j)) < 22); if (t < 0) return tell('help'); const [i, d, , j, k] = st().ties[t]; tell('tie', [X(d) - 9, ANCHOR(i), 50, 26, 14], [EDGE(k), PIVOT(j), 24, 24, 13]); };
+  /** the emptiest place along a pin, away from teeth, walls, tongues and both ends */
+  const free4 = i => { const p = st().pins[i], a = X(D[i]), z = Math.min(a + 150, 378), full = [a - 22, a + 166, ...p.teeth.map(([o]) => a + o * S), ...p.walls.map(([q]) => X(q)), ...st().ties.filter(t => t[3] === i).map(t => EDGE(t[4]))]; let b = a, d = -1; for (let x = a + 20; x <= z; x += 3) { const e = Math.min(...full.map(v => Math.abs(v - x))); if (e > d) { d = e; b = x; } } return b; };
   const free = t => { const [i, d, f] = st().ties[t]; return api.s[2 * i] === d && api.s[2 * i + 1] === f; };
   /** the tooth that meets a wall with the foot at d and the face f */
   const meets = (i, d, f) => { const p = st().pins[i]; for (const [o, t] of p.teeth) if (d + o < st().D && p.walls.some(([q, w]) => q === d + o && w === mod(f + t))) return d + o; return d; };
@@ -36,15 +43,15 @@ function make(api) {
   return {
     get idle() { return !mv; }, rush,
     way([i, how, to]) { const x = clamp(X(D[i]) + 40, 60, 360), y = Y[i]; if (!how) { const d = (to - api.s[2 * i]) * S, x0 = clamp(X(D[i]), 60, 370); return [[x0, y], [x0 + d / 2, y + 2], [x0 + d, y]]; } const n = twist(i, to), y0 = clamp(y - n * TURN / 2, y - 40, y + 40); return [[x, y0], [x + 1, y0 + n * TURN / 2], [x, y0 + n * TURN]]; },
-    sync() { mv = hold = bad = glow = null; st().pins.forEach((_, i) => { [D[i], F[i]] = at(i); }); lift = st().ties.map((_, t) => free(t) ? 1 : 0); },
-    down(x, y) { if (mv) return; const i = row(y); hold = i < 0 ? null : { i, x, y }; told = false; },
+    sync() { mv = hold = bad = glow = tip = off = null; st().pins.forEach((_, i) => { [D[i], F[i]] = at(i); }); lift = st().ties.map((_, t) => free(t) ? 1 : 0); },
+    down(x, y) { if (mv) return; tip = null; const i = row(y); hold = i < 0 ? null : { i, x, y }; off = hold ? null : [x, y]; told = false; },
     move(x, y) {
       if (!hold) return; const { i } = hold, dx = x - hold.x, dy = y - hold.y; if (!hold.on) { if (Math.max(Math.abs(dx), Math.abs(dy)) < 7) return; hold.on = Math.abs(dx) >= Math.abs(dy) ? 'slide' : 'turn'; glow = null; }
       if (hold.on === 'slide') { const want = api.s[2 * i] + dx / S, z = Math.sign(dx) || 1, e = run(i, z), was = D[i]; D[i] = z > 0 ? Math.min(want, e.to + .14) : Math.max(want, e.to - .14); if (Math.round(was) !== Math.round(D[i])) snd.cut('dull', { len: .07, vol: .2, rate: 1.7 }); if (!told && (want - e.to) * z > .42) { told = true; no(e.x, Y[i], e.w); } }
       else { const f = api.s[2 * i + 1], want = dy / TURN, z = Math.sign(dy) || 1, e = spin(i, z), was = F[i]; F[i] = f + z * Math.min(Math.abs(want), e.n + (e.n < 3 ? .2 : 0)); if (Math.round(was) !== Math.round(F[i])) snd.cut('hit', { len: .06, vol: .2, rate: 1.8 }); if (!told && Math.abs(want) > e.n + .5 && e.n < 3) { told = true; no(e.x, Y[i], 'tooth'); } }
     },
-    up() {
-      const q = hold; hold = null; if (!q || mv) return; const { i } = q, [d, f] = at(i);
+    up(x, y) {
+      const q = hold, o = off; hold = off = null; if (mv) return; if (o && Math.hypot(x - o[0], y - o[1]) < 14) mean(x, y); if (!q) return; const { i } = q, [d, f] = at(i);
       if (!q.on) { glow = null; const e = spin(i, 1); if (!e.n) { F[i] = f + .25; return no(e.x, Y[i], 'tooth'); } F[i] = f - .001; const was = st().ties.map((_, t) => free(t)); api.commit(R.apply(st(), api.s, [i, 1, mod(f + 1)]), 'turn' + i); F[i] = api.s[2 * i + 1] - 1; seal(was); snd.cut('hit', { len: .08, vol: .25, rate: 1.5 }); return; }
       if (q.on === 'slide') { const to = Math.round(D[i]); if (to !== d && !R.why(st(), api.s, [i, 0, to])) go(i, 0, to); } else { const n = Math.round(F[i] - f), to = mod(f + n); if (to !== f) { const left = F[i] - (f + n); go(i, 1, to); F[i] = to + left; } }
     },
@@ -53,7 +60,7 @@ function make(api) {
       if (mv) { live = true; mv.k = Math.min(1, mv.k + dt / mv.len); const e = mv.k * mv.k * (3 - 2 * mv.k), [i, how] = mv.m; (how ? F : D)[i] = mv.from + mv.by * e; if (mv.k >= 1) rush(); }
       st().pins.forEach((_, i) => { if (mv?.m[0] === i || hold?.i === i && hold.on) return; [D, F].forEach((A, h) => { const to = api.s[2 * i + h]; if (A[i] !== to) { A[i] += (to - A[i]) * Math.min(1, dt * 15); if (Math.abs(A[i] - to) < .01) A[i] = to; live = true; } }); });
       st().ties.forEach((_, t) => { const to = free(t) ? 1 : 0; if (lift[t] !== to) { lift[t] = clamp(lift[t] + Math.sign(to - lift[t]) * dt * 4, 0, 1); live = true; } });
-      if (bad) { bad.t -= dt * .8; live = true; if (bad.t <= 0) bad = null; } return live;
+      if (tip) { tip.t -= dt * .3; live = true; if (tip.t <= 0) tip = null; } if (bad) { bad.t -= dt * .8; live = true; if (bad.t <= 0) bad = null; } return live;
     },
     async play(m) { const W = t => new Promise(q => setTimeout(q, t)), [i, how, to] = m; glow = null; const by = how ? twist(i, to) : to - api.s[2 * i]; mv = { m, k: 0, from: how ? api.s[2 * i + 1] : D[i], by, len: .28 + Math.abs(by) * .14 }; snd.cut(how ? 'hit' : 'creak', { len: .3, vol: .25 }); api.wake(); while (mv) await W(16); await W(140); }, glow(m) { glow = m; },
     draw(g, now) {
@@ -64,13 +71,16 @@ function make(api) {
         for (const [q, f] of p.walls) if (f % 2 === 0) wall(g, f, X(q), y, night);
         for (const [o, t] of p.teeth) { const f = mod(F[i] + t), a = Math.floor(f), k = f - a; for (const [n, al] of k < .02 ? [[a, 1]] : [[a, 1], [(a + 1) % 4, clamp(k * 1.6 - .3, 0, 1)]]) { const [nm, c] = FACE[n % 4], h = { up: 40.8, near: 27, down: 40.8, far: 30 }[nm]; if (al === 1 && k > .7 && n === a) continue; put(g, nm, x + o * S, y + (.5 - c) * h, { night, w: 30, h, a: al, shade: 2 }); } }
         for (const [q, f] of p.walls) if (f === 1) wall(g, f, X(q), y, night);
+        for (const [o, t] of p.teeth) badge(g, mod(Math.round(F[i] + t)), x + o * S, y - 1, 7.5, night);
       });
       s.ties.forEach(([i, d, f, j, k], t) => {
         const on = free(t) && !hold?.on, x = EDGE(k), y = PIVOT(j), l = lift[t], r = Math.PI / 2 * (1 - l) - .2 * l; put(g, 'base', x + 11, y + 8, { night, shade: 2 }); g.save(); g.translate(x, y); g.rotate(r); put(g, 'arm', 26, 0, { night, shade: 2 }); g.restore(); plate(g, x, y, 21, 21, night, on); g.fillStyle = on ? INK : CREAM; sign(g, t, x, y, 6);
         const ax = X(d), ay = ANCHOR(i); g.strokeStyle = on ? LIT : night ? '#9c8f6c' : INK; g.lineWidth = 3; g.beginPath(); g.moveTo(ax - 23, ay - 22); g.lineTo(ax - 23, ay - 10); g.stroke(); plate(g, ax - 9, ay, 48, 24, night, on); g.fillStyle = g.strokeStyle = on ? INK : CREAM; mark(g, f, ax - 21, ay, 6.4); sign(g, t, ax + 3, ay, 7);
       });
       s.pins.forEach((_, i) => badge(g, mod(Math.round(F[i])), X(D[i]) - 22, Y[i], 9.5, night, false));
+      if (api.count === 0 && !mv && !hold && !glow && !tip && !api.busy) s.pins.forEach((_, i) => { const x = free4(i); ways(g, x, Y[i], 0, 9); ways(g, x, Y[i], Math.PI / 2, 9); });
       if (glow) { const [i, how, to] = glow, y = Y[i]; ring(g, clamp(X(D[i]) + 40, 0, 330), y, 130, 62, now); if (how) { badge(g, to, X(D[i]) - 23, y - 26, 12, night, true); } else { const x = X(to) - 23, z = Math.sign(to - D[i]); g.fillStyle = LIT; g.strokeStyle = INK; g.lineWidth = 2.4; g.beginPath(); g.moveTo(x + z * 13, y); g.lineTo(x - z * 5, y - 11); g.lineTo(x - z * 5, y + 11); g.closePath(); g.fill(); g.stroke(); } }
+      if (tip) { g.globalAlpha = Math.min(1, tip.t * 4); for (const [x, y, w, h, r] of tip.pts) ring(g, x, y, w, h, now, r); g.globalAlpha = 1; }
       if (bad) spark(g, bad.x, bad.y, bad.t);
     }
   };
