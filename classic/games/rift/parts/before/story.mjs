@@ -40,7 +40,7 @@ export const CHAPTERS = [
     after: [['F', 'ما زال شيء يدور.', 'shock'], ['L', 'الصندوق يسنده.'], ['F', 'ليان.'], ['L', 'فادي، الورقة التي تحت كوبي...', 'sad'], ['F', 'يدي هنا.'], ['L', 'لا تسحبني.'], ['F', 'الأرض...', 'shock'], ['X', 'طقّة.'], ['X', 'سنة. وبيتان.']] }
 ];
 export const PARTS = 3, chap = i => CHAPTERS[i / PARTS | 0], part = i => i % PARTS;
-const LINES = (i, end) => { const c = chap(i), p = part(i); return end ? p === PARTS - 1 ? c.after : [] : p ? c.mid[p - 1] : c.before; };
+export const LINES = (i, end) => { const c = chap(i), p = part(i); return end ? p === PARTS - 1 ? c.after : [] : p ? c.mid[p - 1] : c.before; };
 /** app يضع هنا ما يُسكت الموسيقى: بعد «طقّة.» صمت كامل */
 export const sound = { quiet() {} };
 /** يعرض حوار مشهد على مسرح «موعد»: end صفر قبله وواحد بعده */

@@ -150,8 +150,6 @@ export const CHAPTERS = [
     ['F', 'اتركيه لي غدًا.', 'soft'],
     ['L', 'تحرّك العقرب. الثالثة وإحدى عشرة.', 'shock']] }
 ];
-// find: ما يقوله الواحد حين يجد: ذكرى ليان، ذكرى فادي، المخفي عند ليان، المخفي عند فادي
-export const MEMORY = { glasses: 'نظارته', scarf: 'شالها', cup: 'كوبه', letter: 'الرسالة', page: 'الصفحة الثانية', watch: 'ساعته', photoL: 'نصف الصورة', photoR: 'النصف الآخر', book: 'دفتره', key: 'مفتاح البيت', ring: 'الخاتم', comb: 'مشطها' };
 /** يعرض حوار فصل على المسرح: part صفر قبل اللغز، وواحد بعده. ينتهي الوعد حين يفرغ الحوار أو يُتخطى */
 /** لوحة الحبر بعد كل فصلين */
 export const tell = async (host, i, part, snd, more) => { await talk(host, i, part, snd, more); if (part && i % 2 && host.isConnected) await inkArt(host, { url: new URL(`./art/ink_${i + 1}`, import.meta.url).href, step: 0, snd, go: i === CHAPTERS.length - 1 && !more ? 'النهاية' : 'أكمل' }); };

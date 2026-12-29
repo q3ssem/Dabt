@@ -45,30 +45,22 @@ export const apply = (st, s, [t, d, n]) => { for (; n--;) { const b = step(st, s
 
 /* ---------- لكل شيء اثنان: بحث بالدفعات. المشي مجاني، فالحالة مواضع النسخ ومنطقة كل منهما ---------- */
 const NB = Array.from({ length: A }, (_, c) => [0, 1, 2, 3].map(d => go(c, d))), Q = new Int8Array(A);
-export function pushes(st, s0, cap = 60000, visit) {
+/** far(p) تقدير ما بقي: معه يُبحث الأقرب أولًا، فيصل سريعًا إلى حل جيد لا إلى أقصر حل */
+export function pushes(st, s0, cap = 60000, visit, far) {
   const M = st.at2.length, B = new Uint8Array(A), solid = p => { B.fill(0); for (const c of st.walls) B[c] = 1; for (const c of p) if (c >= 0) B[c] = 1; };
   /** منطقة المشي من خانة: بتات في S، وتعيد أصغر خانة فيها، والحجم في n */
   let n = 0; const flood = (S, from) => { S.fill(0); if (B[from]) return -1; S[from] = 1; Q[0] = from; n = 1; let lo = from; for (let i = 0; i < n; i++) { const c = Q[i]; if (c < lo) lo = c; for (let d = 0; d < 4; d++) { const t = NB[c][d]; if (t >= 0 && !S[t] && !B[t]) { S[t] = 1; Q[n++] = t; } } } return lo; };
   const T = new Uint8Array(A), D = [new Uint8Array(A), new Uint8Array(A)], Z = [0, 0], done = full(st), key = (p, a, b) => { let k = a * 64 + b; for (const c of p) k = k * 75 + (c + 11); return k; };
-  solid(s0.p); const S0 = { p: s0.p, k: s0.k, r: s0.w.map(c => flood(T, c)), from: null }, F = new Set([key(S0.p, ...S0.r)]), q = [S0];
-  for (let i = 0; i < q.length; i++) {
-    const a = q[i]; visit?.(a); if (a.k === done) { const path = []; for (let z = a; z.from; z = z.from) path.unshift(z.m); return { path, n: F.size }; } if (F.size > cap) return { cap: true };
+  solid(s0.p); const S0 = { p: s0.p, k: s0.k, r: s0.w.map(c => flood(T, c)), from: null }, F = new Set([key(S0.p, ...S0.r)]), q = far ? [] : [S0], heap = [], put = o => { if (!far) return q.push(o); const f = o.g + far(o.p, o.k) * 2 | 0; (heap[f] ||= []).push(o); }; if (far) { S0.g = 0; put(S0); }
+  for (let i = 0; far || i < q.length; i++) {
+    const b0 = far && heap.find(h => h?.length); if (far && !b0) break; const a = far ? b0.pop() : q[i]; visit?.(a); if (a.k === done) { const path = []; for (let z = a; z.from; z = z.from) path.unshift(z.m); return { path, n: F.size }; } if (F.size > cap) return { cap: true };
     solid(a.p); for (const r of [0, 1]) { flood(D[r], a.r[r]); Z[r] = n; }
     for (const r of [0, 1]) for (let j = 0; j < M / 2; j++) { if (a.k >> j & 1) continue; const one = a.p[j * 2] === a.p[j * 2 + 1], c = a.p[j * 2 + (one ? 0 : r)]; for (let d = 0; d < 4; d++) {
       const e = NB[c][(d + 2) % 4], u = NB[c][d]; if (e < 0 || u < 0 || !D[r][e]) continue; const O = D[1 - r], left = Z[1 - r] - O[e] - O[u]; if (left < 1) continue; // لا مكان للآخر غير الطريق
       const twin = a.p[j * 2 + 1 - r]; if (B[u] && (one || u !== twin)) continue; const p = a.p.slice(); if (one) p[j * 2] = p[j * 2 + 1] = u; else p[j * 2 + r] = u; let k = a.k; if (p[j * 2] === p[j * 2 + 1] && (!st.place || st.place[j] === u)) { k |= 1 << j; if (!st.place) p[j * 2] = p[j * 2 + 1] = -9 - j; }
-      const keep = B.slice(), OO = O.slice(); solid(p); const me = flood(T, c), seen = []; for (let x = 0; x < A; x++) if (OO[x] && x !== u && x !== e && !B[x]) { const z = flood(T, x); if (seen.includes(z)) continue; seen.push(z); const R = [0, 0]; R[r] = me; R[1 - r] = z; const h = key(p, ...R); if (!F.has(h)) { F.add(h); q.push({ p, k, r: R, from: a, m: [r, d, c], e: visit ? (a.e || 0) + 1 : 0 }); } } B.set(keep);
+      const keep = B.slice(), OO = O.slice(); solid(p); const me = flood(T, c), seen = []; for (let x = 0; x < A; x++) if (OO[x] && x !== u && x !== e && !B[x]) { const z = flood(T, x); if (seen.includes(z)) continue; seen.push(z); const R = [0, 0]; R[r] = me; R[1 - r] = z; const h = key(p, ...R); if (!F.has(h)) { F.add(h); put({ p, k, r: R, from: a, m: [r, d, c], g: (a.g || 0) + 1, e: visit ? (a.e || 0) + 1 : 0 }); } } B.set(keep);
     } }
   } return { path: null, n: F.size };
-}
-/** نقلات سحب كاملة من مسار الدفعات: يمشي كل منهما إلى خلف ما يدفعه، ويتنحّى الآخر إن وقف في الطريق */
-export function walkOut(st, path) {
-  let s = fresh(st); const sol = [], put = (r, d) => { const b = step(st, s, [r, d]); if (b.why) return false; s = b; const l = sol[sol.length - 1]; if (l && l[0] === r && l[1] === d) l[2]++; else sol.push([r, d, 1]); return true; };
-  const route = (r, to, avoid) => { const D = new Int16Array(A).fill(-1), q = [s.w[r]]; D[s.w[r]] = s.w[r]; for (let i = 0; i < q.length; i++) for (let d = 0; d < 4; d++) { const t = go(q[i], d); if (t >= 0 && D[t] < 0 && !st.walls.includes(t) && !s.p.includes(t) && !avoid.includes(t)) { D[t] = q[i]; q.push(t); } } const ok = typeof to === 'function' ? q.find(to) : to; if (ok === undefined || D[ok] < 0) return null; const o = []; for (let c = ok; c !== s.w[r]; c = D[c]) o.unshift([0, 1, 2, 3].find(d => go(D[c], d) === c)); return o; };
-  let budget = 160; const run = (i) => { if (i === path.length) return true; if (budget-- < 0) return false; const [r, d, c] = path[i], e = go(c, (d + 2) % 4), u = go(c, d), save = s, len = JSON.stringify(sol), back = () => { s = save; sol.length = 0; sol.push(...JSON.parse(len)); };
-    const spots = [null]; for (let x = 0; x < A; x++) if (route(1 - r, x, []) && x !== s.w[1 - r]) spots.push(x); const far = c => c === null ? 0 : Math.abs(X(c) - X(s.w[1 - r])) + Math.abs(Y(c) - Y(s.w[1 - r])); spots.sort((a, b) => far(a) - far(b));
-    let tries = 0; for (const x of spots) { if (tries > 3 || budget < 0) break; if (x !== null) { const q = route(1 - r, x, [s.w[r]]); if (!q) continue; if (!q.every(d => put(1 - r, d))) { back(); continue; } } const q = s.w[1 - r] === e || s.w[1 - r] === u ? null : route(r, e, [s.w[1 - r]]); if (q && q.every(d => put(r, d)) && put(r, d)) { tries++; if (run(i + 1)) return true; } back(); } return false; };
-  return run(0) ? sol : null;
 }
 /** التلميح: undefined يترك البحث للهيكل. push دفعة، وback لفّ الشريط */
 export function hint(st, s) {
