@@ -1,5 +1,6 @@
 // لوحات الحوار (R31): لكل حوار لوحة كاملة تملأ الشاشة، لا يُركّب فوقها رأس ولا يد. الأماكن هنا ببكسل عرضه 1568 وارتفاعه 2357.
 // L وF موضع الوجهين، تميل إليهما الكاميرا. lit أضواء تتنفس: [س، ص، نصف القطر]. clock مركز الساعة وقياس عقاربها، وat وقتها. dry ما تحت المظلّة: [من، إلى، تحت]
+import { body } from './live.mjs';
 const at = (L, F, ...lit) => ({ L, F, lit });
 const SHOW = {
   m1a: at([530, 610], [1030, 620], [480, 310, 330]), m1b: at([590, 680], [1020, 600], [260, 150, 300]), m2a: at([610, 630], [1080, 520], [485, 300, 330]), m2b: at([530, 620], [1080, 600], [310, 240, 300]),
@@ -30,10 +31,12 @@ export const load = id => { let q = kept.get(id); if (!q) { q = (async () => { c
 const mid = (a, b, k) => a + (b - a) * k, lim = (v, a, b) => Math.max(a, Math.min(b, v)), TAU = Math.PI * 2;
 /** اللوحة خلف المسرح: صورتان يذوب بينهما الانتقال، والكاميرا تقترب من المتكلم */
 export function easel(el) {
-  const box = document.createElement('div'); box.className = 'pts'; el.prepend(box); let now = null, img = null, old = null, k = 1, c = null;
+  const box = document.createElement('div'); box.className = 'pts'; el.prepend(box); let now = null, img = null, old = null, k = 1, c = null, live = null;
   return {
     get view() { return c; }, get shown() { return now; },
-    put(p, i) { if (now?.id === p.id) { now = p; return; } old?.remove(); old = img; now = p; k = old ? 0 : 1; img = i.cloneNode(); img.alt = ''; img.style.opacity = k; box.append(img); },
+    get body() { return live; }, get unit() { return c.w / 1568; }, get zoom() { return c.z; },
+    /** i اللوحة، وq قطعها الحية إن وصلت */
+    put(p, i, q) { if (now?.id === p.id) { now = p; return; } old?.remove(); old = img; now = p; k = old ? 0 : 1; const pic = i.cloneNode(); pic.alt = ''; img = document.createElement('div'); img.append(pic); img.style.opacity = k; box.append(img); live = body(img, p.id, q); },
     /** spk المتكلم، push شدة الاقتراب، drag الإصبع */
     draw({ W, H, t, dt, spk, push, drag, shake, fade, calm }) {
       if (!now) return; const w = Math.max(W * 1.06, H * 1568 / 2357), h = w * 2357 / 1568, f = now[spk], z = 1.015 + now.near * .09 + (f ? .035 + push * .035 : 0) + (calm ? 0 : Math.sin(t * .16) * .008), both = now.L && now.F ? [(now.L[0] + now.F[0]) / 2, (now.L[1] + now.F[1]) / 2] : now.L || now.F, aim = f ? [mid(both[0], f[0], .22), mid(both[1], f[1], .6)] : both, s = calm ? 0 : shake * 9;
@@ -46,6 +49,7 @@ export function easel(el) {
     /** ضوء الفوانيس، ثم عقارب الساعة */
     live(g, t, m, fade, I, tick) {
       if (!c) return; g.save(); g.globalCompositeOperation = 'lighter'; for (const [i, q] of now.lit.entries()) { const [x, y] = this.on(q), r = q[2] / 1568 * c.w, a = (.13 + m * (.045 * Math.sin(t * 2.3 + i * 2) + .03 * Math.sin(t * 7.1 + i))) * fade * k, o = g.createRadialGradient(x, y, 0, x, y, r); o.addColorStop(0, `rgba(255,190,90,${a})`); o.addColorStop(.4, `rgba(255,160,60,${a * .42})`); o.addColorStop(1, 'rgba(255,140,40,0)'); g.fillStyle = o; g.fillRect(x - r, y - r, r * 2, r * 2); } g.restore();
+      const fl = live?.flame; if (fl) { const [x, y] = this.on(fl), r = this.unit * (330 + Math.sin(t * 9) * 14 + Math.sin(t * 23) * 9), o = g.createRadialGradient(x, y, 0, x, y, r); g.save(); g.globalCompositeOperation = 'lighter'; o.addColorStop(0, `rgba(255,186,84,${.4 * live.glow()})`); o.addColorStop(1, 'rgba(255,140,40,0)'); g.fillStyle = o; g.fillRect(x - r, y - r, r * 2, r * 2); g.restore(); }
       if (now.clock && I.hand_min) { const [x, y] = this.on(now.clock), s = now.clock[2] / 1568 * c.w; for (const [i, a] of now.at ? [[I.hand_hour, now.at[0]], [I.hand_min, now.at[1]]] : [[I.hand_hour, 3.17 / 12], [I.hand_min, (10 + tick) / 60]]) { g.save(); g.globalAlpha = fade * k; g.translate(x, y); g.rotate(a * TAU); g.drawImage(i, -s / 2, -s / 2, s, s); g.restore(); } }
     },
     /** العتمة، والمصباح يفتح فيها موضعًا */
