@@ -1,7 +1,7 @@
 // المسرح: يعرض حوارًا كمشهد حي. الاثنان حاضران معًا، يتكلم أحدهما ويتفاعل الآخر، والإصبع يحرّك النظرات والضوء ويؤدي أفعال المشهد.
 // lines: [[المتكلم، النص، التعبير]]. dir: { paint (اللوحة), paint2 مع swap، split, dark, weather, acts: { رقم السطر: [نوع، أدوات…، وصف] } } والفعل يسبق سطره، وبعد آخر سطر رقمه طول الحوار.
 // الأفعال: drag أداة من مكان إلى مكان، hold ضغط متواصل، rub مسح، knock نقرات، turn إدارة، slide سحب، hands يدان تلتقيان، seek بحث بالضوء
-import { prop } from './props.mjs'; import { easel, load, showOf } from '../show/show.mjs'; import { pieces } from '../show/live.mjs';
+import { prop } from './props.mjs'; import { easel, load, showOf } from '../show/show.mjs'; import { pieces } from '../show/live.mjs'; import { AIR, MOODS } from '../show/moods.mjs';
 const picture = async u => { const i = new Image(); i.src = u; await i.decode(); return i; };
 const CSS = `
 .stage{position:absolute;inset:0;z-index:8;background:#0d0907;color:#fff4dc;overflow:hidden;touch-action:none;outline:0;-webkit-user-select:none;user-select:none}.stage canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -33,7 +33,7 @@ export function perform(host, { title, sub = '', lines, dir = {}, snd, base, las
   /* ---------- النص يُكتب كلمة كلمة مع الصوت ---------- */
   const text = s => { const p = $('p'), q = p.cloneNode(); q.replaceChildren(...s.split(' ').map((w, i) => { const e = document.createElement('i'); e.textContent = (i ? ' ' : '') + w; return e; })); p.replaceWith(q); words = [...q.children]; typed = 0; pause = .12; typing = true; }, all = () => { words.forEach(w => w.classList.add('on')); typed = words.length; typing = false; };
   /** لوحة ثانية في الحوار نفسه */
-  const turnTo = p => { PT = p; E.put(showOf(p), I['show_' + p.id], I['live_' + p.id]); };
+  const turnTo = p => { PT = p; E.put(showOf(p), I['show_' + p.id], I['live_' + p.id]); greet(p.id); };
   const show = () => {
     if (dir.tune && dir.swap === undefined && n === 0) turn?.(dir.tune);
     if (dir.paint2 && dir.swap === n && PT !== dir.paint2) { turnTo(dir.paint2); fade = 0; if (dir.tune) turn?.(dir.tune); }
@@ -64,9 +64,14 @@ export function perform(host, { title, sub = '', lines, dir = {}, snd, base, las
     E.draw({ W, H, t, dt, spk: act ? '' : lines[n]?.[0], push: lines[n]?.[2] && lines[n][2] !== 'calm' ? 1 : 0, drag, shake, fade: 1, calm }); if (E.shown.clock) tick = e(tick, act?.n === 'clock' && !act.end ? clamp(act.v / act.goal) : ticked, 3);alive(dt); over(dt, m); close1(dt);
   }
   /* ---------- القطع الحية فوق اللوحة ---------- */
+  /* أول وجه لكل واحد هو وجه أول جملة له، لا وجه آخر الحوار */
+  const greet = id => { const b = E.body; if (b) for (const w of ['L', 'F']) { const l = lines.find((l, i) => l[0] === w && i >= Math.max(n, 0)); b.mood[w] = l && MOODS[id]?.[w]?.[l[2] || 'calm'] || 'P'; } };
+  const air = [0, 0, 0, 0];
+  /** مزاج الجملة: لون يحلّ على المشهد بهدوء من أطرافه */
+  function breathe(dt) { const a = !act && AIR[lines[n]?.[2] || 'calm'], c = a && a[0].split(',').map(Number), s = Math.min(1, dt * (lines[n]?.[2] === 'shock' ? 7 : 2.2)); if (c) for (let i = 0; i < 3; i++) air[i] += (c[i] - air[i]) * (air[3] < .02 ? 1 : s); air[3] += ((a ? a[1] : 0) - air[3]) * s; if (air[3] < .01) return; const q = air.slice(0, 3).map(Math.round), o = g.createRadialGradient(W / 2, H * .36, H * .12, W / 2, H * .36, H * .62); o.addColorStop(0, `rgba(${q},${air[3] * .15})`); o.addColorStop(1, `rgba(${q},${air[3]})`); g.fillStyle = o; g.fillRect(0, 0, W, H); }
   let lit = 1, lift = 0, off = [0, 0], placed = 0;
   function alive(dt) {
-    const b = E.body; if (!b) return; const e = (a, z, s) => a + (z - a) * Math.min(1, dt * s); if (!calm) b.face(t, act ? '' : lines[n]?.[0], typing);
+    const b = E.body; if (!b) return; const e = (a, z, s) => a + (z - a) * Math.min(1, dt * s); if (!calm) b.face(t, act ? '' : lines[n]?.[0], typing, act ? '' : lines[n]?.[2] || 'calm', dt);
     if (b.has('start')) { lit = e(lit, Object.values(acts).every(a => a.done) ? 0 : 1, 7); b.show('start', lit < .02 ? 0 : lit); }
     if (b.has('item')) { const q = act?.type === 'drag' ? act : null, [ux, uy] = b.to || [0, 0], u = E.unit; if (q?.end) placed = 1; if (q && !q.end && q.up) { const f = at(q.from); lift = 1; off = [q.x - f[0], q.y - f[1]]; } else if (placed) { lift = 1; off = [e(off[0], ux * u, 9), e(off[1], uy * u, 9)]; }
       const z = placed && b.has('end') ? placed = Math.min(2, placed + dt * 2.4) : 1, k = z - 1; b.show('empty', lift && k < 1 ? 1 : 0); b.show('end', k); b.show('item', lift ? 1 - k : 0, off[0] / E.zoom, off[1] / E.zoom); }
@@ -76,7 +81,7 @@ export function perform(host, { title, sub = '', lines, dir = {}, snd, base, las
   const hash = i => (Math.sin(i * 78.2) * 43758.5 % 1 + 1) % 1;
   function over(dt, m) {
     g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H);
-    if (ready) { E.live(g, t, m, 1, I, tick); E.night(g, W, H, darkK, lamp, S); if (flash > .01) { g.fillStyle = `rgba(255,248,230,${flash * .8})`; g.fillRect(0, 0, W, H); } if (fade < 1) { g.fillStyle = `rgba(13,9,7,${1 - fade})`; g.fillRect(0, 0, W, H); } }
+    if (ready) { E.live(g, t, m, 1, I, tick); E.night(g, W, H, darkK, lamp, S); breathe(dt); if (flash > .01) { g.fillStyle = `rgba(255,248,230,${flash * .8})`; g.fillRect(0, 0, W, H); } if (fade < 1) { g.fillStyle = `rgba(13,9,7,${1 - fade})`; g.fillRect(0, 0, W, H); } }
     const w = (dir.paint2 && PT === dir.paint2 ? '' : dir.weather) || 'dust', F = H * .74, DRY = E.shown?.dry; if (m && w) { g.save(); g.beginPath(); g.rect(0, 0, W, F); g.clip();
       if (w === 'rain') { g.lineWidth = 1.4; for (let i = 0; i < 110; i++) { const x = hash(i) * (W + 80), y = (hash(i + 200) * F + t * (720 + hash(i + 9) * 300)) % (F + 60) - 40, sh = rainOff > .2 && Math.abs(x - W / 2) < 190 * S && y > H * .16 || DRY && x > DRY[0] * W && x < DRY[1] * W && y > DRY[2] * H; if (sh) continue; g.strokeStyle = `rgba(205,228,255,${.2 + hash(i + 5) * .3})`; g.beginPath(); g.moveTo(x - y * .1, y); g.lineTo(x - y * .1 - 3, y + 24); g.stroke(); } }
       else if (w === 'steam') { g.lineWidth = 7; g.lineCap = 'round'; for (let i = 0; i < 6; i++) { const q = (t * .22 + i / 6) % 1, x = W / 2 + (i - 2.5) * 24 * S; g.strokeStyle = `rgba(255,248,235,${Math.sin(q * Math.PI) * .2})`; g.beginPath(); g.moveTo(x, F - q * 200 * S); g.quadraticCurveTo(x + Math.sin(t * 1.6 + i) * 16, F - q * 200 * S - 24, x, F - q * 200 * S - 48); g.stroke(); } }
@@ -106,5 +111,5 @@ export function perform(host, { title, sub = '', lines, dir = {}, snd, base, las
   /** طبقة الغبار التي يمسحها الإصبع */
   function make(q) { let c = q.fog; const Z = 220; if (!c) { c = q.fog = document.createElement('canvas'); c.width = c.height = Z; const o = c.getContext('2d'), a = o.createRadialGradient(Z / 2, Z / 2, 40, Z / 2, Z / 2, Z / 2); a.addColorStop(0, "rgba(186,166,138,.97)"); a.addColorStop(.8, 'rgba(176,154,126,.92)'); a.addColorStop(1, 'rgba(160,140,110,0)'); o.fillStyle = a; o.fillRect(0, 0, Z, Z); if (I.prop_dust) o.drawImage(I.prop_dust, -12, -12, Z + 24, Z + 24); o.fillStyle = 'rgba(110,90,66,.3)'; for (let i = 0; i < 420; i++) { const r = Math.sqrt(hash(i)) * 96, b = hash(i + 500) * TAU; o.fillRect(Z / 2 + Math.cos(b) * r, Z / 2 + Math.sin(b) * r, 2, 2); } } const o = c.getContext('2d'); o.globalCompositeOperation = 'destination-out'; for (const [x, y] of q.dots || []) { const X = x / S + Z / 2, Y = y / S + Z / 2, a = o.createRadialGradient(X, Y, 4, X, Y, 26); a.addColorStop(0, 'rgba(0,0,0,.8)'); a.addColorStop(1, 'rgba(0,0,0,0)'); o.fillStyle = a; o.fillRect(X - 26, Y - 26, 52, 52); } q.dots = []; return c; }
   function stop() { if (dead) return; dead = true; cancelAnimationFrame(raf); ro.disconnect(); quiet?.(false); if (dir.tune && !end) turn?.(); for (const a of Object.values(acts)) delete a.done; el.remove(); done(); } el.stop = stop; el.probe = { get act() { return act && { type: act.type, n: act.n, from: act.from && at(act.from), to: act.to && at(act.to), goal: act.goal, count: act.count, end: act.end }; }, get n() { return n; }, C: () => at('C'), get S() { return S; }, get ready() { return ready && fade >= 1; }, lines };
-  return new Promise(r => { done = r; prev = performance.now(); raf = requestAnimationFrame(frame); el.focus({ preventScroll: true }); Promise.all([...[...need].map(async x => { I[x] = await picture(src(x)); }), ...[dir.paint, dir.paint2].filter(Boolean).map(async p => { I['show_' + p.id] = await load(p.id); }), ...[dir.paint, dir.paint2].filter(Boolean).map(async p => { I['live_' + p.id] = await pieces(p.id); })]).then(() => { if (dead) return; E.put(SH, I['show_' + SH.id], I['live_' + SH.id]); ready = true; }, () => stop()); });
+  return new Promise(r => { done = r; prev = performance.now(); raf = requestAnimationFrame(frame); el.focus({ preventScroll: true }); Promise.all([...[...need].map(async x => { I[x] = await picture(src(x)); }), ...[dir.paint, dir.paint2].filter(Boolean).map(async p => { I['show_' + p.id] = await load(p.id); }), ...[dir.paint, dir.paint2].filter(Boolean).map(async p => { I['live_' + p.id] = await pieces(p.id); })]).then(() => { if (dead) return; E.put(SH, I['show_' + SH.id], I['live_' + SH.id]); greet(SH.id); ready = true; }, () => stop()); });
 }

@@ -1,7 +1,7 @@
 """لوحات القصة الحية (R36): يقص ما تغيّر بين الأصل ونسخ جبتي، ويجمعه في صورة واحدة لكل لوحة.
 python3 check/art/live.py <مجلد ملفات جبتي> <مجلد الأصول PNG> [m1a m6b …]
 الناتج: games/rift/parts/show/art/live/<id>.webp، ومواضعها في games/rift/parts/show/pieces.mjs"""
-import sys,json,re,os,pathlib;import numpy as np;from PIL import Image
+import sys,json,re,os,pathlib;import numpy as np;from PIL import Image,ImageFilter
 R=pathlib.Path(__file__).parent;SHOW=R.parent.parent/'games/rift/parts/show';BOX=json.load(open(R/'r36.json'));D,O=map(pathlib.Path,sys.argv[1:3]);K=2/3
 old={};f=SHOW/'pieces.mjs'
 if f.exists():
@@ -13,6 +13,9 @@ def cut(rgb,b,soft=6):
     """قصاصة بحافة ناعمة، والبكسلات عند الحافة مطابقة للأصل فلا يظهر الحد"""
     x0,y0,x1,y1=b;w,h=x1-x0,y1-y0;a=np.minimum(np.minimum(np.arange(w)[None]+1,w-np.arange(w)[None]),np.minimum(np.arange(h)[:,None]+1,h-np.arange(h)[:,None]));a=np.clip(a/soft,0,1)*255
     return Image.fromarray(np.dstack([rgb[y0:y1,x0:x1],a.astype(np.uint8)]),'RGBA')
+def skin(rgb,d,b):
+    """قصاصة وجه: ما تغيّر وحده، بحافة ناعمة، فلا تغطي الرمشة حاجبًا تغيّر تعبيره"""
+    x0,y0,x1,y1=b;m=Image.fromarray((d[y0:y1,x0:x1]*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(2.5));return Image.fromarray(np.dstack([rgb[y0:y1,x0:x1],np.asarray(m)]),'RGBA')
 def small(im):
     a=np.asarray(im).astype(np.float32);p=a.copy();p[...,:3]*=a[...,3:]/255;s=(max(1,round(im.width*K)),max(1,round(im.height*K)));q=np.dstack([np.asarray(Image.fromarray(p[...,c]).resize(s,Image.LANCZOS)) for c in range(4)]);al=np.clip(q[...,3:],0,255);q[...,:3]=np.where(al>1,q[...,:3]*255/np.maximum(al,1),0);return Image.fromarray(np.dstack([np.clip(q[...,:3],0,255),al]).astype(np.uint8),'RGBA')
 def bound(d,b,pad=8):
@@ -27,10 +30,17 @@ for i in ids:
         e,m=v['eyes'],v['mouth'];mid=(e[3]+m[1])/2 if m else e[3]+30
         if v['eyesDo']=='c':
             b=bound(d,(e[0]-60,e[1]-50,e[2]+60,mid))
-            if b:P.append(('e'+w,cut(im,b),b))
+            if b:P.append(('e'+w,skin(im,d,b),b))
         if m:
             b=bound(d,(m[0]-50,mid,m[2]+50,m[3]+50))
-            if b:P.append(('m'+w,cut(im,b),b))
+            if b:P.append(('m'+w,skin(im,d,b),b))
+    for x in ('x1','x2'):
+        n=newest(f'{i}_{x}')
+        if not n:continue
+        im,d=diff(n);C={w:((v['eyes'][0]+v['eyes'][2])/2) for w,v in c['face'].items()};mid=sum(C.values())/len(C)
+        for w in C:
+            lo,hi=(0,base.shape[1]) if len(C)<2 else (0,mid) if C[w]<mid else (mid,base.shape[1]);b=bound(d,(lo,0,hi,base.shape[0]))
+            if b:P.append((x+w,skin(im,d,b),b))
     for s in c['act']:
         n=newest(f'{i}_{s}')
         if not n:print('ناقص',i,s);continue
