@@ -1,21 +1,22 @@
-// boards of the crossing: the ones that ask for the most moves
+// boards of the crossing: the ones where the plain ways to choose run out of signals
 import * as R from '../beta/cross/rules.js'; import { rng, R_ } from './u.mjs'; import fs from 'fs';
-// go: which street lets each kind out. No two of them lead the same way, so an arrow on a car says it all
 const WANT = [
-  { map: 1, cap: [3, 3, 3, 3], go: [0, 1, -1, 2], n: 7, par: [9, 11] }, { map: 1, cap: [3, 3, 3, 3], go: [0, 1, 3, 2], n: 8, par: [12, 14] }, { map: 1, cap: [3, 3, 3, 3], go: [0, 1, 3, 2], n: 9, par: [15, 18] },
-  { map: 2, cap: [2, 3, 3, 2, 3, 3], go: [0, 1, -1, 2, -1, 3], n: 12, par: [17, 20] }, { map: 2, cap: [2, 3, 3, 2, 3, 3], go: [0, 1, -1, 2, -1, 3], n: 13, par: [20, 26] }];
+  { map: 1, len: [2, 2, 2, 2], outs: [0, 1, 2, 3], luck: .3 }, { map: 1, len: [3, 3, 3, 3], outs: [0, 1, 2, 3], luck: .1 }, { map: 1, len: [4, 3, 3, 4], outs: [0, 1, 2, 3], luck: .03 },
+  { map: 2, len: [2, 2, 2, 2, 2, 2], outs: [0, 1, 3, 5], luck: .03 }, { map: 2, len: [2, 3, 3, 2, 3, 3], outs: [0, 1, 3, 5], luck: .005 }];
+// players who fill every signal: by chance, and one who always lets as many pass as can
+const sets = (st, s) => { const all = st.in.map((_, i) => i).filter(i => R.exit(st, s, i) >= 0), o = []; const go = (x, k) => { const J = all.filter(i => i >= k && x.p[i] === s.p[i] && R.joins(st, x, i)); if (x.g.length) o.push(x); for (const i of J) go(R.apply(st, x, i), i + 1); }; go({ p: s.p, g: [], n: 0 }, 0); return o; };
+const play = (st, r, most) => { let s = R.fresh(st), n = 0; while (!R.won(st, s)) { n++; if (most) { const A = sets(st, s), m = Math.max(...A.map(x => x.g.length)), B = A.filter(x => x.g.length === m); s = { ...B[r() * B.length | 0], g: [], n: 0 }; } else { let x = { p: s.p, g: [], n: 0 }; for (;;) { const J = st.in.map((_, i) => i).filter(i => R.exit(st, x, i) >= 0 && R.joins(st, x, i)); if (!J.length) break; x = R.apply(st, x, J[r() * J.length | 0]); } s = { ...x, g: [] }; } } return n; };
 const res = [];
-// the plain player: home if the way is open, else the front car that hides most is put where there is room
-const plain = (st, r) => { let s = R.fresh(st), n = 0, last = ''; while (!R.won(st, s) && n < 200) { const M = R.moves(st, s), O = M.filter(x => R.leaves(st, s, ...x.m)), L = O.length ? O : M.filter(x => R.key(x.s) !== last); const x = (L.length ? L : M)[r() * (L.length || M.length) | 0]; last = R.key(s); s = x.s; n++; } return n; };
 WANT.forEach((w, wi) => {
-  const r = rng(9001 + wi * 611), { int, shuf } = R_(r), S = w.cap.length, kinds = w.go.filter(k => k >= 0).length, t0 = Date.now(); let best = null, seen = 0;
-  while (Date.now() - t0 < 45000) {
-    const make = () => { const s = Array.from({ length: S }, () => []); shuf(Array.from({ length: w.n }, (_, i) => i % kinds)).forEach(k => { const c = shuf(s.map((_, i) => i)).find(i => s[i].length < w.cap[i]); s[c].push(k); }); return s; };
-    const st = { map: w.map, cap: w.cap, go: w.go, start: make() }, score = q => { if (R.left(R.fresh(q)) !== w.n) return null; const p = R.path(q, R.fresh(q), 60000); seen++; return p; }; let p = score(st); if (!p) continue;
-    for (let t = 0; t < 60 && p.length < w.par[1]; t++) { const n = st.start.map(q => [...q]), f = n.map((q, i) => i).filter(i => n[i].length), a = f[int(f.length)], b = int(S); if (r() < .5) { const x = int(n[a].length), y = int(n[b].length || 1); if (n[b].length) [n[a][x], n[b][y]] = [n[b][y], n[a][x]]; } else if (a !== b && n[b].length < w.cap[b]) n[b].splice(int(n[b].length + 1), 0, n[a].splice(int(n[a].length), 1)[0]); const q = score({ ...st, start: n }); if (q && q.length >= p.length) { st.start = n; p = q; } }
-    if (p.length <= w.par[1] && (!best || p.length > best.sol.length)) best = { st: { ...st, start: st.start.map(q => [...q]) }, sol: p }; if (best && best.sol.length === w.par[1]) break;
+  const r = rng(5003 + wi * 733), { int, pick } = R_(r), t0 = Date.now(); let best = null;
+  const least = q => { const b = R.best(q, { p: q.in.map(() => 0), g: [], n: 0 }); return b.v + 1; }, rate = (q, m, n, k) => { let c = 0; for (let i = 0; i < n; i++) c += play(q, r, m) <= k; return c / n; };
+  const score = q => { const k = least(q); return { k, v: Math.abs(rate(q, false, 120, k) - w.luck) + rate(q, true, 40, k) * (wi ? .6 : .1) }; };
+  while (Date.now() - t0 < 30000) {
+    let q = { map: w.map, in: w.len.map((n, i) => Array.from({ length: n }, () => pick(w.outs.filter(o => o !== i)))) }, z = score(q);
+    for (let t = 0; t < 70; t++) { const n = { map: q.map, in: q.in.map(x => [...x]) }, a = int(n.in.length), b = int(n.in[a].length); n.in[a][b] = pick(w.outs.filter(o => o !== a)); if (w.outs.some(o => n.in.flat().filter(x => x === o).length < 1)) continue; const y = score(n); if (y.v <= z.v) { q = n; z = y; } }
+    const L = rate(q, false, 3000, z.k), G = rate(q, true, 500, z.k), V = Math.abs(L - w.luck) + G * (wi ? .6 : .1); if (!best || V < best.V) best = { V, q, k: z.k, L, G };
   }
-  if (!best) return console.log(wi + 1, 'none'); const N = Array.from({ length: 300 }, () => plain(best.st, r)).sort((a, b) => a - b); res.push({ ...best.st, par: best.sol.length, sol: best.sol });
-  console.log(wi + 1, 'cars', w.n, 'par', best.sol.length, 'plain player best', N[0], 'middle', N[150], 'seen', seen);
+  const st = { ...best.q, max: best.k }; let s = R.fresh(st); const sol = []; while (!R.won(st, s)) { const m = R.hint(st, s); sol.push(m); s = R.apply(st, s, m); }
+  res.push({ ...st, par: sol.length, sol }); console.log(wi + 1, 'cars', sol.length, 'signals', st.max, 'used', s.n, 'chance', best.L, 'as many as can', best.G);
 });
-if (res.length === WANT.length) fs.writeFileSync(new URL('../beta/cross/stages.js', import.meta.url), 'export default [\n' + res.map(s => '  ' + JSON.stringify(s)).join(',\n') + '\n];\n');
+fs.writeFileSync(new URL('../beta/cross/stages.js', import.meta.url), 'export default [\n' + res.map(s => '  ' + JSON.stringify(s)).join(',\n') + '\n];\n');
