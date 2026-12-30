@@ -63,6 +63,9 @@ for i,(a,b) in enumerate((((31,143,489,627),(31,1043,489,627)),((622,130,412,640
 for i,r in enumerate(((102,168,539,676),(775,327,536,517),(1469,324,495,520),(2119,510,537,335),(72,932,600,780),(744,1152,600,560),(1416,1152,600,560),(2088,1030,600,682))):T[f'b{i}']=('TOWN_BLOCKS',r,74)+((wall,) if i>3 else ())
 T.update(gh=('ROAD_ITEMS',(76,41,597,237),72),gv=('ROAD_ITEMS',(1398,43,184,793),20),gl=('ROAD_ITEMS',(736,42,63,236),8),gr=('ROAD_ITEMS',(1271,42,63,236),8),gt=('ROAD_ITEMS',(1647,42,185,116),20),gb=('ROAD_ITEMS',(1648,722,183,116),20),pave=('ROAD_ITEMS',(75,940,600,800),84),fuel=('SHARED_ITEMS',(1640,190,900,150),220),seat=('SHARED_ITEMS',(2330,605,220,220),36),cs=('TAXI_CARS',(97,172,999,648),64),cf=('TAXI_CARS',(1195,171,678,649),46),cb=('TAXI_CARS',(1973,171,687,649),46))
 T={k:v for k,v in T.items() if not (k[0] in 'bho' and k[1:].isdigit()) and k!='pave'}
+NEW={'s':(20,40,1120,760),'f':(1150,40,760,760),'b':(1930,40,810,760),'d':(60,830,1300,960),'u':(1410,830,1300,960)}
+q=66/crop('TAXI_CAR',NEW['s']).width
+for v,r in NEW.items():T['c'+v]=('TAXI_CAR',r,crop('TAXI_CAR',r).width*q*{'s':1,'f':1.15,'b':1.15}.get(v,1.04))
 make('taxi',T,{'bg_day':'TAXI_BIG_1','bg_night':'TAXI_BIG_1_N'})
 G=dict(plankh=('GATES_ITEMS',(2080,901,270,169),46),plankv=('GATES_ITEMS',(1410,971,130,298),24),loose=('GATES_ITEMS',(2431,770,199,300),30),rocks=('GATES_ITEMS',(2073,351,254,218),30),star=('GATES_ITEMS',(61,1190,338,300),66),round=('GATES_ITEMS',(491,1190,339,300),66),trough=('GATES_ITEMS',(961,1491,218,138),40),box=('GATES_ITEMS',(2440,1212,200,298),48),kerb=('GATES_ITEMS',(1080,80,700,50),140),soil=('GATES_ITEMS',(1080,410,400,400),110),postt=('GATES_ITEMS',(1150,971,129,58),24),postb=('GATES_ITEMS',(1151,1210,128,60),24),postl=('GATES_ITEMS',(1640,901,45,128),9),postr=('GATES_ITEMS',(1865,901,45,129),9),foam=('GATES_ITEMS',(1810,1400,169,169),40))
 for i,r in enumerate(((31,143,489,627),(622,130,412,640),(1136,185,488,585),(1726,131,411,639),(2240,245,488,525))):G[f'h{i}']=('HOUSES',r,46)
@@ -87,9 +90,13 @@ else:
     crop('CROSS_CARS_A',(629,241,399,300));crop('CROSS_CARS_B',(60,186,432,350))
     S=S0
 for n,r,w in(('s',(97,172,999,648),60),('f',(1195,171,678,649),46),('b',(1973,171,687,649),46)):C[n+'4']=('TAXI_CARS',r,w)
+NEW={'s':(20,40,1120,760),'f':(1150,40,760,760),'b':(1930,40,810,760),'d':(60,830,1300,960),'u':(1410,830,1300,960)} # R40: five views of one car on a sheet
+def five(C,k,sh,w,name=lambda v,k:f'{v}{k}'):
+    q=w/crop(sh,NEW['s']).width
+    for v,r in NEW.items():C[name(v,k)]=(sh,r,crop(sh,r).width*q*{'s':1,'f':1.2,'b':1.2}.get(v,1.04))
+five(C,0,'CROSS_CAR_RED',62)
 if not new:C['plaque']=('SHARED_ITEMS',(421,1201,419,258),74)
-make('cross',C,{'bg_day':'CROSS_BG_1_v2','bg_night':'CROSS_BG_1_N_v2','bg2_day':'CROSS_BG_2_v2','bg2_night':'CROSS_BG_2_N_v2'})
-for d in('art','sfx'):shutil.rmtree(O+'turns/'+d,ignore_errors=True);shutil.copytree(O+'cross/'+d,O+'turns/'+d)
-shutil.copy(O+'cross/pieces.js',O+'turns/pieces.js')
+make('cross',C,{'bg_day':'CROSS_ART_D','bg_night':'CROSS_ART_D_N','bg2_day':'CROSS_BG_2_v2','bg2_night':'CROSS_BG_2_N_v2'})
+for d in():shutil.rmtree(O+'turns/'+d,ignore_errors=True);shutil.copytree(O+'cross/'+d,O+'turns/'+d)
 for q in('','-n'):shutil.copy(f'/home/claude/six/pic/cross{q}.webp',f'/home/claude/six/pic/turns{q}.webp')
 print('crossing with','the new cars' if new else 'the OLD cars')

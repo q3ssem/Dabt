@@ -6,7 +6,7 @@ S='/home/claude/r36/'
 def side(sh,box):
     im=Image.open(S+sh+'.png').convert('RGBA').crop(box);m=np.array(im)[...,3]>60;x=np.where(m.any(0))[0];y=np.where(m.any(1))[0];return im.crop((x[0],y[0],x[-1]+1,y[-1]+1))
 P={'4':('TAXI_CARS',(80,150,1120,860),(99,311,48),(484,311,48)),'0':('CROSS_CARS_A',(20,20,900,560),(134,233,56),(461,233,56)),'1':('CROSS_CARS_A',(940,20,1820,560),(138,291,58),(457,291,58)),'2':('CROSS_CARS_A',(1860,20,2740,560),(133,220,41),(485,220,41)),'3':('CROSS_CARS_B',(20,20,900,560),(120,314,57),(452,314,57)),'5':('CROSS_CARS_B',(940,20,1820,560),(117,257,55),(450,257,55))}
-O={};pics=[]
+P={'new0':('CROSS_CAR_RED',(20,40,1140,800),(131,226,53),(454,226,53)),'new4':('TAXI_CAR',(20,40,1140,800),(100,307,50),(480,307,50))};O={};pics=[]
 for k,(sh,box,*G) in P.items():
     i=side(sh,box);w,h=i.size;f=w/560;b=Image.new('RGB',i.size,'white');b.paste(i,(0,0),i);g=cv2.medianBlur(cv2.cvtColor(np.array(b),cv2.COLOR_RGB2GRAY),5);R=[]
     for x,y,r in G:
