@@ -5,7 +5,7 @@ const V = { N: [0, -1], S: [0, 1], W: [-1, 0], E: [1, 0] }, H = 26, ROAD = 52, Z
 const street = (way, y, board, first, gap) => { const [dx, dy] = V[way], rx = -dy * H, ry = dx * H; return { way, y, board, dx, dy, in: [X - rx, y - ry], out: [X + rx, y + ry], first, gap, at(i) { const k = first + i * gap; return [X - rx + dx * k, y - ry + dy * k]; } }; };
 const PLAN = {
   1: { streets: [street('N', 432, [356, 256], 80, 48), street('W', 432, [81, 258], 82, 53), street('E', 432, [349, 578], 82, 53), street('S', 432, [81, 616], 80, 48)], yard: { x: [138, 88, 38], y: 542, lane: 503, box: [8, 488, 155, 80], by: 0 } },
-  2: { streets: [street('N', 330, [349, 246], 80, 48), street('W', 330, [81, 252], 82, 53), street('E', 330, [349, 408], 82, 53), street('S', 560, [81, 638], 80, 48), street('W', 560, [81, 486], 82, 53), street('E', 560, [349, 638], 82, 53)], yard: { x: [138, 88, 38], y: 439, lane: 400, box: [8, 385, 155, 80], by: 0 } }
+  2: { streets: [street('N', 330, [349, 193], 80, 48), street('W', 330, [81, 192], 82, 53), street('E', 330, [345, 461], 82, 53), street('S', 560, [81, 728], 80, 48), street('W', 560, [92, 404], 82, 53), street('E', 560, [349, 728], 82, 53)], yard: { x: [138, 88, 38], y: 679, lane: 640, box: [8, 625, 155, 80], by: 3 } }
 };
 const P = st => PLAN[st.map], LONG = 700;
 /** the way of a car as many near points: along its lane, round the corners, and out of sight or into the yard */
@@ -91,4 +91,4 @@ function make(api) {
     }
   };
 }
-export default { load: loader(MAP, [], ['bg', 'bg2']), rev: 22, wait: 2300, sounds: ['dull', 'scrape', 'click', 'hit'], color: { day: '#e7b98f', night: '#2c3358' }, top: 176, bottom: 712, scene, make };
+export default { load: loader(MAP, [], ['bg', 'bg2']), rev: 22, wait: 2300, sounds: ['dull', 'scrape', 'click', 'hit'], color: { day: '#e7b98f', night: '#2c3358' }, top: 172, bottom: 750, scene, make };
