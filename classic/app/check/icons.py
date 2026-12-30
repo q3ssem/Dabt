@@ -16,7 +16,7 @@ with sync_playwright() as p:
         for n in (0, 1): put(f'{d}/icon{"-n" if n else ""}.webp', pg.evaluate(f"pictures('{d}',{n})"))
     if not sys.argv[1:]:
         worlds = {json.load(open(f'{ROOT}/{d}/card.json'))['world'] for d in dirs}
-        for w in worlds:
+        for w in worlds - {'street'}:  # drawn by hand, check/art/r41/install.py
             for n in (0, 1): put(f'core/art/world-{w}{"-n" if n else ""}.webp', pg.evaluate(f"strip('{w}',{n})"))
         for s in (180, 512): put(f'core/art/app-{s}.png', pg.evaluate(f'appIcon({s})'))
         for n in (0, 1): put(f'core/art/cover{"-n" if n else ""}.webp', pg.evaluate(f"strip('port',{n},1000,488)"))
