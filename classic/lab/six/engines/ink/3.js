@@ -8,3 +8,13 @@ export const slice = (g, name, x, y, w, h, c, k, { night = 0, a = 1 } = {}) => {
 };
 export const halo = (g, x, y, w, h, { c = '#ffd84d', r = 12, a = 1, w: t = 4 } = {}) => { g.save(); g.globalAlpha *= a; g.beginPath(); g.roundRect(x - w / 2, y - h / 2, w, h, r); g.lineWidth = t + 3; g.strokeStyle = '#3a281e'; g.stroke(); g.lineWidth = t; g.strokeStyle = c; g.stroke(); g.restore(); };
 export const wait = t => new Promise(r => setTimeout(r, t));
+
+/** the wheels of a car seen from its side, turned by the way it has gone. at: [[x, y, r]…] as parts of its picture (gen/wheels.py); call it where the car stands in the middle of the canvas */
+export const wheels = (g, name, at, w, h, gone, dark = 0) => {
+  const i = art[name], W = i.width, H = i.height;
+  for (const [x, y, r] of at) {
+    const R = r * w * 0.94, q = r * W * 0.94;
+    g.save(); g.translate((x - 0.5) * w, (y - 0.5) * h); g.rotate((gone / (r * w)) * 0.45); g.beginPath(); g.arc(0, 0, R, 0, 7); g.clip();
+    g.drawImage(i, x * W - q, y * H - q, q * 2, q * 2, -R, -R, R * 2, R * 2); if (dark) { g.fillStyle = `rgba(20,22,62,${dark})`; g.fillRect(-R, -R, R * 2, R * 2); } g.restore();
+  }
+};
