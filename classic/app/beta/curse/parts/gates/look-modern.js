@@ -1,0 +1,15 @@
+// The gates of the flood: nine posts from above, the gates on them, and under them the keys of the tide and its gauge. A leaf is dragged round its post a quarter at a time.
+// Where things stand, so that they can be moved to the place later:
+const STEP = 104, GX = 111, GY = 118, MID = 52, KEY = [[58, 482], [372, 482]], GAUGE = [215, 452], PIN = [215, 500], STAND = [[160, 558], [270, 558]], H = 566;
+import * as R from './rules.js'; import SAY from './text.js'; import { frame } from './hand.js'; import * as A from './pieces.js';
+const post = p => [GX + p % 3 * STEP, GY + (p / 3 | 0) * STEP], U = [[0, -1], [1, 0], [0, 1], [-1, 0]], leaf = (p, d, r = MID) => { const [x, y] = post(p), [u, v] = U[(d + 4) % 4]; return [x + u * r, y + v * r]; };
+const pose = (st, s) => ({ w: s[0], ...Object.fromEntries(st.gates.map((_, i) => ['~g' + i, s[1 + i] * Math.PI / 2])), ...(st.pin ? { pin: s.at(-2) } : {}), ...(st.slim ? { m: STAND[s.at(-1)][0] } : {}) });
+const handles = (st, s) => [...st.gates.map(([p], i) => { const [x, y] = leaf(p, s[1 + i]); return { id: 'g' + i, x, y, w: s[1 + i] & 1 ? 74 : 40, h: s[1 + i] & 1 ? 40 : 74, d: 16, say: 'gate', to: [1, -1].map(z => { const [a, b] = leaf(p, s[1 + i] + z); return { m: [i, z], x: a, y: b, bx: a, by: b }; }) }; }), ...[1, -1].map((z, i) => ({ id: 'w' + z, x: KEY[i][0], y: KEY[i][1], w: 52, h: 52, tap: ['w', z] })),
+  ...(st.pin ? [{ id: 'pin', x: PIN[0], y: PIN[1], w: 120, h: 40, tap: ['pin'] }] : []), ...(st.slim ? [{ id: 'm', x: STAND[s.at(-1)][0], y: STAND[0][1] - 20, w: 44, h: 48, d: 20, say: 'mate', to: [0, 1].filter(k => k !== s.at(-1)).map(k => ({ m: ['by', k], x: STAND[k][0], y: STAND[k][1] - 20 })) }] : [])];
+const tells = st => [...st.gates.map(([p]) => { const [x, y] = post(p); return [x - 27, y - 27, 34, 42, 'scale']; }), ...st.gates.map(g => [...leaf(g[0], g[4]), 50, 50, 'want']), ...st.stones.map(([p, d]) => [...leaf(p, d), 50, 50, 'rock']), [...GAUGE, 140, 34, 'gauge']];
+function draw(g, { st, s, p, c, now }) {
+  A.yard(g, GX, GY, STEP, p.w, c, now); for (let q = 0; q < 9; q++) A.post(g, ...post(q), c); for (const [q, d] of st.stones) A.stone(g, ...leaf(q, d), d & 1, c); st.gates.forEach((G, i) => A.want(g, ...post(G[0]), G[4], i, s[1 + i] === G[4], c));
+  st.gates.forEach((G, i) => A.gate(g, ...post(G[0]), p['~g' + i], R.free(st, s, i), c)); st.gates.forEach((G, i) => { const [x, y] = post(G[0]); A.hub(g, x, y, i, c, st.pin?.[s.at(-2)] === i); A.scale(g, x - 28, y - 30, G[2], G[3], s[0], c); const k = st.slim ? st.slim.indexOf(i) : -1; if (k >= 0) A.slit(g, x + 27, y - 27, k, k === s.at(-1), c); });
+  A.gauge(g, ...GAUGE, s[0], c); [1, -1].forEach((z, i) => A.key(g, ...KEY[i], z > 0, c, s[0] + z < 0 || s[0] + z > 3)); if (st.pin) A.bolt(g, ...PIN, p.pin, st.pin, c); if (st.slim) { [0, 1].forEach(k => A.tag(g, STAND[k][0] + (k ? 28 : -28), STAND[k][1] - 16, k, k === s.at(-1), c)); A.friend(g, p.m, STAND[0][1], c); }
+}
+export default frame({ R, SAY, H, pose, handles, tells, draw, hear: ([a]) => a === 'w' ? 'wave' : a === 'pin' || a === 'by' ? 'hit' : 'creak' });

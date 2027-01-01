@@ -1,0 +1,19 @@
+// The pieces of this kind, drawn by code. Each is a function of its own, so that a painted one can take its place. x, y is the middle of a piece.
+import { box, mid, disc, line, badge, num, lock, mate, tideKey, LIT } from './hand.js';
+const SIGNS = [0, 1, 2, 3, 7];
+export const yard = (g, x, y, k, w, c, now) => { box(g, x - k, y - k + 2, k * 4, k * 4 - 4, 14, c.stone, c.ink, 2.4); g.save(); g.globalAlpha *= .2 + w * .2; box(g, x - k + 3, y - k + 5, k * 4 - 6, k * 4 - 10, 12, c.sea); g.restore(); g.save(); g.globalAlpha *= .15 + w * .12; g.strokeStyle = c.pale; g.lineWidth = 2; for (let j = 0; j < 9; j++) { const a = x - k + 30 + j * 97 % (k * 4 - 70), b = y - k + 24 + j * 149 % (k * 4 - 50), q = Math.sin(now / 800 + j) * 3; g.beginPath(); g.moveTo(a + q, b); g.quadraticCurveTo(a + 7 + q, b - 5, a + 14 + q, b); g.quadraticCurveTo(a + 21 + q, b + 5, a + 28 + q, b); g.stroke(); } g.restore(); };
+export const post = (g, x, y, c) => { disc(g, x + 2, y + 3, 10, 'rgba(0,0,0,.25)'); disc(g, x, y, 9.5, c.stone2, c.ink, 2.2); };
+export const stone = (g, x, y, lie, c) => { mid(g, x + 2, y + 3, lie ? 72 : 30, lie ? 30 : 72, 9, 'rgba(0,0,0,.25)'); mid(g, x, y, lie ? 72 : 30, lie ? 30 : 72, 9, c.stone2, c.ink, 2.6); for (const z of [-20, 0, 20]) line(g, lie ? [[x + z - 5, y - 8], [x + z + 5, y + 8]] : [[x - 8, y + z - 5], [x + 8, y + z + 5]], c.ink, 2); };
+/** where a gate has to point at last */
+export const want = (g, x, y, d, n, done, c) => { g.save(); g.translate(x, y); g.rotate(d * Math.PI / 2); g.setLineDash(done ? [] : [7, 5]); box(g, -13, -90, 26, 76, 8, done ? LIT + '66' : null, done ? LIT : c.gold, 3.6); g.restore(); const u = [[0, -1], [1, 0], [0, 1], [-1, 0]][d]; badge(g, SIGNS[n], x + u[0] * 74, y + u[1] * 74, 8.5, c, done); };
+/** a gate: its leaf turns about the post. free: the water has loosened the hinge */
+export const gate = (g, x, y, r, free, c) => { g.save(); g.translate(x, y); g.rotate(r); box(g, -6, -86, 16, 88, 6, 'rgba(0,0,0,.22)'); box(g, -8, -88, 16, 88, 6, c.wood, c.ink, 2.4); for (const z of [-70, -46, -24]) line(g, [[-7, z], [7, z]], c.metal2, 4); box(g, -12, -58, 24, 10, 5, free ? c.gold : c.metal, c.ink, 2); g.restore(); };
+export const hub = (g, x, y, n, c, pinned) => { badge(g, SIGNS[n], x, y, 13, c); if (pinned) lock(g, x + 15, y + 15, 11, c, c.coral); };
+/** the four degrees of the water beside a gate: gold where it can be turned, dark where the hinge is shut, blue where the arm is under water; the ring is the water now */
+export const scale = (g, x, y, lo, hi, w, c) => { mid(g, x, y, 21, 46, 5, c.board, c.ink, 1.6); for (let i = 0; i < 4; i++) { const v = y + 16 - i * 10.6, q = i < lo ? c.hole : i > hi ? c.sea : LIT; mid(g, x, v, 14, 8, 2, q, c.ink, 1); if (i === w) { line(g, [[x - 15, v], [x - 9, v]], c.ink, 5); line(g, [[x - 15, v], [x - 9, v]], c.coral, 2.6); line(g, [[x + 9, v], [x + 15, v]], c.ink, 5); line(g, [[x + 9, v], [x + 15, v]], c.coral, 2.6); } } };
+export const slit = (g, x, y, n, on, c) => { if (!on) for (const z of [-6, 0, 6]) mid(g, x + z, y, 3.6, 24, 1.8, c.metal, c.ink, 1.2); badge(g, n ? 4 : 6, x + (on ? 0 : 12), y - (on ? 0 : 13), 9, c, on); };
+export const gauge = (g, x, y, w, c) => { mid(g, x, y, 150, 36, 18, c.board2, c.edge, 2); for (let i = 0; i < 4; i++) num(g, i, x + (i - 1.5) * 34, y, 13, c, i === w); };
+export const key = (g, x, y, up, c, off) => tideKey(g, x, y, up, c, off);
+export const bolt = (g, x, y, k, pair, c) => { mid(g, x, y, 124, 32, 10, c.stone2, c.ink, 2.2); mid(g, x, y, 60, 12, 5, c.hole, c.ink, 1.4); const a = x + (k - .5) * 42; mid(g, a, y, 30, 22, 6, c.coral, c.ink, 2.2); lock(g, a, y - 1, 9, c); badge(g, SIGNS[pair[0]], x - 48, y, 10, c, k < .5); badge(g, SIGNS[pair[1]], x + 48, y, 10, c, k > .5); };
+export const tag = (g, x, y, n, on, c) => badge(g, n ? 4 : 6, x, y, 10, c, on);
+export const friend = (g, x, y, c) => mate(g, x, y, 4, c, { k: .78 });
