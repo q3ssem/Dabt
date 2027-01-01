@@ -1,0 +1,15 @@
+// The pieces of this kind, drawn by code. Each is a function of its own, so that a painted one can take its place. x, y is the middle of a piece, S the side of one place.
+import { mid, disc, path, line, badge, sign, mate, INK, LIT } from './hand.js';
+export const place = (g, x, y, S, c) => mid(g, x, y, S - 4, S - 4, 6, null, c.edge + '55', 1.4);
+/** the quarter an arm passes over, in the colour of its own */
+export const sweep = (g, x, y, S, long, a0, a1, n, c) => { const r = (long + .5) * S; g.save(); g.globalAlpha *= .2; g.fillStyle = [c.coral, c.sea, c.leaf, c.gold][n % 4]; g.beginPath(); g.moveTo(x, y); g.arc(x, y, r, Math.min(a0, a1), Math.max(a0, a1)); g.closePath(); g.fill(); g.globalAlpha *= 3.4; g.strokeStyle = g.fillStyle; g.lineWidth = 2; g.setLineDash([6, 5]); g.stroke(); g.restore(); };
+/** where an arm has to lie at last */
+export const cradle = (g, x, y, S, long, a, c) => { g.save(); g.translate(x, y); g.rotate(a); g.setLineDash([3, 6]); mid(g, (long / 2 + .25) * S, 0, (long + .35) * S, S * .6, 16, null, c.edge, 3); g.restore(); };
+export const arm = (g, x, y, S, long, a, n, c, on) => { g.save(); g.translate(x, y); g.rotate(a); mid(g, (long / 2 + .1) * S, 3, (long + .6) * S, S * .5, 14, 'rgba(0,0,0,.2)'); mid(g, (long / 2 + .1) * S, 0, (long + .6) * S, S * .5, 14, c.wood, on ? LIT : c.ink, on ? 4 : 2.6); for (const k of [-6, 6]) line(g, [[S * .45, k], [(long + .25) * S, k]], c.wood2, 1.4); g.restore(); disc(g, x, y, 19, c.metal, c.ink, 2.6); badge(g, n, x, y, 12, c); };
+export const peg = (g, x, y, S, signs, safe, c) => { mid(g, x, y, S - 12, S - 12, 12, c.board2, safe ? c.gold : c.edge, safe ? 5 : 2); signs.forEach((n, i) => sign(g, n + 4, x + (i - (signs.length - 1) / 2) * 20, y, 8, c.edge)); if (safe) { disc(g, x + S / 2 - 10, y - S / 2 + 10, 9, c.gold, c.ink, 1.6); sign(g, 7, x + S / 2 - 10, y - S / 2 + 10, 5, INK); } };
+export const tool = (g, x, y, n, c, up) => { if (up) disc(g, x + 3, y + 6, 20, 'rgba(0,0,0,.25)'); disc(g, x, y, 20, c.pale, c.ink, 2.6); disc(g, x, y, 15, null, c.coral, 2); sign(g, n + 4, x, y, 9, INK); };
+/** shut: 0 open to 1 shut */
+export const flap = (g, x, y, S, shut, c) => { g.save(); g.setLineDash([4, 4]); mid(g, x, y, S - 8, S - 8, 5, null, c.metal2, 2); g.setLineDash([]); g.beginPath(); g.rect(x - S / 2, y - S / 2, S, S); g.clip(); const h = (S - 8) * (.16 + .84 * shut); mid(g, x, y - (S - 8 - h) / 2, S - 8, h, 4, c.metal, c.ink, 2.2); for (let k = 1; k < 4; k++) line(g, [[x - S / 2 + k * S / 4, y - S / 2 + 6], [x - S / 2 + k * S / 4, y - S / 2 + 2 + h]], c.metal2, 2.4); g.restore(); sign(g, 0, x, y - S / 2 + 11, 5, c.coral); };
+export const touch = (g, x, y, S, n, on, c) => { const r = S / 2 - 7; for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) path(g, [[x + a * r, y + b * (r - 9)], [x + a * r, y + b * r], [x + a * (r - 9), y + b * r]], null, on ? c.gold : c.coral, 3.6, false); badge(g, n, x - r + 3, y + r - 3, 9, c, on); };
+export const stand = (g, x, y, n, c, on) => { mid(g, x, y + 3, 52, 10, 5, c.board2, c.edge, 2); badge(g, n, x + 28, y - 44, 11, c, on); };
+export const friend = (g, x, y, c) => mate(g, x, y, 4, c);

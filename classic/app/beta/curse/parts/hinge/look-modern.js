@@ -1,0 +1,17 @@
+// The room of the hinge: a field of places, the arms with the quarter each passes over, the pegs and the tools.
+// Where things stand, so that they can be moved to the place later:
+const S = 64, X0 = 55, Y0 = 62, MY = 528, H = 566;
+import * as R from './rules.js'; import SAY from './text.js'; import { frame } from './hand.js'; import * as A from './pieces.js';
+const X = x => X0 + S * x, Y = y => Y0 + S * y, Q = Math.PI / 2, MX = (st, i) => 215 + (i - (st.arms.length - 1) / 2) * 92, n = st => st.arms.length, angle = (a, r) => r * Q * a[3] + (1 - r) * Q * a[4];
+const pose = (st, s) => ({ ...Object.fromEntries(st.arms.map((a, i) => ['~' + i, a[3 + s[i]] * Q])), ...Object.fromEntries(st.tools.flatMap((_, t) => { const p = st.pegs[s[n(st) + t]]; return [[t + '.x', X(p[0])], [t + '.y', Y(p[1])]]; })), ...(st.flap ? { flap: s[0] } : {}), ...(st.touch ? { m: MX(st, s[s.length - 1]) } : {}) });
+const handles = (st, s) => [...st.tools.map(([g], t) => { const p = st.pegs[s[n(st) + t]]; return { id: String(t), x: X(p[0]), y: Y(p[1]), w: 44, h: 44, free: true, d: 16, say: 'piece', to: st.pegs.flatMap((q, k) => q === p ? [] : [{ m: [0, t, k], x: X(q[0]), y: Y(q[1]) }]) }; }),
+  ...st.arms.map((a, i) => { const [x, y] = R.lies(a, s[i]).pop(), [u, v] = R.lies(a, 1 - s[i]).pop(), hit = R.meets(st, s, i); return { id: 'a' + i, x: X(x), y: Y(y), w: 50, h: 50, d: 22, say: 'hand', also: R.sweep(a).map(([p, q]) => [X(p), Y(q), S - 14, S - 14]), to: [{ m: [1, i], x: X(u), y: Y(v), ...(hit ? { bx: X(hit[0][0]), by: Y(hit[0][1]) } : {}) }] }; }),
+  ...(st.touch ? [{ id: 'm', x: MX(st, s[s.length - 1]), y: MY - 28, w: 42, h: 60, d: 18, say: 'mate', to: st.arms.flatMap((_, i) => i === s[s.length - 1] ? [] : [{ m: [2, i], x: MX(st, i), y: MY - 28 }]) }] : [])];
+const tells = st => [...st.pegs.map(p => [X(p[0]), Y(p[1]), 52, 52, 'peg']), ...st.arms.map(a => [X(a[0]), Y(a[1]), 42, 42, 'hand', ...R.sweep(a).map(([p, q]) => [X(p), Y(q), S - 14, S - 14])]), ...(st.flap || []).map(([x, y]) => [X(x), Y(y), 58, 58, 'gate']), ...(st.touch || []).map(([x, y]) => [X(x), Y(y), 56, 56, 'touch'])];
+function scene(g, { st, c }) { for (let y = 0; y < st.H; y++) for (let x = 0; x < st.W; x++) A.place(g, X(x), Y(y), S, c); st.arms.forEach((a, i) => { let p = a[3] * Q, q = a[4] * Q; if (Math.abs(p - q) > 2) p < q ? p += 4 * Q : q += 4 * Q; A.sweep(g, X(a[0]), Y(a[1]), S, a[2], p, q, i, c); }); st.arms.forEach(a => A.cradle(g, X(a[0]), Y(a[1]), S, a[2], a[4] * Q, c)); for (const p of st.pegs) A.peg(g, X(p[0]), Y(p[1]), S, p[2], p[3], c); }
+function draw(g, { st, s, p, c, hold }) {
+  (st.flap || []).forEach(([x, y]) => A.flap(g, X(x), Y(y), S, p.flap, c)); (st.touch || []).forEach(([x, y], i) => A.touch(g, X(x), Y(y), S, i, s[s.length - 1] === i, c));
+  const L = st.tools.map((_, t) => t).sort((a, b) => (String(a) === hold) - (String(b) === hold)), up = t => String(t) === hold; for (const t of L) if (!up(t)) A.tool(g, p[t + '.x'], p[t + '.y'], st.tools[t][0], c); st.arms.forEach((a, i) => A.arm(g, X(a[0]), Y(a[1]), S, a[2], p['~' + i], i, c, hold === 'a' + i)); for (const t of L) if (up(t)) A.tool(g, p[t + '.x'], p[t + '.y'], st.tools[t][0], c, true);
+  if (st.touch) { st.arms.forEach((_, i) => A.stand(g, MX(st, i), MY, i, c, s[s.length - 1] === i)); A.friend(g, p.m, MY, c); }
+}
+export default frame({ R, SAY, H, pose, handles, tells, scene, draw, hear: ([a]) => a === 1 ? 'creak' : 'hit' });

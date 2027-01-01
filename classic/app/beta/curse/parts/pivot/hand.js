@@ -1,7 +1,7 @@
 // hand.js: the finger and the plain marks of the kinds of the 96. One source, lab/curse/k96/tools/hand.js, copied beside each kind by tools/copy.mjs; change it there.
 // A kind gives frame({ R, SAY, H, pose, handles, tells, draw, scene, hear }) and gets a look for engines/lab/3.
 //   pose(st, s): numbers by name, all that is drawn and may move; a name that begins with ~ is an angle. They glide to the next state by themselves
-//   handles(st, s): what a finger can take: { id, x, y, w, h, to: [{ m, x, y, bx, by }], tap: m, free, say }. to: where each move lets go, allowed or not; free: the thing follows the finger, as pose[id + '.x'] and pose[id + '.y']; bx, by: where it would touch
+//   handles(st, s): what a finger can take: { id, x, y, w, h, to: [{ m, x, y, bx, by }], tap: m, free, say, also }. to: where each move lets go, allowed or not; free: the thing follows the finger, as pose[id + '.x'] and pose[id + '.y']; bx, by: where it would touch
 //   tells(st, s): [x, y, w, h, word, …more boxes that belong to it], said when it is touched
 //   draw(g, { st, s, p, c, night, now, hold }): hold is the id in the hand, pull { m, f } the move that is being pulled and how far · scene(g, { st, c, night }): what never moves · hear(m): its sound
 import { rr, clamp } from '../../../../engines/lab/3/kit.js';
@@ -72,7 +72,7 @@ function make(K, api) {
     move(x, y) { if (!hold) return; hold.dx = x - hold.x; hold.dy = y - hold.y; if (!hold.on && Math.hypot(hold.dx, hold.dy) < 8) return; if (!hold.h.to.length) return; if (!hold.on) { hold.on = true; glow = nudge = null; } if (!hold.h.free) { const a = aim(); hold.a = a; if (a && a.raw > .6 && !can(a.t.m) && hold.told !== a.t) { hold.told = a.t; const { h } = hold; no(a.t.m, a.t.bx ?? (a.t.x + h.x) / 2, a.t.by ?? (a.t.y + h.y) / 2); nudge = null; } } },
     up(x, y) {
       const q = hold; if (!q) { if (off && Math.hypot(x - off[0], y - off[1]) < 14) { const l = (K.tells?.(api.st, api.s) || []).filter(([a, b, w, h]) => Math.abs(x - a) <= Math.max(w, 40) / 2 && Math.abs(y - b) <= Math.max(h, 40) / 2).sort((a, b) => a[2] * a[3] - b[2] * b[3])[0]; l ? tell(l[4], [l.slice(0, 4), ...l.slice(5)]) : tell('help', []); } off = null; return; }
-      hold.dx = x - hold.x; hold.dy = y - hold.y; const h = q.h; if (!q.on) { hold = null; if (Math.hypot(q.dx, q.dy) > 14) return; if (h.tap) return act(h.tap, h); return tell(h.say || 'help', [[h.x, h.y, h.w, h.h]]); }
+      hold.dx = x - hold.x; hold.dy = y - hold.y; const h = q.h; if (!q.on) { hold = null; if (Math.hypot(q.dx, q.dy) > 14) return; if (h.tap) return act(h.tap, h); return tell(h.say || 'help', [[h.x, h.y, h.w, h.h], ...(h.also || [])]); }
       const a = aim(); hold = null; if (!a) return; if (h.free ? a.q < Math.min(a.t.r || 60, Math.hypot(q.dx, q.dy)) : a.raw >= .5) { if (q.told !== a.t) act(a.t.m, h, a.t); }
     },
     tick(dt) {
