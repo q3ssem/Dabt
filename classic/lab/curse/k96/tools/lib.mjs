@@ -25,7 +25,8 @@ export async function make({ R, first, mut, ok, less = () => [], look = () => 0,
   const val = st => { const r = scan(R, st, cap); if (!r.full) return -9; if (!r.par) return -5 + Math.min(r.n, 400) / 400; let v = Math.min(r.par, aim) - 1.5 * Math.max(0, r.par - aim) + Math.min(r.n, 480) / 60 - 8 * r.lost / r.n + look(st, r); if (r.lost) v -= 2; if (r.par <= 3) v -= 11; else { const q = straight(R, st); if (q) v -= 11 - Math.min(6, (q - r.par) * .8); if (show > 1 && least(R, R.plain(st)) === r.par) v -= 4; v -= 3 * tight(R, st, r.sol); if (r.par >= aim - 1 && r.n >= 400) v -= .6 * Math.max(0, idle(st, r.par) - spares); } return v; };
   const step = s => { for (let t = 0; t < 80; t++) { const n = cp(s); for (let k = 1 + d.i(3); k--;) mut(n, d, show); if (ok(n)) return n; } return s; }, end = Date.now() + secs * 1000;
   while (Date.now() < end) {
-    let s; do s = first(d, show); while (!ok(s)); let v = val(s), T = 1.5, best = s, bv = v;
+    let s; do { s = first(d, show); s.show = show; } while (!ok(s)); // plain() asks which showing it is
+     let v = val(s), T = 1.5, best = s, bv = v;
     for (let i = 0; i < turns && Date.now() < end; i++) { const n = step(s), u = val(n); if (u >= v || d.r() < Math.exp((u - v) / T)) { s = n; v = u; if (v > bv) { best = s; bv = v; } } T = Math.max(.1, T * .994); }
     s = best; let r = scan(R, s, cap * 2); if (!fit(R, s, r, show)) { if (process.env.WHY) console.error(r.par, r.n, r.lost, r.par && straight(R, s), bv.toFixed(1), JSON.stringify(s)); continue; }
     for (let again = true; again;) { again = false; for (const n of less(s)) { if (!ok(n)) continue; const u = scan(R, n, cap * 2); if (u.par === r.par && fit(R, n, u, show)) { s = n; r = u; again = true; break; } } }
