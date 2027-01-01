@@ -1,7 +1,7 @@
 // The patch of custody. Rules alone. Two mates in one yard, one cell at a time, and a few patches of leave, each of them in one hand or in one tool.
 // The board: W, H and walls: cells where nobody walks; at, home: where the two stand at first and at last; has: for each patch who holds it at first and has to hold it at last; tools: [cell, patch, gate, work]: the tool that stands at a cell takes its own patch; while the patch is in it the gate, a cell, is open; gate -1: no gate; work 1: it has to be run once.
 // give: [cell, cell] the points where a patch goes from hand to hand: the one stands at the first, the other at the second. A hand holds one patch. A patch is drawn out of a tool by whoever stands there with an empty hand, unless someone is in the gate.
-// Second showing, grip: [tool, cell]: this tool keeps the one who put the patch in, until the other steps on the cell of the clasp; the clasp opens when the patch is drawn out. Third, guard: [tool, tool] two tools give their patch back only while the mate who guards stands by them.
+// Second showing, grip: [tool, cell]: this tool keeps the one who put the patch in, who neither walks nor draws it out, until the other steps on the cell of the clasp; the clasp opens when the patch is drawn out. Third, guard: [tool, tool] two tools give their patch back only while the mate who guards stands by them.
 // s = [cell, cell, where each patch is (0, 1 a hand; 2 + tool)…, works done as bits, clasp, guard]. m = [who, cell], ['use', who] in or out, ['give', patch] or ['by', which]. Won when the works are done, the patches are back in their hands and both are home.
 const T = st => st.has.length;
 export const fresh = st => [...st.at, ...st.has, 0, 0, 0];
@@ -15,7 +15,7 @@ export const kept = (st, s, i) => !!st.grip && s[i] === st.tools[st.grip[0]][0] 
 export const tool = (st, s, i) => st.tools.findIndex(t => t[0] === s[i]);
 export const why = (st, s, [a, b]) => {
   const g = s[4 + T(st)]; if (a === 'by') return !st.guard || b === g ? 'same' : null; if (a === 'give') { const i = s[2 + b]; return i > 1 ? 'away' : !st.give.some(([x, y]) => s[0] === x && s[1] === y || s[0] === y && s[1] === x) ? 'point' : inHand(st, s, 1 - i) >= 0 ? 'hands' : null; }
-  if (a === 'use') { const t = tool(st, s, b), k = inHand(st, s, b); if (t < 0) return 'notool'; if (inTool(st, s, t) >= 0) return k >= 0 ? 'hands' : st.guard && st.guard.includes(t) && st.guard[g] !== t ? 'guard' : s[0] === st.tools[t][2] || s[1] === st.tools[t][2] ? 'inside' : null; return k < 0 ? 'nopatch' : k !== st.tools[t][1] ? 'other' : null; }
+  if (a === 'use') { const t = tool(st, s, b), k = inHand(st, s, b); if (t < 0) return 'notool'; if (inTool(st, s, t) >= 0) return k >= 0 ? 'hands' : kept(st, s, b) ? 'kept' : st.guard && st.guard.includes(t) && st.guard[g] !== t ? 'guard' : s[0] === st.tools[t][2] || s[1] === st.tools[t][2] ? 'inside' : null; return k < 0 ? 'nopatch' : k !== st.tools[t][1] ? 'other' : null; }
   const d = far(st, s[a], b); return !d ? 'same' : d > 1 ? 'far' : st.walls.includes(b) ? 'wall' : s[1 - a] === b ? 'busy' : kept(st, s, a) ? 'kept' : shut(st, s, b) >= 0 ? 'gate' : null;
 };
 export const apply = (st, s, [a, b]) => {
