@@ -14,13 +14,14 @@ export function scan(R, st, cap = 20000) {
 }
 /** the fewest moves, keep(a, b) says which may be used; 0 when there is no way, -1 when there is too much to look at */
 export const least = (R, st, keep, cap = 60000) => { const s0 = R.fresh(st), D = new Map([[R.key(s0), 0]]), q = [s0]; for (const a of q) { const d = D.get(R.key(a)); if (R.won(st, a)) return d; if (q.length > cap) return -1; for (const { s } of R.moves(st, a)) { if (keep && !keep(a, s)) continue; const k = R.key(s); if (!D.has(k)) { D.set(k, d + 1); q.push(s); } } } return 0; };
-export const straight = (R, st) => least(R, st, (a, b) => R.near(st, b) <= R.near(st, a)) !== 0;
+/** the fewest moves without ever going back; 0 when that does not win, as it has to be */
+export const straight = (R, st) => least(R, st, (a, b) => R.near(st, b) <= R.near(st, a));
 /** how much there is to choose from on the way: the share of steps that offer fewer than three moves */
 export const tight = (R, st, sol) => { let s = R.fresh(st), n = 0; for (const m of sol) { if (R.moves(st, s).length < 3) n++; s = R.apply(st, s, m); } return n / sol.length; };
 export const fit = (R, st, r, show) => r.full && r.par >= LOW[show] && r.par <= HIGH[show] && r.n >= 400 && !r.lost && !straight(R, st) && (show < 2 || least(R, R.plain(st)) !== r.par) && tight(R, st, r.sol) <= .4;
 export async function make({ R, first, mut, ok, less = () => [], look = () => 0, cap = 12000, turns = 700, spares = 1 }) {
   const [seed = 1, secs = 20, show = 1] = process.argv.slice(2).map(Number), d = dice(seed * 31 + show), aim = LOW[show] + 2 + seed % (HIGH[show] - LOW[show] - 2), idle = (st, par) => less(st).filter(n => ok(n) && least(R, n) === par).length;
-  const val = st => { const r = scan(R, st, cap); if (!r.full) return -9; if (!r.par) return -5 + Math.min(r.n, 400) / 400; let v = Math.min(r.par, aim) - 1.5 * Math.max(0, r.par - aim) + Math.min(r.n, 480) / 60 - 8 * r.lost / r.n + look(st, r); if (r.par > 3) { if (straight(R, st)) v -= 4; if (show > 1 && least(R, R.plain(st)) === r.par) v -= 4; v -= 3 * tight(R, st, r.sol); if (r.par >= aim - 1 && r.n >= 400) v -= .6 * Math.max(0, idle(st, r.par) - spares); } return v; };
+  const val = st => { const r = scan(R, st, cap); if (!r.full) return -9; if (!r.par) return -5 + Math.min(r.n, 400) / 400; let v = Math.min(r.par, aim) - 1.5 * Math.max(0, r.par - aim) + Math.min(r.n, 480) / 60 - 8 * r.lost / r.n + look(st, r); if (r.lost) v -= 2; if (r.par <= 3) v -= 11; else { const q = straight(R, st); if (q) v -= 11 - Math.min(6, (q - r.par) * .8); if (show > 1 && least(R, R.plain(st)) === r.par) v -= 4; v -= 3 * tight(R, st, r.sol); if (r.par >= aim - 1 && r.n >= 400) v -= .6 * Math.max(0, idle(st, r.par) - spares); } return v; };
   const step = s => { for (let t = 0; t < 80; t++) { const n = cp(s); for (let k = 1 + d.i(3); k--;) mut(n, d, show); if (ok(n)) return n; } return s; }, end = Date.now() + secs * 1000;
   while (Date.now() < end) {
     let s; do s = first(d, show); while (!ok(s)); let v = val(s), T = 1.5, best = s, bv = v;
