@@ -1,12 +1,13 @@
 // Without a screen: node check.mjs [kind ...]. For every kind and every board:
 //   the rules in parts/<kind> answer as those they were taken from, at every state reached; and every move of the written answer is made by a finger, from the points way() gives, all of them inside the glass
+//   the kinds of k96 are checked in the same way; an older kind whose rules grew there must still answer its old boards as before
 //   a wild finger, 3000 touches a board, never breaks it, and never makes a move the rules refuse
-import KINDS from './kinds.js'; import { readFileSync } from 'node:fs';
+import KINDS, { K96 } from './kinds.js'; import { readFileSync, existsSync } from 'node:fs';
 const quiet = new Proxy({}, { get: () => () => {} }); globalThis.self = globalThis; self.door = { settings: {}, url: u => u, on() {} }; globalThis.document = { documentElement: { style: { setProperty() {} } } };
 const APP = '../../../app/beta/curse/parts/', want = process.argv.slice(2), text = u => readFileSync(new URL(u, import.meta.url), 'utf8'); let bad = 0; const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-for (const [kind, from] of KINDS) {
-  if (want.length && !want.includes(kind)) continue; const R0 = await import(`../${from}/${kind}/rules.js`), R = await import(`${APP}${kind}/rules.js`), D = (await import(`${APP}${kind}/look-modern.js`)).default, T = (await import(`${APP}${kind}/text.js`)).default, B = (await import(`../${from}/${kind}/boards.js`)).default, miss = new Set(), ok = (v, t) => { if (!v) miss.add(t); }; let touches = 0;
-  ok(text(`${APP}${kind}/rules.js`) === text(`../${from}/${kind}/rules.js`), 'القواعد ليست النسخة نفسها'); for (const k of ['name', 'unit', 'won', 'help']) ok(T[k], `text.js: ${k}`);
+for (const [kind, from] of [...KINDS, ...K96.map(k => [k, 'k96'])]) {
+  if (want.length && !want.includes(kind)) continue; const k96 = existsSync(new URL(`../k96/${kind}/rules.js`, import.meta.url)) ? 'k96' : from; const R0 = await import(`../${from}/${kind}/rules.js`), R = await import(`${APP}${kind}/rules.js`), D = (await import(`${APP}${kind}/look-modern.js`)).default, T = (await import(`${APP}${kind}/text.js`)).default, B = (await import(`../${from}/${kind}/boards.js`)).default, miss = new Set(), ok = (v, t) => { if (!v) miss.add(t); }; let touches = 0;
+  ok(text(`${APP}${kind}/rules.js`) === text(`../${k96}/${kind}/rules.js`), 'القواعد ليست النسخة نفسها'); for (const k of ['name', 'unit', 'won', 'help']) ok(T[k], `text.js: ${k}`);
   B.forEach((st, n) => {
     const face = JSON.stringify(st); let a = R0.fresh(st), b = R.fresh(st); for (const m of st.sol) { ok(same(R0.moves(st, a), R.moves(st, b)), `${n}: الحركات تختلف`); a = R0.apply(st, a, m); b = R.apply(st, b, m); ok(same(a, b) && R0.won(st, a) === R.won(st, b), `${n}: النتيجة تختلف`); } ok(R.won(st, b), `${n}: الحل لا يفوز`);
     const api = { snd: quiet, say(t) { ok(t && typeof t === 'string', `${n}: سبب بلا كلام`); }, wake() {}, bump() {}, puff() {}, calm: { matches: false }, rnd: Math.random, st, s: R.fresh(st), night: false, over: false, busy: false, count: 0, commit(s) { ok(R.moves(st, api.s).some(x => R.key(x.s) === R.key(s)), `${n}: حركة لا تقبلها القواعد`); api.s = s; api.count++; if (R.won(st, s)) api.over = true; }, finish() { api.over = true; } };
