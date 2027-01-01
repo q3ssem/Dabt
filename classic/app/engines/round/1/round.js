@@ -13,7 +13,7 @@ document.body.insertAdjacentHTML('afterbegin', `<div id="home" hidden></div>
 const ICON = { undo: 'M39 20 17 41l22 22 M19 41h34c16 0 25 10 25 22 0 10-8 18-22 18', reset: 'M72 27A30 30 0 1 0 78 59 M77 13v23H54', hint: 'M34 69v-5c0-7-13-12-13-29a27 27 0 0 1 54 0c0 17-13 22-13 29v5 M34 70h28 M38 79h20 M44 87h8', sound: 'M13 38h16l21-16v52L29 58H13z M63 35q14 13 0 26 M73 24q25 24 0 48', mute: 'M13 38h16l21-16v52L29 58H13z M64 37l19 22 M83 37 64 59', back: 'M35 19l30 29-30 29', look: 'M48 15C28 15 14 29 14 48s14 33 34 33c8 0 9-6 6-11s0-11 8-11h9c8 0 13-6 13-14 0-17-16-30-36-30z M32 44h.2 M46 33h.2 M62 38h.2' };
 const NAME = { undo: 'تراجع', reset: 'من جديد', hint: 'تلميح', sound: 'الصوت', look: 'غيّر الرسم' };
 const svg = (n, s = 38) => `<svg width="${s}" height="${s}" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[n]}" stroke="#3a2418" stroke-width="13"/><path d="${ICON[n]}" stroke="#f9edce" stroke-width="7"/></svg>`;
-let C, G, X, D, R = null, W = null, L = null, look = '', LOOKS = {}, ix = 0, sayT = 0, run = null, dust = bits(), turn = 0, t0 = 0, busyLook = 0;
+let C, G, X, D, R = null, W = null, L = null, look = '', LOOKS = {}, ix = 0, sayT = 0, run = null, dust = bits(), turn = 0, t0 = 0;
 const later = (ms, f) => { const t = turn; setTimeout(() => t === turn && f(), ms); };
 /** the words of the shown look first, then the game's own */
 const word = (k, ...a) => { const v = X.looks?.[look]?.[k] ?? X[k]; return typeof v === 'function' ? v(...a) : v; };
@@ -94,7 +94,7 @@ function tools() { const T = [...(G.tools || (stages() ? ['undo', 'reset', 'hint
 
 /** begin: rules, words and sounds as they are, looks as { id: module } */
 export async function start({ rules, text, sound = {}, looks }) {
-  const { save, look: want, card = {}, open, replay } = await door.init, S = door.settings, safe = S.safe || [0, 0]; root.style.setProperty('--sat', `max(env(safe-area-inset-top),${safe[0]}px)`); root.style.setProperty('--sab', `max(env(safe-area-inset-bottom),${safe[1]}px)`);
+  const { save, look: want, card = {}, open } = await door.init, S = door.settings, safe = S.safe || [0, 0]; root.style.setProperty('--sat', `max(env(safe-area-inset-top),${safe[0]}px)`); root.style.setProperty('--sab', `max(env(safe-area-inset-bottom),${safe[1]}px)`);
   G = rules; X = { ...text, sound }; D = save || {}; scene.id = card.id || G.id; scene.world = card.world || 'port'; X.name ??= card.name; X.brief ??= card.brief; X.lookNames = card.looks;
   const ids = card.has?.length ? card.has : Object.keys(looks); for (const id of ids) try { LOOKS[id] = await looks[id](); } catch (e) { if (ids.length === 1) throw e; } if (!Object.keys(LOOKS).length) throw Error('لا يوجد رسم لهذه اللعبة');
   look = LOOKS[want || D.look] ? want || D.look : Object.keys(LOOKS)[0]; root.dataset.look = look; pickTheme(); C = stage($('cv')); $('bk').innerHTML = svg('back', 26); $('bk').onclick = () => { snd.tap(); front(); }; $('hp').onclick = help;

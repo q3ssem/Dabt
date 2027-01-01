@@ -19,7 +19,7 @@ export const CROSS = {
   t1: [['cat', 296, 336, .3], ['dove', 336, 300, 32, 46]], t2: [['cat', 302, 90, .2], ['dove', 100, 300, 34, 46]],
 };
 for (const k in FOLK) CROSS[k].folk = FOLK[k];
-const SIZE = { cat: [10, 12], awning: [46, 54], boat: [30.8, 35], dove: [15.5, 18.5], folk: [32, 38] }, INK = '20,12,8', Q = Math.PI / 2, ROUND = 19, FLY = 3.6, TAU = Math.PI * 2; // a dove has its wings as wide as a quarter of a car
+const SIZE = { cat: [10, 12], awning: [46, 54], boat: [30.8, 35], dove: [15.5, 18.5], folk: [32, 38] }, INK = '20,12,8', Q = Math.PI / 2, ROUND = 19, FLY = 3.6; // a dove has its wings as wide as a quarter of a car
 const set = (g, n, x, y, w, r, far, night, a = .36) => { const i = art[n], h = w * i.height / i.width, put = (p, X, Y, al) => { g.save(); g.globalAlpha *= al; g.translate(X, Y); g.rotate(r); g.drawImage(p, -w / 2, -h / 2, w, h); g.restore(); }; put(tint(n, 1, INK), x + far * .6, y + far, a); put(night ? tint(n, .3, '16,20,66') : i, x, y, 1); };
 /** one after another, slowly. now: milliseconds; still: nothing moves; big: the measure of the taxi; from, to: what is in sight */
 const seen = (list, from, to) => list.filter(q => { const m = q[0] === 'dove' ? q[4] + 12 : 26; return q[2] + m > from && q[2] - m < to; }).slice(0, 3);

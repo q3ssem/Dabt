@@ -1,7 +1,7 @@
 // The postal stamp: a letter lies under a brass stamp. Once the hand has begun, the wax may crack, and then the stamp must not fall.
 // Gebti's R72: an old post office, six letters, the wax whole and parted, and the stamp on its arm. It reads the rules and changes nothing in them.
 import { clamp, ease, mix } from '../../engines/math/1.js';
-import { pic, put, text, place, line, disc, shade, tick, arrow, INK } from '../../engines/paint/1/play.js';
+import { pic, put, text, place, disc, shade, tick, arrow, INK } from '../../engines/paint/1/play.js';
 import { art, board, button, ground } from '../../engines/hand/1.js';
 import { props, piece } from '../../engines/props/1.js';
 import { KNOB, TRAVEL } from './rules.js';

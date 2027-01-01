@@ -2,7 +2,7 @@
 import * as R from './rules.js'; import MAP from './pieces.js'; import { loader } from '../../engines/lab/4/art.js'; import { art, pic, tint } from '../../engines/ink/2.js'; import { stamp } from './rush-marks.js'; import * as lamps from './signals.js'; import * as life from '../../engines/life/1.js'; import * as ink from '../../engines/ink/1.js'; import { halo } from '../../engines/ink/3.js'; import { street as sounds_ } from '../../engines/street/1.js';
 // the kind of car that lives down each street
 const KIND = { 1: [0, 1, 2, 3], 2: [0, 1, 2, 3, 1, 2] }, ENGINE = ['taxi', 'old', 'diesel', 'heavy', 'heavy']; // and the engine it was given
-const V = { N: [0, -1], S: [0, 1], W: [-1, 0], E: [1, 0] }, X = 214.8, U = 430 / 1860, P0 = 50, KU = 430 / 1330;
+const V = { N: [0, -1], S: [0, 1], W: [-1, 0], E: [1, 0] }, X = 214.8, U = 430 / 1860, P0 = 50;
 // people keep to the right: seen from the crossing, the lane that leaves is on the right hand, the one that comes on the left
 const street = (way, y, board, first, gap, H = 26) => { const [dx, dy] = V[way], rx = -dy * H, ry = dx * H; return { way, y, board, dx, dy, in: [X - rx, y - ry], out: [X + rx, y + ry], first, gap, at(i) { const k = first + i * gap; return [X - rx + dx * k, y - ry + dy * k]; } }; };
 // The six places of R62 share one crossing, seen from straight above: the street down from 741 to 1117 of 1860 pixels, the street across from 1195 to 1525 of 2796. Cars wait behind the stop line, twelve units from the kerb.
@@ -122,7 +122,7 @@ function make(api) {
     },
     async play(i) { go(i); await new Promise(r => setTimeout(r, 640)); }, async finale() { while (trips.length) await new Promise(r => setTimeout(r, 30)); }, glow(m) { if (m.back) return api.say(api.word('back'), 3600); glow = m; api.say(api.word('this'), 3200); },
     draw(g, now) {
-      const S = st(), s = api.s, q = p(), nt = api.night, night = nt ? .15 : 0, beat = .55 + .45 * Math.sin(now / 200), all = [], K = KIND[S.map], dir = b => [q[b].dx, q[b].dy];
+      const S = st(), s = api.s, q = p(), nt = api.night, night = nt ? .15 : 0, beat = .55 + .45 * Math.sin(now / 200), all = [], dir = b => [q[b].dx, q[b].dy];
       g.save(); g.beginPath(); g.rect(-400, P0, 1230, 1290); g.clip();
       g.save(); g.translate(0, P0); life.draw(g, life.CROSS[here], now, { night: nt, still: api.calm.matches }); if (ram()) lanterns(g, here, now, nt, api.calm.matches); g.restore(); life.officer(g, api.over ? 'salute' : flash > 0 ? 'raise' : 'stand', ...PLAN[S.map].officer, 24, nt);
       // the green ways of this signal; a new car is shown its way, red where it would cut one of them

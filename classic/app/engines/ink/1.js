@@ -333,26 +333,6 @@ export function ground(g, b, c, { seed = 1, n = 26, a = 0.2, tooth = 0.22, size 
   blots(g, b.x, b.y, b.w, b.h, c, { n, a, seed, size });
   grain(g, b.x, b.y, b.w, b.h, tooth);
 }
-/** short pen strokes of grass, straw or sand */
-export function tufts(g, x, y, w, h, n, { c = '#7a5a30', seed = 1, l = 6, a = 0.5 } = {}) {
-  const r = rng(seed + 11);
-  g.save();
-  g.strokeStyle = fade(c, a);
-  g.lineCap = 'round';
-  for (let i = 0; i < n; i++) {
-    const X = x + r() * w,
-      Y = y + r() * h,
-      q = l * (0.5 + r() * 0.7);
-    g.lineWidth = 0.8 + r() * 0.7;
-    for (const d of [-0.45, 0, 0.4]) {
-      g.beginPath();
-      g.moveTo(X, Y);
-      g.quadraticCurveTo(X + d * q * 0.4, Y - q * 0.6, X + d * q, Y - q);
-      g.stroke();
-    }
-  }
-  g.restore();
-}
 /* ---------- things of the town ---------- */
 /** a palm from the side; its foot on (x, y) */
 export function palm(g, x, y, h, seed = 1) {

@@ -149,7 +149,7 @@ export function schedule(st, seed) {
   for (let i = 0; i < (st.flow || 0); i++) { const a = pick((st.streets || [1, 1, 1, 1]).map((w, a) => Math.max(0, w / sum * (i + 1.6) - from[a]) ** 2 * (a === was ? .35 : 1))); from[a]++; was = a; L.push(one(a, t)); t += st.gap * (.6 + .8 * r()); }
   for (const [at, a, n, gap] of st.waves || []) for (let i = 0; i < n; i++) L.push(one(a, at + i * gap));
   // long buses: every so many-th car, never where it would find no room at the start
-  if (st.long) { let k = 0; L.forEach((c, i) => { if (c.t > 0 && (i + 2) % st.long === 0) { c.long = true; c.k = 2; k++; } }); }
+  if (st.long) L.forEach((c, i) => { if (c.t > 0 && (i + 2) % st.long === 0) { c.long = true; c.k = 2; } });
   for (const [at, a] of st.amb || []) L.push({ ...one(a, at), k: 4, amb: true });
   for (const at of st.bells || []) for (let i = 0; i < (st.toll || 3) * 4; i++) L.push(one([0, 1, 3, 2][i % 4], at + .2 + (i >> 2) * .9 + (i % 4) * .12));
   L.sort((p, q) => p.t - q.t);

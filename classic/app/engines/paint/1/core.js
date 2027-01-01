@@ -1,7 +1,6 @@
 // paint/1: the base of the painted games. One canvas of 430 by 932, day and night, small bits that fly. Its choices come through the door.
 import { snd } from '../../sound/1.js';
 export { snd }; export { clamp, mix, ease, out } from '../../math/1.js';
-import { clamp } from '../../math/1.js';
 const door = self.door;
 export const VW = 430, VH = 932;
 export const $ = id => document.getElementById(id), root = document.documentElement;
