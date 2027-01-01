@@ -6,14 +6,14 @@ def sheet(cells,cols,w,h,out,q=84):
 def clean(im):  # nothing fainter than a breath, which would show as dust
     a=np.array(im.convert('RGBA'));a[a[...,3]<14]=0;return Image.fromarray(a)
 grid=lambda im,c,r:[im.crop((x*im.width//c,y*im.height//r,(x+1)*im.width//c,(y+1)*im.height//r)) for y in range(r) for x in range(c)]
-sheet([c for k in(1,2,3,4) for c in grid(clean(op(f'PEOPLE_{k}')),4,4)],8,128,128,'engines/life/1/folk.webp')
+sheet([c for k in(1,2,3,4) for c in grid(clean(op(f'PEOPLE_{k}')),4,4)[::4]],4,128,128,'engines/life/1/folk.webp')
 sheet(grid(clean(op('BIRDS')),4,4),4,104,104,'engines/life/1/birds.webp',88)
 cars=[]
 for c in grid(clean(op('CARS')),4,3):b=c.getchannel('A').point(lambda v:255 if v>60 else 0).getbbox();cars.append(c.crop(b))
 sheet(cars,4,92,181,'games/cross/art/cars.webp',86)
 ic=grid(clean(op('ICONS')),6,5);sheet(ic[:12]+ic[18:24]+ic[24:27],7,96,96,'games/cross/art/icons.webp');sheet(ic[12:18],6,96,96,'games/taxi/art/icons.webp')
 k=grid(clean(op('KEYS')),4,3);size=Image.open(R/'engines/keys/1/bird.webp').size
-for n,i in(('pause',0),('music',2),('nomusic',3),('map',5)):c=k[i];c=c.crop(c.getchannel('A').getbbox());c.resize(size,Image.LANCZOS).save(R/f'engines/keys/1/{n}.webp',quality=86,method=6)
+for n,i in(('pause',0),('map',5)):c=k[i];c=c.crop(c.getchannel('A').getbbox());c.resize(size,Image.LANCZOS).save(R/f'engines/keys/1/{n}.webp',quality=86,method=6)
 # the boards: the street by night is brought to the grey of the other places, so that the cars stand out alike
 X,Y=np.meshgrid(np.arange(1860),np.arange(2796));road=np.maximum(np.clip(np.minimum(X-741,1117-X)/5,0,1),np.clip(np.minimum(Y-1197,1525-Y)/5,0,1))[...,None]
 for n in range(1,6):

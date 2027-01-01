@@ -3,7 +3,7 @@
 import MAP from './1/extra.js'; import { WHO, FOLK, TOWNS } from './1/folk.js'; import { art, tint } from '../ink/2.js'; import { gone } from '../lab/4/art.js';
 let wait = null; gone.add(() => { wait = null; });
 const cells = (file, name, cols, n, s) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { for (let k = 0; k < n; k++) { const c = document.createElement('canvas'); c.width = c.height = s; c.getContext('2d').drawImage(i, k % cols * s, Math.floor(k / cols) * s, s, s, 0, 0, s, s); art[name + k] = c; } ok(); }; i.onerror = () => no(Error(file)); i.src = new URL(`./1/${file}.webp`, import.meta.url).href; });
-export const load = () => wait ||= Promise.all([cells('folk', 'folk', 8, 64, 128), cells('birds', 'bird', 4, 16, 104), extra()]).catch(e => { wait = null; throw e; });
+export const load = () => wait ||= Promise.all([cells('folk', 'folk', 4, 16, 128), cells('birds', 'bird', 4, 16, 104), extra()]).catch(e => { wait = null; throw e; });
 const extra = () => new Promise((ok, no) => { const i = new Image(); i.onload = () => { for (const [n, [x, y, w, h]] of Object.entries(MAP)) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(i, x, y, w, h, 0, 0, w, h); art[n] = c; } ok(); }; i.onerror = () => no(Error('extra')); i.src = new URL('./1/extra.webp', import.meta.url).href; });
 // kind, x, y, and for a dove the half width and half height of its round; for the others how they are turned. In units of the picture, 430 wide
 export const CROSS = {
@@ -34,16 +34,10 @@ const seen = (list, from, to) => list.filter(q => { const m = q[0] === 'dove' ? 
 const flight = (q, t) => { const s = (t + q[1] * .13 + q[2] * .07) % ROUND; return s < FLY ? s / FLY : -1; }, trip = (q, t) => Math.floor((t + q[1] * .13 + q[2] * .07) / ROUND);
 /** the eight pictures of a dove: 0 sits, 1 ducks, 2 wings up, 3 and 5 spread, 4 down, 6 glides, 7 comes down. It ducks, beats hard at the start, glides, beats again and sets its feet on the roof */
 const wing = f => (f < .03 ? 1 : f < .46 || (f > .8 && f < .93) ? [2, 3, 4, 5][Math.floor(f * FLY / .06) % 4] : f >= .93 ? 7 : 6);
-/** somebody who walks: where, which way, and the step. At each end they stand a little */
-const stroll = (q, t) => { const [, x0, y0, x1, y1] = q, L = Math.hypot(x1 - x0, y1 - y0), go = L / 9, s = (t + x0 * .37) % (2 * go + 5), back = s > go + 2.5, u = back ? Math.min(1, (s - go - 2.5) / go) : Math.min(1, s / go), e = back ? 1 - u : u, on = u < 1; return { x: x0 + (x1 - x0) * e, y: y0 + (y1 - y0) * e, r: Math.atan2(y1 - y0, x1 - x0) + Q + (back ? Math.PI : 0), k: on ? Math.floor(t * 3.4) % 2 : 0, on }; };
-const folk = (list, from, to) => (list.folk || []).filter(q => Math.min(q[2], q[4] ?? 1e9) - 24 < to && Math.max(q[2], q[4] ?? -1e9) + 24 > from);
-function people(g, list, t, still, big, night, from, to) {
-  const w = SIZE.folk[big]; for (const q of folk(list, from, to)) { const row = WHO[q[0]] * 4; if (q.length < 5) { const k = still ? 0 : Math.floor(t / (q[0] === 'elder' ? .9 : q[0] === 'kids' ? .5 : .34) + q[1]) % 4; set(g, 'folk' + (row + k), q[1], q[2], w, q[3], 1.8, night, .34); continue; }
-    // the man sets the same foot before in all his pictures, so his other step is the picture turned over
-    const s = still ? { x: q[1], y: q[2], r: Math.atan2(q[4] - q[2], q[3] - q[1]) + Q, k: 0 } : stroll(q, t), n = 'folk' + (row + (q[0] === 'man' ? 0 : s.on ? s.k : q[0] === 'porter' ? 3 : 0)); if (q[0] === 'man' && s.k) { g.save(); g.translate(s.x, s.y); g.rotate(s.r); g.scale(-1, 1); set(g, n, 0, 0, w, 0, 1.8, night, .34); g.restore(); } else set(g, n, s.x, s.y, w, s.r, 1.8, night, .34); }
-}
+const folk = (list, from, to) => (list.folk || []).filter(q => q[2] - 24 < to && q[2] + 24 > from);
+const people = (g, list, big, night, from, to) => { for (const [who, x, y, r] of folk(list, from, to)) set(g, 'folk' + WHO[who], x, y, SIZE.folk[big], r, 1.8, night, .34); };
 export function draw(g, list, now, { night, still, big = 0, from = -1e9, to = 1e9 }) {
-  if (!art.cat0) return; const t = still ? 0 : now / 1000; people(g, list, t, still, big, night, from, to);
+  if (!art.cat0) return; const t = still ? 0 : now / 1000; people(g, list, big, night, from, to);
   for (const q of seen(list, from, to)) { const [k, x, y, a, b] = q, w = SIZE[k][big];
     if (k === 'cat') set(g, 'cat' + Math.floor(t / .6) % 4, x, y, w, a, 1.2, night); else if (k === 'awning') set(g, 'awning' + Math.floor(t / .45) % 4, x, y, w, a, 4, night, .3);
     else if (k === 'boat') set(g, 'boat' + b, x + Math.sin(t * .6) * .9, y + Math.sin(t * .8 + 1) * 1.1, w, a + Math.sin(t * .7) * .045, 1.6, night, .3);
@@ -61,7 +55,7 @@ export function flock(g, now, v, { night, still, big = 0, sea = false }) {
 /** milliseconds until the flock comes, 0 while it is there */
 export const sky_ = (now, { night, still }) => { if (night || still) return Infinity; const [n, t] = when(now); return n < 0 ? -t * 1000 : t <= PASS ? 0 : (EVERY - t) * 1000; };
 /** how long the eye can wait for the next picture, in milliseconds: 0 while a dove is on its way, and nothing (Infinity) where all is still */
-export function rest(list, now, { night, still, from = -1e9, to = 1e9 }) { if (still || !art.cat0) return Infinity; let m = Infinity; for (const q of folk(list, from, to)) m = Math.min(m, q.length > 4 ? 90 : 170); for (const q of seen(list, from, to)) m = Math.min(m, q[0] === 'boat' ? 110 : q[0] === 'dove' ? (night ? Infinity : flight(q, now / 1000) >= 0 ? 0 : 400) : 220); return m; }
+export function rest(list, now, { night, still, from = -1e9, to = 1e9 }) { if (still || !art.cat0) return Infinity; let m = Infinity; for (const q of seen(list, from, to)) m = Math.min(m, q[0] === 'boat' ? 110 : q[0] === 'dove' ? (night ? Infinity : flight(q, now / 1000) >= 0 ? 0 : 400) : 220); return m; }
 /** wakes a page that draws only when something changes */
 export function pulse(wake) { let h = 0; return ms => { if (ms === 0) return true; if (!h && ms < 1e9 && !document.hidden) h = setTimeout(() => { h = 0; wake(); }, ms); return false; }; }
 /** the officer on his corner, turned to the crossing. pose: stand, raise, salute. w: as wide as his picture */

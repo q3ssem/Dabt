@@ -37,7 +37,7 @@
     "of": 100
   },
   "first": "/parts/p1/",
-  "later": ["parts/", "sfx/ramadan", "art/ramadan"],
+  "later": ["parts/", "art/ramadan"],
   "limit": {
     "kb": 18000,
     "part": 1600,
