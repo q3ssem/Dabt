@@ -120,10 +120,9 @@ function clock(g, x, y, left, now, calm) { const s = calm ? 1 : 1 + .06 * Math.m
 const heart = (g, x, y, s) => { g.beginPath(); g.moveTo(x, y + s * .82); g.bezierCurveTo(x - s * 1.5, y - s * .15, x - s * .8, y - s * 1.1, x, y - s * .38); g.bezierCurveTo(x + s * .8, y - s * 1.1, x + s * 1.5, y - s * .15, x, y + s * .82); g.closePath(); };
 /** the strip under the header, in points of the glass: how much is left, the points, the hearts, and the key to pause */
 export function board(g, W, y, H, R, F, T) {
-  const m = y + H / 2, x1 = Math.min(W, 560) / 2 + W / 2 - 9, x0 = W / 2 - Math.min(W, 560) / 2 + 52, bw = Math.min(186, (x1 - x0) * .52), long = !!R.st.endless, left = long ? 0 : Math.max(0, R.total - R.gone), f = F.bar;
+  const m = y + H / 2, x1 = W - 62, x0 = Math.max(6, W - 560), bw = Math.min(186, (x1 - x0) * .52), long = !!R.st.endless, left = long ? 0 : Math.max(0, R.total - R.gone), f = F.bar;
   g.beginPath(); g.roundRect(x1 - bw, m - 13, bw, 26, 13); g.fillStyle = '#1a100a'; g.fill(); if (f > 0) { g.save(); g.clip(); g.fillStyle = '#2f8f86'; g.fillRect(x1 - bw * f, m - 13, bw * f, 26); g.restore(); } g.beginPath(); g.roundRect(x1 - bw, m - 13, bw, 26, 13); g.lineWidth = 1.8; g.strokeStyle = '#ffe9b8'; g.stroke(); ink.text(g, long ? T.gone(R.passed, F.top) : T.left(left), x1 - bw / 2, m, 15, '#fff6e0');
   for (let i = 0; i < 3; i++) { const x = x0 + 14 + i * 25, on = i < R.lives, z = 10.4 * (i === R.lives ? 1 + F.hurt * .7 : 1); heart(g, x, m, z); g.fillStyle = on ? '#e8452f' : '#00000055'; g.fill(); g.lineWidth = 2; g.strokeStyle = on ? '#ffe9b8' : '#a89478'; g.stroke(); if (!on) { g.beginPath(); g.moveTo(x - 5, m - 5); g.lineTo(x + 5, m + 5); g.lineWidth = 2.4; g.stroke(); } }
   const a = x0 + 80, b = x1 - bw; if (b - a > 40) ink.text(g, String(Math.round(F.points)), (a + b) / 2, m, Math.min(19, 17 + F.beat * 4), '#ffd873');
-  g.beginPath(); g.arc(x0 - 26, m, 16, 0, 7); g.fillStyle = '#fff1d2'; g.fill(); g.fillStyle = '#3a281e'; g.fillRect(x0 - 32, m - 7, 4.4, 14); g.fillRect(x0 - 24.4, m - 7, 4.4, 14);
 }
 export const words = (g, t, x, y, z) => ink.text(g, t, x, y, z, '#fff6e0');

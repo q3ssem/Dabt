@@ -17,7 +17,7 @@ function road(st, a, b) {
   if (B.y !== A.y) { const l = B.y > A.y ? X - H : X + H; if (lane === null) to(l, y); else if (lane !== l) { to(lane, A.y); to(l, A.y); } lane = l; } // the other crossing: through the passage, down on one side and up on the other
   if (B.dy === 0) { if (lane !== null) to(lane, B.out[1]); else if (y !== B.out[1]) { to(X, y); to(X, B.out[1]); } }
   else if (lane === null) to(B.out[0], y); else if (lane !== B.out[0]) { to(lane, B.y); to(B.out[0], B.y); }
-  to(B.out[0] + B.dx * LONG, B.out[1] + B.dy * LONG); const w = smooth(L), e = w.o.findIndex(([x, y]) => x < -40 || x > 470 || y < -10 || y > P0 + 690); if (e > 0) w.len = w.D[e];
+  to(B.out[0] + B.dx * LONG, B.out[1] + B.dy * LONG); const w = smooth(L), e = w.o.findIndex(([x, y]) => x < -40 || x > 470 || y < -10 || y > P0 + 860); if (e > 0) w.len = w.D[e];
   // from where on it is clear of the crossings
   const far = w.o.findIndex((q, i) => i > 3 && ((q[0] - X) * B.dx + (q[1] - B.y) * B.dy) > 88); w.clear = far > 0 ? w.D[far] : w.len; return w;
 }
@@ -36,19 +36,19 @@ function car(g, k, h, x, y, { night = 0, lift = 0, lamp = 0 } = {}) { const n = 
 const bends = (h, b) => { const d = Math.atan2(Math.sin(b - h), Math.cos(b - h)); return Math.abs(d) < .5 ? 0 : d > 0 ? 1 : -1; };
 /** the picture at its own shape, as wide as the screen. On a short glass, where it is narrower, its mirror at the sides sinks into the colour of the page */
 function place(g, b, nt, day, night) {
-  const i = art.place, c = nt ? night : day, H = 430 * 2796 / 1860; g.fillStyle = `rgb(${c})`; g.fillRect(b.x, b.y, b.w, b.h); g.save(); g.beginPath(); g.rect(b.x, P0, b.w, H); g.clip();
-  for (let u = Math.floor(b.x / 430); u * 430 < b.x + b.w; u++) { const X = u & 1; g.save(); g.translate((u + (X ? 1 : 0)) * 430, P0); g.scale(X ? -1 : 1, 1); g.drawImage(i, 0, 0, 430.3, H + .3); g.restore(); }
-  const fade = (x0, y0, x1, y1, x, y, w, h) => { if (w <= 0 || h <= 0) return; const q = g.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, `rgba(${c},.35)`); q.addColorStop(1, `rgba(${c},.97)`); g.fillStyle = q; g.fillRect(x, y, w, h); }, R = b.x + b.w; fade(0, 0, -50, 0, b.x, P0, -b.x, H); fade(430, 0, 480, 0, 430, P0, R - 430, H); g.restore();
-  g.fillStyle = nt ? 'rgba(255,214,140,.55)' : 'rgba(58,40,30,.75)'; g.fillRect(b.x, P0 - 1, b.w, 2); g.fillRect(b.x, P0 + H - 1, b.w, 2);
+  const i = art.place, c = nt ? night : day, H = 430 * 2796 / 1860; g.fillStyle = `rgb(${c})`; g.fillRect(b.x, b.y, b.w, b.h); g.save(); g.beginPath(); g.rect(b.x, P0, b.w, H * 2); g.clip();
+  for (let u = Math.floor(b.x / 430); u * 430 < b.x + b.w; u++) { const X = u & 1; g.save(); g.translate((u + (X ? 1 : 0)) * 430, P0); g.scale(X ? -1 : 1, 1); g.drawImage(i, 0, 0, 430.3, H + .3); g.translate(0, H * 2); g.scale(1, -1); g.drawImage(i, 0, 0, 430.3, H + .3); g.restore(); }
+  const fade = (x0, y0, x1, y1, x, y, w, h) => { if (w <= 0 || h <= 0) return; const q = g.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, `rgba(${c},.35)`); q.addColorStop(1, `rgba(${c},.97)`); g.fillStyle = q; g.fillRect(x, y, w, h); }, R = b.x + b.w; fade(0, 0, -50, 0, b.x, P0, -b.x, H * 2); fade(430, 0, 480, 0, 430, P0, R - 430, H * 2); g.restore();
+  g.fillStyle = nt ? 'rgba(255,214,140,.55)' : 'rgba(58,40,30,.75)'; g.fillRect(b.x, P0 - 1, b.w, 2);
 }
 /** what is painted on the road: where people cross, where cars stop, and the line between the two lanes */
 function roads(g, nt) {
   const put = (n, x, y, w, h, r = 0) => { g.save(); g.translate(x, y); g.rotate(r); g.drawImage(art[n], -w / 2, -h / 2, w, h); g.restore(); }; g.save(); g.globalAlpha = nt ? .5 : .88;
   for (const e of [-1, 1]) { put('zv', X, YC + e * (KY + 4.6), 88, 10.2); put('zh', X + e * (KX + 4.6), YC, 77, 10.2, Q); put('stop', X + e * 21.4, YC + e * (KY + 11), 41, 2.7); put('stop', X + e * (KX + 11), YC - e * 18.8, 36, 2.7, Q); }
-  g.globalAlpha *= .8; for (let d = 24; d < 400; d += 19) for (const e of [-1, 1]) { put('dash', X, YC + e * (KY + d), 11, 1.8, Q); put('dash', X + e * (KX + d), YC, 11, 1.8); } g.restore();
+  g.globalAlpha *= .8; for (let d = 24; d < 600; d += 19) for (const e of [-1, 1]) { put('dash', X, YC + e * (KY + d), 11, 1.8, Q); put('dash', X + e * (KX + d), YC, 11, 1.8); } g.restore();
 }
 function scene(g, b, api) {
-  const nt = api.night, p = PLAN[1]; place(g, b, nt, '196,138,92', '45,48,104'); g.save(); g.beginPath(); g.rect(b.x, P0, b.w, 430 * 2796 / 1860); g.clip(); roads(g, nt); for (const [x, y] of p.posts) paint(g, 'sig', x, y, SW, SH, 0, nt, { a: .28 }); g.restore();
+  const nt = api.night, p = PLAN[1]; place(g, b, nt, '196,138,92', '45,48,104'); g.save(); g.beginPath(); g.rect(b.x, P0, b.w, 1290); g.clip(); roads(g, nt); for (const [x, y] of p.posts) paint(g, 'sig', x, y, SW, SH, 0, nt, { a: .28 }); g.restore();
 }
 /** a glass is lit green when the first car of its street may go at no cost, red when it takes a signal, and none when the street is empty */
 const SW = 15, SH = SW * 320 / 190;
@@ -103,7 +103,7 @@ function make(api) {
     async play(i) { go(i); await new Promise(r => setTimeout(r, 640)); }, async finale() { while (trips.length) await new Promise(r => setTimeout(r, 30)); }, glow(m) { if (m.back) return api.say(api.word('back'), 3600); glow = m; api.say(api.word('this'), 3200); },
     draw(g, now) {
       const S = st(), s = api.s, q = p(), nt = api.night, night = nt ? .15 : 0, beat = .55 + .45 * Math.sin(now / 200), all = [], K = KIND[S.map], dir = b => [q[b].dx, q[b].dy];
-      g.save(); g.beginPath(); g.rect(-400, P0, 1230, 645); g.clip();
+      g.save(); g.beginPath(); g.rect(-400, P0, 1230, 1290); g.clip();
       g.save(); g.translate(0, P0); life.draw(g, life.CROSS[here], now, { night: nt, still: api.calm.matches }); g.restore(); life.officer(g, api.over ? 'salute' : flash > 0 ? 'raise' : 'stand', ...PLAN[1].officer, 29.4, nt);
       // the green ways of this signal; a new car is shown its way, red where it would cut one of them
       for (const [a, b] of s.g) trace(g, road(S, a, b)); const on = hold >= 0 ? hold : glow; if (on >= 0 && R.exit(S, s, on) >= 0) dots(g, road(S, on, R.exit(S, s, on)), 22, now, R.joins(S, s, on) ? '#c9f2b0' : '#ff8d6e'); for (const t of trips) dots(g, t.w, Math.max(0, t.d) + 18, now, '#fff3c4');
@@ -112,7 +112,7 @@ function make(api) {
       S.in.forEach((r, i) => { const Q = q[i], e = Math.min(1, step[i]), w = waits(i); for (let j = s.p[i]; j < r.length; j++) { const n = j - s.p[i] + w, z = e * e * (3 - 2 * e), [x, y] = Q.at(n + z), first = j === s.p[i]; all.push({ k: K[r[j]], b: r[j], v: view(-Q.dx, -Q.dy), x, y, gone: -z * Q.gap, up: first && on === i, bad: first && bad?.i === i, first }); } });
       all.sort((a, b) => a.y - b.y); if (nt) for (const c of all) car(g, c.k, c.v, c.x, c.y, { lamp: 1 }); for (const c of all) { const lift = c.up ? 3 + 2 * beat : 0; car(g, c.k, c.v, c.x, c.y, { night, lift }); const top = ROOF[c.k], to = Math.atan2(dir(c.b)[1], dir(c.b)[0]), t = c.gone > 0 && c.out ? null : bends(c.v, to); stamp(g, c.x - Math.cos(c.v) * top, c.y - lift - Math.sin(c.v) * top, t === null ? to : c.v, t || 0, c.first ? 'turn' : 'still', c.first ? 7.6 : 6.6); if (c.bad) halo(g, c.x, c.y, 50, 50, { c: '#e2482c', a: Math.min(1, bad.t * 2) }); }
       const may = S.in.map((_, i) => can(i));
-      if (L && L.k < 3 && !trips.length) { const [x, y] = q[L.want[L.k]].at(0); g.beginPath(); g.rect(-400, P0, 1230, 645); g.moveTo(x + 47, y); g.arc(x, y, 47, 0, 7, true); g.fillStyle = 'rgba(20,10,8,.42)'; g.fill('evenodd'); const i = L.want[L.k]; if (L.k === 2) cut(meet(S, s, i), 1); dots(g, road(S, i, R.exit(S, s, i)), 30, now, L.k < 2 ? '#c9f2b0' : '#ff8d6e'); if (L.k === 2) cross(meet(S, s, i), 1); }
+      if (L && L.k < 3 && !trips.length) { const [x, y] = q[L.want[L.k]].at(0); g.beginPath(); g.rect(-400, P0, 1230, 1290); g.moveTo(x + 47, y); g.arc(x, y, 47, 0, 7, true); g.fillStyle = 'rgba(20,10,8,.42)'; g.fill('evenodd'); const i = L.want[L.k]; if (L.k === 2) cut(meet(S, s, i), 1); dots(g, road(S, i, R.exit(S, s, i)), 30, now, L.k < 2 ? '#c9f2b0' : '#ff8d6e'); if (L.k === 2) cross(meet(S, s, i), 1); }
       g.restore(); posts(g, PLAN[1], nt, may);
       may.forEach((c, i) => { if (!c || (L && L.k < 3 && (i !== L.want[L.k] || trips.length))) return; const [x, y] = spot(i); badge(g, x, y, c, 14, c === 'go' && !api.over && !api.calm.matches && nudge ? (now / 1100) % 1 : 0); });
       if (show) cross(show, Math.min(1, show.t * 4));
@@ -121,7 +121,7 @@ function make(api) {
     gauge(g) {
       const S = st(), s = api.s;
       // the signals, from the right, on the strip with the keys: spent, burning, still to come. On the painted panel: how many are left, this one counted
-      const n = S.max, z = Math.min(33, 272 / n - 6), step_ = z + 7, Y = 22, more = n - s.n; ink.text(g, api.word('sig', more).replace(' واحدة', '').replace('هذه ', ''), 62, 13, 16, more ? '#2a1a12' : '#8e1c10'); ink.text(g, api.word('hud', S, s), 62, 32, 16, '#6b3a1c'); for (let i = 1; i <= n; i++) { const x = 404 - z / 2 - (i - 1) * step_, cur = i === s.n, d = z * (cur ? 1.1 + flash * .25 : 1); if (cur) ink.glow(g, x, Y, z, .55, '#a8ff7a'); pic(g, i < s.n ? 'off' : cur ? 'on' : 'next', x, Y, d); if (cur) { g.beginPath(); g.arc(x, Y, d / 2 + 1.5, 0, 7); g.lineWidth = 2.6; g.strokeStyle = '#d9ffa8'; g.stroke(); } if (i < s.n) { const q = z * .22; g.beginPath(); g.moveTo(x - q, Y - q); g.lineTo(x + q, Y + q); g.moveTo(x + q, Y - q); g.lineTo(x - q, Y + q); g.lineWidth = 2.6; g.strokeStyle = '#1d1512'; g.stroke(); } }
+      const n = S.max, z = Math.min(33, 272 / n - 6), step_ = z + 7, Y = 22, more = n - s.n; ink.text(g, api.word('sig', more).replace(' واحدة', '').replace('هذه ', ''), 62, 22, 17, more ? '#2a1a12' : '#8e1c10'); for (let i = 1; i <= n; i++) { const x = 404 - z / 2 - (i - 1) * step_, cur = i === s.n, d = z * (cur ? 1.1 + flash * .25 : 1); if (cur) ink.glow(g, x, Y, z, .55, '#a8ff7a'); pic(g, i < s.n ? 'off' : cur ? 'on' : 'next', x, Y, d); if (cur) { g.beginPath(); g.arc(x, Y, d / 2 + 1.5, 0, 7); g.lineWidth = 2.6; g.strokeStyle = '#d9ffa8'; g.stroke(); } if (i < s.n) { const q = z * .22; g.beginPath(); g.moveTo(x - q, Y - q); g.lineTo(x + q, Y + q); g.moveTo(x + q, Y - q); g.lineTo(x - q, Y + q); g.lineWidth = 2.6; g.strokeStyle = '#1d1512'; g.stroke(); } }
     }
   };
 }
