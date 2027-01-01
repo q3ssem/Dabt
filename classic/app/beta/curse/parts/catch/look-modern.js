@@ -1,0 +1,15 @@
+// The pocket of the catcher: pockets and necks cut in the salt, the surface above, and the catcher among them.
+// Where things stand, so that they can be moved to the place later:
+const X = c => 65 + (c % 4) * 100, Y = c => 92 + (c / 4 | 0) * 100, SIDE = c => c % 4 === 3 ? -44 : 44, H = 566;
+import * as R from './rules.js'; import SAY from './text.js'; import { frame } from './hand.js'; import * as A from './pieces.js';
+const cells = st => [...st.room].flatMap((v, i) => v === '#' ? [] : [i]), out = (st, i) => [X(st.home) + (X(st.home) < 215 ? 86 : -86) + i * (X(st.home) < 215 ? 40 : -40), 46];
+const pose = (st, s) => ({ 'c.x': X(s[0]), 'c.y': Y(s[0]), o: s[1], ...Object.fromEntries(st.rings.flatMap((_, i) => { const [x, y] = s[2] === i ? [X(s[0]), Y(s[0]) + 6] : s[5 + i] >= 0 ? [X(s[5 + i]), Y(s[5 + i])] : out(st, i); return [[i + 'x', x], [i + 'y', y]]; })), ...(st.slit ? { mx: X(st.slit[s[4]]) + SIDE(st.slit[s[4]]), my: Y(st.slit[s[4]]) + 46 } : {}) });
+const rack = st => [X(st.sheath) + SIDE(st.sheath) * 1.1, Y(st.sheath) - 32], stand = (st, i) => [X(st.slit[i]) + SIDE(st.slit[i]), Y(st.slit[i]) + 24];
+const handles = (st, s) => [{ id: 'c', x: X(s[0]), y: Y(s[0]), w: 48, h: 54, free: true, d: 24, tap: ['turn'], to: cells(st).filter(c => c !== s[0]).map(c => ({ m: ['go', c], x: X(c), y: Y(c), r: 54 })) }, ...(st.sheath === undefined ? [] : [{ id: 'sh', x: rack(st)[0], y: rack(st)[1], w: 38, h: 30, tap: ['sheath'], mark: false }]), ...(st.slit ? [{ id: 'm', x: stand(st, s[4])[0], y: stand(st, s[4])[1], w: 34, h: 46, d: 16, say: 'mate', to: [{ m: ['by', 1 - s[4]], x: stand(st, 1 - s[4])[0], y: stand(st, 1 - s[4])[1] }] }] : [])];
+const tells = (st, s) => [...st.rings.flatMap((_, i) => s[5 + i] >= 0 ? [[X(s[5 + i]), Y(s[5 + i]), 40, 44, 'loop']] : []), ...cells(st).map(c => [X(c), Y(c), 62, 62, st.room[c] === 'o' ? 'wide' : 'pocket']), ...st.necks.map(([a, b]) => [(X(a) + X(b)) / 2, (Y(a) + Y(b)) / 2, 40, 40, 'gap']), ...(st.slit || []).map((_, i) => [...stand(st, i), 34, 44, 'slit'])];
+function scene(g, { st, c }) { A.surface(g, X(st.home), Y(st.home), c); for (const top of [false, true]) { for (const k of cells(st)) A.pocket(g, X(k), Y(k), st.room[k] === 'o', c, top); for (const [a, b, w] of st.necks) { const z = a + 1 === b ? [1, 0] : [0, 1], d = top ? 0 : 20; A.neck(g, X(a) + z[0] * 18, Y(a) + z[1] * 18, X(b) - z[0] * 18, Y(b) - z[1] * 18, w, c, top, d); } } }
+function draw(g, { st, s, p, c, hold }) {
+  if (st.sheath !== undefined) A.sheath(g, ...rack(st), s[3], c); (st.slit || []).forEach((k, i) => A.slit(g, X(k) + SIDE(k) * .72, Y(k) + 14, c, s[4] === i)); const up = hold === 'c', dx = p['c.x'], dy = p['c.y']; st.rings.forEach(([, how, w, gold], i) => { if (s[2] !== i) A.ring(g, p[i + 'x'], p[i + 'y'], how, w, gold, c); });
+  if (s[2] >= 0) { const r = st.rings[s[2]]; A.ring(g, dx, dy + 8, r[1], r[2], r[3], c); } A.catcher(g, dx, dy, p.o, R.wide(st, s), s[3], c, up); if (st.slit) A.friend(g, p.mx, p.my, c);
+}
+export default frame({ R, SAY, H, pose, handles, tells, scene, draw, hear: ([a]) => a === 'go' ? 'dull' : 'hit' });

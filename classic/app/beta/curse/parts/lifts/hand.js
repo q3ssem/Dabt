@@ -34,6 +34,8 @@ export const plate = (g, x, y, r, c, on) => disc(g, x, y, r, on ? LIT : c.ink ==
 export const badge = (g, n, x, y, r, c, on) => { plate(g, x, y, r, c, on); sign(g, n, x, y, r * .56, on ? INK : CREAM); };
 export const word = (g, t, x, y, px, c, al = 'center') => { g.font = `700 ${px}px T,"Geeza Pro",Tahoma,sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillStyle = c; g.fillText(t, x, y + px * .06); };
 export const num = (g, n, x, y, r, c, on) => { plate(g, x, y, r, c, on); word(g, String(n), x, y, Math.max(14, r * 1.35), on ? INK : CREAM); };
+/** a count, 1 to 4, as dots on a small plate */
+export const pips = (g, n, x, y, c, on) => { mid(g, x, y, 8 + Math.max(1, n) * 8, 15, 7.5, on ? LIT : c.ink === INK ? INK : '#0d1220', on ? INK : '#f3dca6', 1.4); for (let i = 0; i < n; i++) disc(g, x + (i - (n - 1) / 2) * 8, y, 2.7, on ? INK : CREAM); };
 /** an arrow head that points along r, its point at x, y */
 export const head = (g, x, y, r, k, fill, edge) => { g.save(); g.translate(x, y); g.rotate(r); path(g, [[0, 0], [-k * 1.25, -k], [-k * 1.25, k]], fill, edge, 2); g.restore(); };
 export const arrow = (g, x0, y0, x1, y1, c, lw = 4, k = 7) => { const r = Math.atan2(y1 - y0, x1 - x0); line(g, [[x0, y0], [x1 - Math.cos(r) * k, y1 - Math.sin(r) * k]], c, lw); head(g, x1, y1, r, k, c); };

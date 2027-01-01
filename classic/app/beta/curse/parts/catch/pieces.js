@@ -1,0 +1,12 @@
+// The pieces of this kind, drawn by code. Each is a function of its own, so that a painted one can take its place. x, y is the middle of a piece.
+import { mid, disc, path, line, pips, mate, sign, INK } from './hand.js';
+export const neck = (g, x0, y0, x1, y1, w, c, top) => { const t = [0, 15, 27, 40][w]; g.lineCap = 'butt'; if (!top) line(g, [[x0, y0], [x1, y1]], c.ink, t + 6); else { line(g, [[x0, y0], [x1, y1]], c.hole, t); pips(g, w, (x0 + x1) / 2, (y0 + y1) / 2, c); } };
+export const pocket = (g, x, y, roomy, c, top) => { const r = roomy ? 33 : 22; if (!top) disc(g, x, y, r + 3, c.ink); else { disc(g, x, y, r, c.hole); if (roomy) { g.setLineDash([4, 6]); disc(g, x, y, r - 5, null, c.stone, 2); g.setLineDash([]); } } };
+export const surface = (g, x, y, c) => { mid(g, x, y - 42, 96, 14, 6, c.wood, c.ink, 2.4); path(g, [[x - 8, y - 46], [x, y - 60], [x + 8, y - 46]], c.gold, c.ink, 2); };
+/** how: 0 it is pinched from outside, 1 it is held from within */
+export const ring = (g, x, y, how, w, gold, c) => { const f = gold ? c.gold : c.metal; if (how) { disc(g, x, y, 14, null, c.ink, 10); disc(g, x, y, 14, null, f, 6); } else { mid(g, x, y, 10, 24, 4, f, c.ink, 2); disc(g, x, y - 10, 7, f, c.ink, 2); disc(g, x, y + 10, 7, f, c.ink, 2); } pips(g, w, x, y + 24, c); };
+/** open: 0 narrow to 1 wide */
+export const catcher = (g, x, y, open, w, sheath, c, up) => { const d = 6 + open * 11; if (up) disc(g, x + 3, y + 6, 22, 'rgba(0,0,0,.3)'); mid(g, x, y - 23, 12, 16, 4, c.metal2, c.ink, 2); for (const z of [-1, 1]) path(g, [[x + z * 3, y - 18], [x + z * (d + 5), y - 8], [x + z * (d + 4), y + 9], [x + z * (d - 4), y + 15], [x + z * (d - 2), y - 3], [x + z * 1, y - 9]], c.shine, c.ink, 2.2); disc(g, x, y - 16, 5, c.coral, c.ink, 2); if (sheath) for (const z of [-1, 1]) line(g, [[x + z * (d + 8), y - 12], [x + z * (d + 8), y + 10]], c.leaf, 5); pips(g, w, x, y - 36, c, true); };
+export const sheath = (g, x, y, on, c) => { mid(g, x, y, 38, 30, 8, c.board2, c.edge, 2); if (!on) for (const z of [-1, 1]) line(g, [[x + z * 8, y - 9], [x + z * 8, y + 9]], c.leaf, 6); else { g.setLineDash([3, 4]); for (const z of [-1, 1]) line(g, [[x + z * 8, y - 9], [x + z * 8, y + 9]], c.edge, 2); g.setLineDash([]); } };
+export const slit = (g, x, y, c, on) => { mid(g, x, y, 14, 26, 5, on ? c.gold : c.stone, c.ink, 2); line(g, [[x, y - 7], [x, y + 7]], INK, 4); };
+export const friend = (g, x, y, c) => mate(g, x, y, 1, c, { k: .8 });
