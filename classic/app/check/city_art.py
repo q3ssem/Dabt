@@ -1,7 +1,9 @@
-"""The strips between the towns, the roads over them and the small picture of the whole city.   python3 check/city_art.py
-Until Gebti's GAP, ROADS and PLACES (R70) arrive they are put together from pieces of his own towns; then only `ground` and `house` change."""
+"""The strips between the towns, the roads over them and the small picture of the whole city.   python3 check/city_art.py <folder of Gebti's R70> [pictures to look at]
+The roads and the houses are his (ROADS, PLACES); the ground of the strips is put together from his towns until GAP is complete.
+"""
 import json,random,subprocess,sys
 from pathlib import Path
+import numpy as np;from scipy.spatial import cKDTree
 from PIL import Image,ImageDraw,ImageFilter,ImageChops
 ROOT=Path(__file__).resolve().parent.parent;T=ROOT/'games/taxi'
 C=json.loads(subprocess.check_output(['node','-e','import("./city.js").then(c=>console.log(JSON.stringify({n:c.NAMES,links:c.links,P:c.default.P,E:[...c.default.E].filter(([k])=>+k.split(".")[0]<+k.split(".")[1]),town:c.default.town,width:c.default.width})))'],cwd=T))
@@ -54,57 +56,53 @@ def ground(k,d):
         if min(abs(Y-h) for h in(600,1800,3000))<r+112 or any(abs(Y-h)<230+r*.6 and abs(X-280)<170+r for h in(1200,2400)) or any((X-a)**2+min(abs(Y-b),3600-abs(Y-b))**2<(r+c)**2*.92 for a,b,c in done):continue
         done.append((X,Y,r));i,m=tree(d,t,x,y,r);put(im,i,X-r,Y-r,m)
     return im
-def texture(kind,d,w,h):
-    if kind=='tar':src=town(0,d).crop((1375,700,1410,1000)).rotate(90,expand=True)
-    else:src=town(2,d).crop((780,2950,880,3080)) if kind=='dirt' else town(3,d).crop((640,7005-60,800,7040-60))
-    im=Image.new('RGB',(w,h));rnd=random.Random(5);im.paste(src.resize((1,1)).resize((w,h)),(0,0))
-    for _ in range(int(w*h/(src.width*src.height)*7)):
-        p=src if rnd.random()<.5 else src.transpose(Image.FLIP_LEFT_RIGHT);p=p if rnd.random()<.5 else p.transpose(Image.FLIP_TOP_BOTTOM);im.paste(p,(rnd.randrange(-20,w),rnd.randrange(-20,h)),blob(p.width,p.height,max(3,min(p.size)//7)))
-    return im
 def stroke(size,lines,w,o,flare=()):
     m=Image.new('L',(size[0]*2,size[1]*2),0);g=ImageDraw.Draw(m)
     for l in lines:
         q=[((x-o[0])*2,(y-o[1])*2) for x,y in l];g.line(q,fill=255,width=int(w*2),joint='curve')
         for x,y in q:g.ellipse([x-w,y-w,x+w,y+w],fill=255)
     return m.resize(size,Image.LANCZOS)
-def house(kind,d):
-    """a shop on its own piece of pavement, 300 wide"""
-    a=town(0,d);im=a.crop((690,4010,850,4150)).resize((300,262));p=Image.new('RGB',(300,300));p.paste(im,(0,38));p.paste(im,(0,-120));im=p;box={'bread':(516,3700,696,3944),'fruit':(718,3710,910,3944),'flowers':(940,3712,1112,3944),'chairs':(785,3600,1100,3702),'gas':(1160,3854,1250,3994)}[kind];s=a.crop(box)
-    if kind=='gas':
-        s=s.rotate(90,expand=True).resize((236,150));im.paste(s,(32,52))
-        g=ImageDraw.Draw(im);k=1 if d=='day' else .5;c=lambda *v:tuple(int(x*k) for x in v)
-        for x in(70,196):g.rounded_rectangle([x,216,x+34,258],7,fill=c(206,58,42),outline=c(42,26,18),width=4);g.rectangle([x+8,224,x+26,234],fill=c(244,232,206))
-    else:
-        k=min(236/s.width,236/s.height);s=s.resize((int(s.width*k),int(s.height*k)));im.paste(s,((300-s.width)//2,(300-s.height)//2))
-    m=Image.new('L',(300,300),0);ImageDraw.Draw(m).rounded_rectangle([12,12,288,288],34,fill=255);return im,m.filter(ImageFilter.GaussianBlur(2))
-ROAD={0:'tar',1:'dirt',2:'dirt',3:'wood',4:'tar'};KERB={'tar':((196,190,184),(58,48,44)),'dirt':((205,170,118),(104,68,36)),'wood':((205,170,118),(84,58,42))}
-E={k:l for k,l in C['E']}
+ART=Path(sys.argv[1]);_=lambda n:Image.open(ART/f'{n}.png').convert('RGBA')
+SPOT={'gas':0,'farmgas':1,'bread':2,'flowers':3,'fruit':4,'chairs':5};HOUSE=330
+def house(kind,d,k,turned):
+    """a station or a shop, its front to the road; in the country the station is of wood"""
+    n=SPOT['farmgas' if kind=='gas' and k in(1,2,3) else kind];im=_(f'PLACES_{d}');c=im.width//3;im=im.crop((n%3*im.width//3,n//3*im.height//2,(n%3+1)*im.width//3,(n//3+1)*im.height//2));b=im.getchannel('A').point(lambda v:255 if v>40 else 0).getbbox();im=im.crop(b);q=HOUSE/max(im.size);im=im.resize((int(im.width*q),int(im.height*q)),Image.LANCZOS)
+    return im.rotate(180) if turned else im
+ROAD={0:'tar',1:'dirt',2:'dirt',3:'dirt',4:'tar'};E={k:l for k,l in C['E']}
+# his straight roads: the strip from its left end, its middle line, and the colour that it takes so as to meet the streets of the towns
+STRIP={'tar':(80,239,900),'dirt':(1067,239,900)};TONE={('tar',0):(0,(1385,800,1400,900)),('tar',4):(0,(1385,800,1400,900)),('dirt',1):(2,(760,2960,860,3060)),('dirt',2):(2,(760,2960,860,3060)),('dirt',3):(3,(640,6950,800,6990))}
+def strip(kind,k,d):
+    x,y,w=STRIP[kind];a=np.asarray(_('ROADS').crop((x+6,y-102,x+w-6,y+102))).astype(float);rgb=a[...,:3];t,b=TONE[kind,k];to=np.asarray(town(t,d).crop(b)).reshape(-1,3).mean(0);mid=slice(102-58,102-8);m=rgb[mid].reshape(-1,3).mean(0)
+    road=np.abs(np.arange(204)-102)<66;o=rgb.copy();o[road]=np.clip(rgb[road]-m+to,0,255)
+    if d=='night':o[~road]=o[~road]*np.array([.5,.48,.66])
+    elif kind=='tar':g=o[~road].mean(-1,keepdims=True);o[~road]=np.clip(g+(o[~road]-g)*.45+6,0,255)
+    return o,a[...,3]
 def link(i,d):
-    o=C['links'][i];ids=[o['A'],o['M'],o['B']]+([o['S']] if 'S' in o else []);edge=lambda a,b:E.get(f'{min(a,b)}.{max(a,b)}');lines=[edge(o['A'],o['M']),edge(o['M'],o['B'])]+([edge(o['M'],o['S'])] if 'S' in o else [])
-    pts=[p for l in lines for p in l];x0,x1=int(min(p[0] for p in pts)-20),int(max(p[0] for p in pts)+20);y0,y1=int(min(p[1] for p in pts)-130),int(max(p[1] for p in pts)+130)
-    at=None
-    if 'S' in o:sx,sy=C['P'][o['S']];my=C['P'][o['M']][1];at=(sx,my+(600 if sy>my else -600));y0,y1=min(y0,int(at[1]-160)),max(y1,int(at[1]+160))
-    size=(x1-x0,y1-y0);kind=ROAD[o['k']];k=1 if d=='day' else .46;tone=lambda c:tuple(int(v*k*(1 if j<2 or k==1 else 1.35)) for j,v in enumerate(c));kerb,ink=map(tone,KERB[kind]);im=Image.new('RGBA',size,(0,0,0,0));W=134
-    if at:b,m=house(o['kind'],d);b=b.convert('RGBA');b.putalpha(m);im.alpha_composite(b,(int(at[0]-150-x0),int(at[1]-150-y0)))
-    # the streets of the towns where this road meets them: nothing of the kerb lies on them
-    old=stroke(size,[l for key,l in C['E'] if all(C['town'][int(v)]>=0 for v in key.split('.')) and any(C['town'][int(key.split('.')[0])]==t for t in(o['k'],o['k']+1))],C['width'][o['A']]-6,(x0,y0))
-    def paint(w,fill):
-        m=stroke(size,lines,w,(x0,y0))
-        for n in('A','B') if i!=4 else'A':  # the mouth opens where the road meets a street
-            X,Y=C['P'][o[n]];s=1 if n=='A' else -1;f=Image.new('L',size,0);ImageDraw.Draw(f).polygon([(X-x0,Y-y0-w*.5-62),(X-x0,Y-y0+w*.5+62),(X-x0+s*88,Y-y0+w*.5),(X-x0+s*128,Y-y0+w*.5),(X-x0+s*128,Y-y0-w*.5),(X-x0+s*88,Y-y0-w*.5)],fill=255);m=ImageChops.lighter(m,f.filter(ImageFilter.GaussianBlur(3)))
-        r=fill.convert('RGBA');r.putalpha(m);im.alpha_composite(r)
-    flat=lambda c:Image.new('RGB',size,c)
-    paint(W+50,flat(ink));paint(W+44,flat(kerb));paint(W+6,flat(ink));paint(W,texture(kind,d,*size))
-    g=ImageDraw.Draw(im)
-    if kind=='tar':
-        for l in lines:
-            run=0
-            for (a,b),(c,e) in zip(l,l[1:]):
-                n=max(1,int(((c-a)**2+(e-b)**2)**.5))
-                for j in range(n):
-                    if (run+j)%70<38 and run+j>110:x,y=a+(c-a)*j/n-x0,b+(e-b)*j/n-y0;g.ellipse([x-2.6,y-2.6,x+2.6,y+2.6],fill=tone((240,236,228))+(255,))
-                run+=n
-    a=im.getchannel('A');im.putalpha(ImageChops.subtract(a,old));return im,(x0,y0)
+    o=C['links'][i];k=o['k'];edge=lambda a,b:E.get(f'{min(a,b)}.{max(a,b)}');P=C['P'];main=[tuple(p) for p in edge(o['A'],o['M'])]+[tuple(p) for p in edge(o['M'],o['B'])][1:];lines=[main]
+    if 'S' in o:lines.append([tuple(P[o['M']]),tuple(P[o['S']])])
+    main=[p for n,p in enumerate(main) if not n or np.hypot(p[0]-main[n-1][0],p[1]-main[n-1][1])>.5]
+    if main[0][0]>main[-1][0]:main.reverse()
+    pts=[p for l in lines for p in l];x0,x1=int(min(p[0] for p in pts)-20),int(max(p[0] for p in pts)+20);y0,y1=int(min(p[1] for p in pts)-170),int(max(p[1] for p in pts)+170);at=None
+    if 'S' in o:sx,sy=P[o['S']];my=P[o['M']][1];up=sy<my;at=(sx,my+(-600 if up else 600));y0,y1=min(y0,int(at[1]-HOUSE/2-4)),max(y1,int(at[1]+HOUSE/2+4))
+    W,H=x1-x0,y1-y0;im=Image.new('RGBA',(W,H),(0,0,0,0))
+    if at:b=house(o['kind'],d,k,not up);im.alpha_composite(b,(int(at[0]-b.width/2-x0),int(at[1]-b.height/2-y0)))
+    tex,ta=strip(ROAD[k],k,d);Y,X=np.mgrid[0:H,0:W];grid=np.stack([X.ravel()+x0,Y.ravel()+y0],1);rgb=np.zeros((H*W,3));al=np.zeros(H*W);tar=np.zeros(H*W,bool)
+    for n,l in enumerate(reversed(lines)):  # the short lane first, the through road over it
+        q=[np.array(l[0],float)]
+        for a,b in zip(l,l[1:]):
+            a,b=np.array(a,float),np.array(b,float);L=int(max(1,np.hypot(*(b-a))));q+=[a+(b-a)*(j+1)/L for j in range(L)]
+        q=np.array(q);q=q[np.r_[True,np.hypot(*(np.diff(q,axis=0).T))>.2]];T=np.gradient(q,axis=0);T/=np.linalg.norm(T,axis=1,keepdims=True)+1e-9;dist,ix=cKDTree(q).query(grid,distance_upper_bound=190);ok=np.isfinite(dist);ix=np.where(ok,ix,0);v=grid-q[ix];across=T[ix,0]*v[:,1]-T[ix,1]*v[:,0];ahead=(T[ix]*v).sum(1);s=ix.astype(float)
+        wide=np.zeros(H*W)
+        if l is main:  # its mouths open where it meets a street
+            for e in(s,len(q)-1-s):t=np.clip(1-e/150,0,1);wide=np.maximum(wide,t*t*(3-2*t)*58)
+        r=np.abs(across);r2=np.where(r<66,r*66/(66+wide),np.where(r<66+wide,65.,r-wide));end=((ahead>1)&(ix==len(q)-1))|((ahead<-1)&(ix==0))
+        u=(ix%int(tex.shape[1]//84*84)).astype(int);w=np.clip(102+np.sign(across)*r2,0,203).astype(int);keep=ok&(r2<101)&~end;road=keep&(r2<66);plain=(r2<7)&((s<(130 if l is not main else 96))|((l is main)&(s>len(q)-97)));w=np.where(plain,102+14,w);c=tex[w,u]
+        if l is not main:  # its end is round
+            e=(ahead>=0)&(ix==len(q)-1)&ok&(dist<101);w2=np.clip(102+dist,0,203).astype(int);w2=np.where(dist<8,116,w2);c=np.where(e[:,None],tex[w2,u],c);keep|=e;road|=e&(dist<66)
+        put=keep&(road|~tar);rgb[put]=c[put];al[put]=255;tar|=road
+    r=Image.fromarray(np.dstack([rgb.reshape(H,W,3),al.reshape(H,W)]).clip(0,255).astype('uint8'),'RGBA');a=r.getchannel('A').filter(ImageFilter.GaussianBlur(.8));r.putalpha(a)
+    # nothing of the kerb lies on the streets of the towns; the road itself ends in the middle of theirs
+    old=stroke((W,H),[l for key,l in C['E'] if all(C['town'][int(v)] in(k,k+1) for v in key.split('.'))],C['width'][o['A']]-8,(x0,y0));r.putalpha(ImageChops.subtract(r.getchannel('A'),old));im.alpha_composite(r);return im,(x0,y0)
 if __name__=='__main__':
     meta=[];n=sum(1 for _ in C['links'])
     for d in('day','night'):
@@ -118,5 +116,5 @@ if __name__=='__main__':
         for t in range(6):big.paste(town(t,d),(t*COL,0))
         for l,x,y in over:big.paste(l,(x,y),l)
         s=big.resize((1430,900),Image.LANCZOS);s.save(T/f'art/city_{d}.webp',quality=80,method=6)
-        if len(sys.argv)>1:big.resize((2860,1800)).save(f'{sys.argv[1]}_{d}.jpg',quality=88);big.crop((900,1400,4700,4000)).resize((1900,1300)).save(f'{sys.argv[1]}_{d}_z.jpg',quality=88)
+        if len(sys.argv)>2:big.resize((2860,1800)).save(f'{sys.argv[2]}_{d}.jpg',quality=88);big.crop((900,1400,4700,4000)).resize((1900,1300)).save(f'{sys.argv[2]}_{d}_z.jpg',quality=88)
     (T/'links.js').write_text('// where the picture of each road between the towns lies: strip, number, x, y, width, height. Written by check/city_art.py\nexport default '+json.dumps(sorted(meta,key=lambda q:q[1]),separators=(',',':'))+';\n')

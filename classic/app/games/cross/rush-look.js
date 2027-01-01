@@ -5,9 +5,9 @@ export const PW = 430, PH = 430 * 2796 / 1860, SEEN = 352, MID = [(S.BOX.x0 + S.
 export const COLOR = { day: '#c48a5c', night: '#2d3068' };
 const small = loader(MAP, [], [], 'rush'); let turn = 0, here = 1;
 /** the name of a car's picture: the small bus is in each place the van that belongs there */
-const look = k => (k === 2 ? life.van(here) : 'c' + k);
+const COLS = [1, 0, 2, 3], look = (k, c) => { const w = k < 4 && c ? c.id * 7 % 4 : 0; return w ? 'n' + ((w - 1) * 4 + COLS[k]) : k === 2 ? life.van(here) : 'c' + k; };
 /** the six places are those of the quiet mode, and their pictures lie with it */
-export async function load(night, place = 1) { const n = ++turn, src = `parts/p${place}/art/p${place}_${night ? 'night' : 'day'}.webp`, [, i] = await Promise.all([small(night), new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(Error(src)); i.src = src; }), life.load()]); if (n === turn) { art.place = i; here = place; heads = null; } return n === turn; }
+export async function load(night, place = 1) { const n = ++turn, src = `parts/p${place}/art/p${place}_${night ? 'night' : 'day'}.webp`, [, i] = await Promise.all([small(night), new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(Error(src)); i.src = src; }), life.load(), art.n0 || new Promise((ok, no) => { const i = new Image(); i.onload = () => { for (let k = 0; k < 12; k++) { const c = document.createElement('canvas'); c.width = 92; c.height = 181; c.getContext('2d').drawImage(i, k % 4 * 92, Math.floor(k / 4) * 181, 92, 181, 0, 0, 92, 181); art['n' + k] = c; } ok(); }; i.onerror = () => no(Error('cars')); i.src = 'art/cars.webp'; })]); if (n === turn) { art.place = i; here = place; heads = null; } return n === turn; }
 /** what is painted on the road: where people cross, where cars stop, and the lines between the lanes. The place pictures have bare roads, so all six share it */
 const LX = (S.BOX.x1 - S.BOX.x0) / 3, LY = (S.BOX.y1 - S.BOX.y0) / 3;
 export function roads(g, night) {
@@ -30,17 +30,17 @@ const ROOF = [1.2, 1, .6, 1.2, 2.2, 2.4];
 let heads = null; const lamps = () => { if (heads) return heads; heads = document.createElement('canvas'); heads.width = heads.height = 96; const q = heads.getContext('2d'), G = q.createRadialGradient(48, 48, 0, 48, 48, 48); G.addColorStop(0, 'rgba(255,206,120,.5)'); G.addColorStop(.45, 'rgba(255,196,106,.2)'); G.addColorStop(1, 'rgba(255,196,106,0)'); q.fillStyle = G; q.fillRect(0, 0, 96, 96); return heads; };
 /** a car from straight above, turned as it goes */
 function body(g, c, k, night, up, a, big, wob) {
-  const n = look(k), i = art[n], w = i.width * K * big, h = i.height * K * big, put = (p, X, Y, al) => { g.save(); g.globalAlpha = al; g.translate(X, Y); g.rotate(c.h + wob + Q); g.drawImage(p, -w / 2, -h / 2, w, h); g.restore(); };
+  const n = look(k, c), i = art[n], w = i.width * K * big, h = i.height * K * big, put = (p, X, Y, al) => { g.save(); g.globalAlpha = al; g.translate(X, Y); g.rotate(c.h + wob + Q); g.drawImage(p, -w / 2, -h / 2, w, h); g.restore(); };
   put(tint(n, 1, INKED), c.x + 1.5 + up * .5, c.y + 1.9 + up, .42 * a); put(night ? tint(n, .16, '16,20,66') : i, c.x, c.y - up, a);
 }
 /** a brush line round the painted body itself */
-function around(g, c, k, col, up = 0, wob = 0, left = -1) { const i = hem(look(k), col), w = i.width * K, h = i.height * K; g.save(); g.translate(c.x, c.y - up); if (left >= 0) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 40, c.h + Math.PI - Math.PI * left, c.h + Math.PI + Math.PI * left); g.closePath(); g.clip(); } g.rotate(c.h + wob + Q); g.drawImage(i, -w / 2, -h / 2, w, h); g.restore(); }
+function around(g, c, k, col, up = 0, wob = 0, left = -1) { const i = hem(look(k, c), col), w = i.width * K, h = i.height * K; g.save(); g.translate(c.x, c.y - up); if (left >= 0) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 40, c.h + Math.PI - Math.PI * left, c.h + Math.PI + Math.PI * left); g.closePath(); g.clip(); } g.rotate(c.h + wob + Q); g.drawImage(i, -w / 2, -h / 2, w, h); g.restore(); }
 /** the bellows between the two halves of a long bus, under both. In a bend it is longer on the outer side */
 function folds(g, c, up, a) { const q = c.tail, A = [c.x - Math.cos(c.h) * 15.5, c.y - Math.sin(c.h) * 15.5], B = [q.x + Math.cos(q.h) * 15.5, q.y + Math.sin(q.h) * 15.5], L = Math.hypot(A[0] - B[0], A[1] - B[1]); g.save(); g.globalAlpha *= a; g.translate((A[0] + B[0]) / 2, (A[1] + B[1]) / 2 - up); g.rotate(Math.atan2(A[1] - B[1], A[0] - B[0]) + Q); g.drawImage(art.fold, -9.6, -L / 2 - 1, 19.2, L + 2); g.restore(); }
 function car(g, c, { night, up = 0, a = 1, big = 1, kind = 'plain', r = 7.2, wob = 0, left = -1, line = null }) {
   const k = c.tail ? 5 : c.k; if (line) { if (c.tail) around(g, c.tail, 6, line, up); around(g, c, k, line, up, wob, left); }
   if (c.tail) { folds(g, c, up, a); body(g, c.tail, 6, night, up, a, big, 0); } body(g, c, k, night, up, a, big, wob); if (a < 1) return;
-  const o = ROOF[k]; mark(g, c, c.x - Math.cos(c.h) * o, c.y - up - Math.sin(c.h) * o, kind, r * .84);
+  const o = look(k, c)[0] === 'n' ? 0 : ROOF[k]; mark(g, c, c.x - Math.cos(c.h) * o, c.y - up - Math.sin(c.h) * o, kind, r * .84);
   if (c.k === 4) { const q = Math.floor(performance.now() / 170) & 1, X = c.x + Math.cos(c.h) * 7, Y = c.y - up + Math.sin(c.h) * 7, n = [-Math.sin(c.h) * 2, Math.cos(c.h) * 2]; for (const e of [-1, 1]) { if ((e > 0) !== !!q) continue; const col = e > 0 ? '#2f7dff' : '#ff2d1c'; for (const [R, al] of [[9, .22], [5.5, .35], [2.3, 1]]) { g.globalAlpha = al; g.beginPath(); g.arc(X + n[0] * e, Y + n[1] * e, R, 0, 7); g.fillStyle = R > 3 ? col : e > 0 ? '#bfe0ff' : '#ffd0c4'; g.fill(); } g.globalAlpha = 1; } }
 }
 /* ---------- a car that has waited gives a sign now and then, one car at a time: two short blinks and a small shake. blink: when it began ---------- */
@@ -113,7 +113,7 @@ export function draw(g, v, R, F, now, { night, calm }) {
   if (R.bell) clock(g, ...(R.st.place === 6 ? [321.3, 412] : [312, 402]), Math.max(0, R.bell - R.t), now, calm);
   signs(g, R, F, now, calm);
   for (const p of F.pops) { const t = p.t / p.len; if (p.kind === 'crash') { for (let i = 0; i < 5; i++) { const a = i * 1.257 + p.t * 3.2, r = 13 + Math.min(1, p.t * 5) * 11; star(g, p.x + Math.cos(a) * r, p.y - 6 + Math.sin(a) * r * .6, 6 * Math.min(1, (1 - t) * 4), a, i & 1 ? '#ffd23c' : '#fff6e0'); } } else { g.globalAlpha = Math.min(1, (1 - t) * 3); g.direction = 'ltr'; ink.text(g, p.text, p.x, p.y - 26 * t, p.size, p.c, '#2a1a12'); g.direction = 'inherit'; g.globalAlpha = 1; } }
-  life.flock(g, now, { x: v.x, y: v.top, w: v.w, h: v.y + v.h - v.top }, { night, still: calm }); if (F.show) F.show(g, now); g.restore();
+  life.flock(g, now, { x: v.x, y: v.top, w: v.w, h: v.y + v.h - v.top }, { sea: here === 2, night, still: calm }); if (F.show) F.show(g, now); g.restore();
 }
 /** the clock of the square: when its hand is up, it strikes and cars come from every street */
 function clock(g, x, y, left, now, calm) { const s = calm ? 1 : 1 + .06 * Math.max(0, Math.sin(now / 130)); g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.arc(0, 0, 21, 0, 7); g.fillStyle = '#7a4a1e'; g.fill(); g.lineWidth = 2.4; g.strokeStyle = '#2a1a12'; g.stroke(); g.beginPath(); g.arc(0, 0, 17, 0, 7); g.fillStyle = '#fff6e0'; g.fill(); g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 17, -Q - Math.PI * 2 * left / 5, -Q); g.closePath(); g.fillStyle = 'rgba(224,64,42,.32)'; g.fill(); g.strokeStyle = '#3a281e'; g.lineWidth = 1.6; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; g.beginPath(); g.moveTo(Math.cos(a) * 13.6, Math.sin(a) * 13.6); g.lineTo(Math.cos(a) * 16, Math.sin(a) * 16); g.stroke(); } g.lineCap = 'round'; g.lineWidth = 3; const a = -Q - Math.PI * 2 * left / 5; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a) * 12, Math.sin(a) * 12); g.stroke(); g.lineWidth = 3.6; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -8); g.stroke(); g.restore(); }

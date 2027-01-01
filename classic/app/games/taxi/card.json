@@ -4,7 +4,7 @@
   "brief": "أوصل الجميع قبل أن ينفد الوقود",
   "world": "city",
   "order": 10,
-  "ver": "2.1.0",
+  "ver": "2.2.0",
   "tags": [
     "منطق",
     "تاكسي",
@@ -38,7 +38,7 @@
   "first": "/parts/port/",
   "later": ["parts/", "art/r", "art/w"],
   "limit": {
-    "kb": 12000,
+    "kb": 15000,
     "part": 1600,
     "openMs": 2500
   }
