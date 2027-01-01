@@ -1,0 +1,19 @@
+// The pieces of this kind, drawn by code. Each is a function of its own, so that a painted one can take its place. x, y is the middle of a piece.
+import { mid, disc, line, path, badge, num, lock, mate, LIT, INK } from './hand.js';
+const SIGNS = [0, 1, 2, 3, 7, 5];
+export const ring = (g, L, c) => { for (const [s, w] of [[c.ink, 40], [c.metal2, 34], [c.metal, 8]]) { g.beginPath(); L.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.lineJoin = 'round'; g.strokeStyle = s; g.lineWidth = w; g.stroke(); } };
+/** a cushion with its four degrees, 0 at the left. Gold: where it has to end; the knob: how far it is pressed. least: from here on it opens the bar */
+export const cushion = (g, x, y, n, v, [a, b], now, c, { socket, last, least }) => {
+  const good = now >= a && now <= b; mid(g, x + 2, y + 4, 98, 60, 15, 'rgba(0,0,0,.25)'); mid(g, x, y, 98, 60, 15, good ? c.leaf : c.coral, c.ink, 2.6); if (socket) { mid(g, x, y - 30, 44, 12, 4, last ? c.gold : c.hole, c.ink, 2); }
+  badge(g, SIGNS[n], x, y - 11, 10, c); for (let i = 0; i < 4; i++) { const u = x + (i - 1.5) * 21, on = i >= a && i <= b; mid(g, u, y + 14, 18, 17, 4, on ? c.gold : c.board, c.ink, on ? 2.4 : 1.4); if (least >= 0 && i >= least) line(g, [[u - 7, y + 26], [u + 7, y + 26]], c.sea2, 4); } disc(g, x + (v - 1.5) * 21, y + 14, 6.4, INK, c.pale, 2);
+};
+/** the clamp: the cushion under it does not move */
+export const clamp = (g, x, y, last, c) => { path(g, [[x - 28, y + 16], [x - 28, y - 9], [x + 28, y - 9], [x + 28, y + 16], [x + 18, y + 16], [x + 18, y + 3], [x - 18, y + 3], [x - 18, y + 16]], last ? LIT : c.metal, c.ink, 2.4); lock(g, x, y - 10, 11, c, last ? LIT : c.gold); };
+/** a press: a little ring tells which cushions a step forward fills and which it slackens; the two keys do the step and take it back. bar: [cushion, least, open] */
+export const press = (g, x, y, list, n, c, { bar, can }) => {
+  mid(g, x, y, 94, 168, 14, c.board2, c.edge, 2); g.beginPath(); g.ellipse(x, y, 28, 23, 0, 0, 7); g.strokeStyle = c.metal2; g.lineWidth = 5; g.stroke(); for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i * Math.PI / 3, u = x + Math.cos(a) * 29, v = y + Math.sin(a) * 24, q = list.find(l => l[0] === i); if (!q) { disc(g, u, v, 5, c.board, c.ink, 1.4); continue; } disc(g, u, v, 10, q[1] > 0 ? c.gold : c.sea2, c.ink, 1.8); line(g, [[u - 5, v], [u + 5, v]], q[1] > 0 ? INK : c.pale, 3); if (q[1] > 0) line(g, [[u, v - 5], [u, v + 5]], INK, 3); }
+  for (const z of [1, -1]) { const v = y - z * 56, on = can[z > 0 ? 0 : 1]; g.save(); if (!on) g.globalAlpha *= .45; mid(g, x, v, 80, 40, 10, z > 0 ? c.gold : c.sea2, c.ink, 2.4); path(g, [[x, v - z * 11], [x + 14, v + z * 8], [x - 14, v + z * 8]], z > 0 ? INK : c.pale, c.ink, 1.4); g.restore(); }
+  if (bar) { const [p, k, open] = bar; for (const s of [-1, 1]) { const w = open ? 42 : 30; line(g, [[x - s * 46, y - 88], [x - s * (62 - w * .6), y - 88]], c.ink, 5); } if (!open) line(g, [[x - 46, y - 88], [x + 46, y - 88]], c.coral, 5); mid(g, x, y - 88, 58, 22, 11, open ? c.leaf : c.coral, c.ink, 2); badge(g, SIGNS[p], x - 15, y - 88, 8.5, c, open); num(g, k, x + 15, y - 88, 9, c, open); }
+};
+export const palm = (g, x, y, on, c) => { disc(g, x, y, 11, on ? LIT : INK, on ? INK : '#f3dca6', 1.6); const q = on ? INK : '#fff1d2'; mid(g, x, y + 2, 9, 8, 3, q); for (let i = 0; i < 4; i++) mid(g, x - 4.2 + i * 2.8, y - 4, 2, 7, 1, q); };
+export const friend = (g, x, y, c, [u, v]) => { const a = Math.atan2(v - y + 30, u - x); g.save(); g.setLineDash([3, 7]); g.lineCap = 'round'; for (const [s, w] of [[c.ink, 6], [LIT, 3]]) { g.strokeStyle = s; g.lineWidth = w; g.beginPath(); g.moveTo(x + Math.cos(a) * 30, y - 30 + Math.sin(a) * 30); g.lineTo(x + Math.cos(a) * 72, y - 30 + Math.sin(a) * 62); g.stroke(); } g.restore(); mate(g, x, y, 4, c, { k: 1, arm: a }); };

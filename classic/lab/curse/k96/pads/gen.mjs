@@ -1,0 +1,7 @@
+// boards for pads: node gen.mjs seed seconds show
+import * as R from './rules.js'; import { make } from '../tools/lib.mjs';
+const N = 6, press = d => { const L = d.mix([...Array(N).keys()]), k = 2 + d.i(2), s = d.r() < .5 ? 1 : -1; return L.slice(0, k).sort((a, b) => a - b).map((p, i) => [p, i % 2 ? -s : s]); }, range = d => { const a = d.i(4); return [a, d.r() < .3 && a < 3 ? a + 1 : a]; }, pair = d => d.mix([0, 1, 2, 3, 4, 5]).slice(0, 2), bar = d => [d.i(N), 1 + d.i(3), 1 + d.i(14)];
+const first = (d, show) => { const st = { pads: Array.from({ length: N }, () => d.i(4)), range: Array.from({ length: N }, () => range(d)), presses: Array.from({ length: 4 }, () => press(d)), clamp: d.mix([0, 1, 2, 3, 4, 5]).slice(0, 3) }; if (show > 1) st.bar = bar(d); if (show > 2) st.eye = pair(d); return st; };
+const ok = st => new Set(st.presses.map(String)).size === 4 && st.clamp.length >= 2 && st.pads.every((_, p) => st.presses.some(x => x.some(([q]) => q === p))) && st.pads.filter((v, p) => v < st.range[p][0] || v > st.range[p][1]).length >= 3 && (!st.bar || [0, 1, 2, 3].filter(i => st.bar[2] >> i & 1).length <= 2);
+const mut = (st, d) => { const q = d.i(st.eye ? 11 : st.bar ? 10 : 9); if (q < 3) st.presses[d.i(4)] = press(d); else if (q < 5) st.pads[d.i(N)] = d.i(4); else if (q < 7) st.range[d.i(N)] = range(d); else if (q < 9) st.clamp = d.mix([0, 1, 2, 3, 4, 5]).slice(0, 2 + d.i(2)); else if (q < 10) st.bar = bar(d); else st.eye = pair(d); };
+await make({ R, first, mut, ok, turns: 700, cap: 13000 });
