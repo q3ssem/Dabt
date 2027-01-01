@@ -1,5 +1,5 @@
 // What every gen.mjs of the 96 shares: dice, a full search, what is asked of a board, and the climb towards one.
-//   await make({ R, first, mut, ok, less, look })      node gen.mjs seed seconds show
+//   await make({ R, first, mut, ok, less, look, as, emit })      node gen.mjs seed seconds show
 // first(d, show): a board by chance · mut(st, d, show): changes it in place · ok(st): is it well laid out · less(st): the boards with one part taken away · look(st, r): a small liking of its own
 export const LOW = [0, 8, 9, 10], HIGH = [0, 15, 18, 20];
 export const dice = seed => { let a = seed * 7919 | 0; const r = () => { a = a + 0x6d2b79f5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }, i = n => r() * n | 0; return { r, i, of: l => l[i(l.length)], mix: l => { const o = l.slice(); for (let k = o.length; k > 1;) { const j = i(k--); [o[k], o[j]] = [o[j], o[k]]; } return o; } }; };
@@ -19,8 +19,9 @@ export const straight = (R, st) => least(R, st, (a, b) => R.near(st, b) <= R.nea
 /** how much there is to choose from on the way: the share of steps that offer fewer than three moves */
 export const tight = (R, st, sol) => { let s = R.fresh(st), n = 0; for (const m of sol) { if (R.moves(st, s).length < 3) n++; s = R.apply(st, s, m); } return n / sol.length; };
 export const fit = (R, st, r, show) => r.full && r.par >= LOW[show] && r.par <= HIGH[show] && r.n >= 400 && !r.lost && !straight(R, st) && (show < 2 || least(R, R.plain(st)) !== r.par) && tight(R, st, r.sol) <= .4;
-export async function make({ R, first, mut, ok, less = () => [], look = () => 0, cap = 12000, turns = 700, spares = 1 }) {
-  const [seed = 1, secs = 20, show = 1] = process.argv.slice(2).map(Number), d = dice(seed * 31 + show), aim = LOW[show] + 2 + seed % (HIGH[show] - LOW[show] - 2), idle = (st, par) => less(st).filter(n => ok(n) && least(R, n) === par).length;
+export async function make({ R, first, mut, ok, less = () => [], look = () => 0, cap = 12000, turns = 700, spares = 1, as = 0, emit }) {
+  // as: climb by the demands of another showing; emit(st, out): makes of what was found what was asked for
+  const [seed = 1, secs = 20, real = 1] = process.argv.slice(2).map(Number), show = as || real, out = (st, r, spare = 0) => console.log(JSON.stringify({ n: r.n, spare, tight: +tight(R, st, r.sol).toFixed(2), st: { ...st, show: real, par: r.par, sol: r.sol } })), d = dice(seed * 31 + show), aim = LOW[show] + 2 + seed % (HIGH[show] - LOW[show] - 2), idle = (st, par) => less(st).filter(n => ok(n) && least(R, n) === par).length;
   const val = st => { const r = scan(R, st, cap); if (!r.full) return -9; if (!r.par) return -5 + Math.min(r.n, 400) / 400; let v = Math.min(r.par, aim) - 1.5 * Math.max(0, r.par - aim) + Math.min(r.n, 480) / 60 - 8 * r.lost / r.n + look(st, r); if (r.lost) v -= 2; if (r.par <= 3) v -= 11; else { const q = straight(R, st); if (q) v -= 11 - Math.min(6, (q - r.par) * .8); if (show > 1 && least(R, R.plain(st)) === r.par) v -= 4; v -= 3 * tight(R, st, r.sol); if (r.par >= aim - 1 && r.n >= 400) v -= .6 * Math.max(0, idle(st, r.par) - spares); } return v; };
   const step = s => { for (let t = 0; t < 80; t++) { const n = cp(s); for (let k = 1 + d.i(3); k--;) mut(n, d, show); if (ok(n)) return n; } return s; }, end = Date.now() + secs * 1000;
   while (Date.now() < end) {
@@ -29,6 +30,6 @@ export async function make({ R, first, mut, ok, less = () => [], look = () => 0,
     s = best; let r = scan(R, s, cap * 2); if (!fit(R, s, r, show)) { if (process.env.WHY) console.error(r.par, r.n, r.lost, r.par && straight(R, s), bv.toFixed(1), JSON.stringify(s)); continue; }
     for (let again = true; again;) { again = false; for (const n of less(s)) { if (!ok(n)) continue; const u = scan(R, n, cap * 2); if (u.par === r.par && fit(R, n, u, show)) { s = n; r = u; again = true; break; } } }
     const spare = idle(s, r.par); if (spare > spares) { if (process.env.WHY) console.error('idle', spare); continue; }
-    console.log(JSON.stringify({ n: r.n, spare, tight: +tight(R, s, r.sol).toFixed(2), st: { show, par: r.par, ...s, sol: r.sol } }));
+    if (emit) emit(s, out); else out(s, r, spare);
   }
 }
