@@ -13,7 +13,7 @@ self.__list = fetch('app.json', { cache: 'no-cache' }).then(r => r.json()); self
 { let t = ''; try { t = JSON.parse(localStorage.getItem('app:v1:set')).theme; } catch {} const n = t === 'dark' || t !== 'light' && matchMedia('(prefers-color-scheme:dark)').matches; if (t !== 'sun') { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = `core/art/cover${n ? '-n' : ''}.webp`; document.head.append(l); } }
 </script>
 <link rel="modulepreload" href="core/app.js">
-<link rel="modulepreload" href="core/chunk-WXMX2T7L.js">
+<link rel="modulepreload" href="core/chunk-WPOPPC25.js">
 <link rel="modulepreload" href="core/chunk-K4GI65MH.js">
 <link rel="modulepreload" href="core/chunk-E66TO45Q.js">
 <link rel="stylesheet" href="engines/type/1/type.css">
