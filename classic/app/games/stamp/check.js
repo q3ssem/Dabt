@@ -1,0 +1,51 @@
+// Letters are dealt by the thousand, then players with a known hand play the real rules on a clock of our own: the wrong habits must not pay, and a slow phone must not cost a level.
+import rules, { deal, median, own, LADDER, TESTS, SHARE, LONG, GRACE, FALL, EARLY, HUMAN, FIRST, AGAIN, KEPT, LIMIT } from './rules.js'; import text from './text.js';
+const dice = s => () => (s = s * 16807 % 2147483647) / 2147483647;
+/** one round: o = { book, seed, touch, screen: the phone's delays, lift: how fast the hand answers a crack, choose: how much longer it takes once a gleam may come, trust: how often a gleam is seen for what it is, noise, blind: never lifts, always: lifts so long after every pull, lazy: never pulls, sly: slower at the measure only, frame, jitter }. The level moves as round/1 moves it */
+export async function play(o = {}) {
+  const rnd = dice(o.seed || 5), gauss = () => Math.sqrt(-2 * Math.log(rnd() || 1e-9)) * Math.cos(6.283 * rnd()), real = performance.now, F = o.frame || 1000 / 60, D = o.touch ?? 40, S = o.screen ?? 30, letters = [], ev = {}, book = rules.book = o.book || {}; let T = 1000, todo = [], L = null, seen = 0;
+  performance.now = () => T; rules.keep = () => {}; const max = LADDER.length, lv0 = Math.min(max, Math.max(1, (book.lv || 1) - (book.lv > 3 ? 1 : 0)));
+  const run = { lv: lv0, i: 0, good: 0, bad: 0, streak: 0, quick: true, over: false, path: [], mark(ok) { if (run.over) return true; run.i++; run.path.push(run.lv); if (ok) { run.good++; if (++run.streak >= (run.quick ? 1 : 2) && run.lv < max) { run.lv = Math.min(max, run.lv + (run.quick && run.good > 1 && run.lv < 10 ? 2 : 1)); run.streak = 0; } } else { run.bad++; run.streak = 0; if (run.lv > 1) run.lv--; run.quick = false; } if (run.i >= rules.run.rounds) { run.over = true; book.lv = run.lv; } return run.over; } };
+  const api = { rnd: dice((o.seed || 5) * 91 + 3), run, emit: k => { ev[k] = (ev[k] || 0) + 1; }, word: k => text[k], say() {}, hud() {}, wake() {}, paused: false };
+  try {
+    const W = rules.create(null, api), at = (t, f) => todo.push([t, f]); if (W.scr === 'how') { W.down(W.GO.x, W.GO.y); W.up(W.GO.x, W.GO.y); } let n = 0;
+    for (; n < 40000 && !run.over; n++) {
+      const to = T + F * (1 + (o.jitter || 0) * (rnd() - .5)); todo.sort((a, b) => a[0] - b[0]); while (todo.length && todo[0][0] <= to) { const [t, f] = todo.shift(); T = Math.max(T, t); f(); } T = to; W.step(F / 1000, false, T);
+      if (W.L !== L) { const me = L = W.L; seen = 0; todo = []; letters.push(me); const lift = () => { if (W.L === me) W.up(215, 695); }; if (!o.lazy || me.kind === 'look') at(T + 560 + S + D + gauss() * 40, () => { if (W.L !== me) return; W.down(215, 650); W.move(215, 695); if (o.always && me.kind !== 'look') at(T + o.always, lift); }); }
+      const v = W.at(T); if (W.ph === 'hold' && (v.crack || v.gleam) && !seen) { const me = W.L, look = me.kind === 'look', may = !look && LADDER[run.lv - 1].gleam > 0; seen = T; if (look || !o.blind && (v.crack || rnd() > (o.trust ?? .93))) at(T + S + D + (o.lift ?? 210) + (may ? o.choose ?? 40 : 0) + (look ? o.sly || 0 : 0) + gauss() * (o.noise ?? 25), () => { if (W.L === me) W.up(215, 695); }); }
+      if (W.ph === 'done' && !W.L.free) { W.L.free = 1; const me = W.L; at(T + 120, () => { if (W.L === me) W.up(215, 695); }); }
+    }
+    return { run, book, letters, ev, over: run.over, secs: T / 1000 };
+  } finally { performance.now = real; }
+}
+/** the same player for several rounds, many times over: where he settles */
+export async function many(o, n = 24, rounds = 5) { const R = { lv: [], own: [], secs: [], share: [0, 0], over: true }; for (let i = 1; i <= n; i++) { const book = {}; for (let k = 0; k < rounds; k++) { const r = await play({ ...o, book, seed: i * 37 + k * 1013 }); R.over &&= r.over; if (k) R.secs.push(r.secs); if (k > 1) { R.share[0] += r.run.good; R.share[1] += r.run.i; R.lv.push(r.run.path.slice(4).reduce((a, b) => a + b, 0) / 8); } } R.own.push(own(book.hand)); } return R; }
+export default async ok => {
+  /* the ladder and the deal */
+  ok(LADDER.every((a, i) => !i || ['more', 'gleam'].filter(k => a[k] !== LADDER[i - 1][k]).length === 1), 'درجة تغيّر أكثر من عامل'); ok(!LADDER[0].gleam && LADDER[0].more === 160 && LADDER.at(-1).more === 0, 'سلم الصعوبة');
+  for (let lv = 1; lv <= LADDER.length; lv++) for (const h of [200, 300, 480]) {
+    const rnd = dice(lv * 977 + h), N = 1e4, hand = [h], by = {}, len = Array(LONG + 1).fill(0), hit = Array(LONG + 1).fill(0); let since = 0, bad = 0, tests = 0;
+    for (let i = 0; i < N; i++) { const d = deal(lv, since, hand, rnd); by[d.kind] = (by[d.kind] || 0) + 1; len[since]++; if (d.lead + GRACE !== h + LADDER[lv - 1].more || d.fall < FALL || d.fall - d.lead < EARLY || d.fall > 900 + 250) bad++; if (d.kind === 'plain') since++; else { hit[since]++; tests++; since = 0; } }
+    ok(!bad, `المستوى ${lv}، يد ${h}: ${bad} رسالة خارج الشروط`); ok(Math.abs((by.gleam || 0) / tests - LADDER[lv - 1].gleam) < .03, `المستوى ${lv}: نسبة اللمعات`); ok(len.slice(0, 5).every((n, i) => Math.abs(hit[i] / n - SHARE) < .08), `المستوى ${lv}: المفاجأة تُعرف مما قبلها`);
+  }
+  ok(JSON.stringify(deal(6, 2, [300], dice(42))) === JSON.stringify(deal(6, 2, [300], dice(42))), 'البذرة نفسها أعطت رسالة أخرى');
+  /* the same person on a quick phone and a slow one, and two people of different speed, settle alike */
+  const mean = a => a.reduce((x, y) => x + y, 0) / a.length, A = await many({}), slow = await many({ touch: 75, screen: 60 }), quick = await many({ lift: 170 }), late = await many({ lift: 290 }), dull = await many({ choose: 110 }), sharp = await many({ choose: 10, trust: .99 });
+  ok([A, slow, quick, late, dull, sharp].every(r => r.over), 'جولة لا تنتهي'); ok(median(slow.own) - median(A.own) > 45, 'القياس لا يرى بطء الجوال'); for (const [r, n] of [[slow, 'جوال أبطأ'], [quick, 'يد أسرع'], [late, 'يد أبطأ']]) ok(Math.abs(mean(r.lv) - mean(A.lv)) < .8, `${n}: استقر عند ${mean(r.lv).toFixed(1)} لا ${mean(A.lv).toFixed(1)}`);
+  ok(mean(sharp.lv) - mean(dull.lv) > 1.5, `المستوى لا يفرق بين منتبه وغيره: ${mean(sharp.lv).toFixed(1)} و${mean(dull.lv).toFixed(1)}`); ok(A.secs.every(s => s > 40 && s < 170), 'طول الجولة');
+  /* habits that must not pay */
+  for (const lv of [1, 7]) { const start = () => ({ book: { hand: [280, 285, 290], lv } }), a = await play({ ...start(), blind: 1 }), b = await play({ ...start(), always: 150 }), c = await play({ ...start(), lazy: 1 }), d = await play({ ...start(), trust: 0 }); ok(a.run.lv <= Math.max(3, lv - 1) && a.run.good < 7, `من يختم دائمًا وصل ${a.run.lv}`); ok(b.run.good === 0 && b.run.lv === 1, `من يرفع دائمًا أصاب ${b.run.good}`); ok(c.over && c.run.good === 0, 'من لا يسحب أصاب'); ok(lv < 4 || d.run.bad > 2, 'من يرفع عند اللمعة لا يخسر'); }
+  { const book = {}; await play({ book, sly: 150, seed: 9 }); ok(own(book.hand) < 340, `من تباطأ في القياس بقي عند ${own(book.hand)}`); ok(book.hand.length === FIRST, 'القياس الأول'); for (let i = 0; i < 4; i++) await play({ book, seed: 20 + i }); ok(book.hand.length === KEPT, 'القياسات المحفوظة'); }
+  /* one letter at a time, held still */
+  const real = performance.now; let T = 1000; performance.now = () => T; try {
+    const open = (lv = 1) => { rules.book = { hand: Array(9).fill(300) }; rules.keep = () => {}; const marks = [], api = { rnd: dice(77), run: { lv, over: false, mark: v => { marks.push(v); return false; } }, emit() {}, word: () => '', say() {}, hud() {}, wake() {}, paused: false }, W = rules.create(null, api); return [W, api, marks]; };
+    const run = (W, ms) => { for (let t = 0; t < ms; t += 10) { T += 10; W.step(.01, false, T); } }, ready = W => { for (let i = 0; i < 500 && W.ph !== 'ready'; i++) run(W, 10); }, pull = W => { W.down(215, 650); W.move(215, 690); }, up = W => W.up(215, 690), done = W => { up(W); while (W.ph === 'done') run(W, 10); ready(W); };
+    const till = (W, kind) => { for (let i = 0; i < 400; i++) { ready(W); if (W.L.kind === kind) return; pull(W); if (W.L.kind === 'look') { while (!W.at(T).crack) run(W, 10); run(W, 300); up(W); } while (W.ph !== 'done') run(W, 10); done(W); } };
+    let [W, api, marks] = open(); ready(W); ok(W.L.kind === 'look' && W.steps[1] === AGAIN, 'لا يبدأ بالقياس'); pull(W); run(W, 200); up(W); ok(W.L.res === 'early' && W.steps[0] === 0, 'رفع مبكر دخل القياس'); till(W, 'plain'); ok(!marks.length, 'القياس حُسب');
+    W.down(215, 650); W.move(215, 670); ok(W.ph === 'ready', 'لمسة قصيرة بدأت الهبوط'); W.move(215, 685); ok(W.ph === 'hold', 'السحب لا يبدأ'); run(W, W.L.fall + GRACE - 20); ok(W.ph === 'hold', 'خُتم قبل المهلة'); run(W, 30); ok(W.L.res === 'stamp' && W.L.good && !marks.length, 'الثبات لا يختم'); run(W, 3000); ok(W.ph === 'done', 'رسالة جديدة والإصبع لم يرتفع'); up(W); run(W, 20); ok(W.ph === 'in', 'لا رسالة بعد الرفع');
+    ready(W); pull(W); run(W, 100); W.up(215, 690, true); ok(W.L.res === 'spoilt' && !marks.length, 'إلغاء النظام حُسب'); done(W); pull(W); run(W, 60); T += 200; W.step(.045, false, T); ok(W.L.res === 'spoilt', 'شاشة وقفت وحُسبت الرسالة'); done(W); pull(W); run(W, 50); api.paused = true; W.step(.01, true, T += 10); ok(W.L.res === 'spoilt', 'الشرح لا يوقف الرسالة'); run(W, 5000); ok(W.ph === 'done', 'الرسائل تمشي تحت الشرح'); api.paused = false;
+    [W, api, marks] = open(); till(W, 'crack'); marks.length = 0; pull(W); while (!W.at(T).crack) run(W, 10); run(W, 200); up(W); ok(W.L.res === 'held' && marks[0] === true, 'الرفع عند الشرخ لا يوقف'); till(W, 'crack'); marks.length = 0; pull(W); run(W, 1300); ok(W.L.res === 'stamp' && marks[0] === false, 'ختم المكسور لا يُحسب خطأ');
+    [W, api, marks] = open(8); till(W, 'gleam'); marks.length = 0; pull(W); while (!W.at(T).gleam) run(W, 10); ok(!W.at(T).crack, 'اللمعة تكسر الشمع'); run(W, 200); up(W); ok(W.L.res === 'fooled' && marks[0] === false, 'الرفع عند اللمعة ليس خطأ'); till(W, 'gleam'); marks.length = 0; pull(W); run(W, 1300); ok(W.L.good && marks[0] === true, 'ختم صاحب اللمعة لا يُحسب'); till(W, 'plain'); marks.length = 0; run(W, LIMIT + 20); ok(W.L.res === 'idle' && marks[0] === false, 'من لا يسحب لا يخطئ');
+  } finally { performance.now = real; }
+  ok((await play({ jitter: 1.4 })).over && (await play({ frame: 33.4 })).over, 'شاشة متقطعة تعطّل الجولة'); ok(HUMAN < 100 && TESTS === 12, 'الحساب');
+};
