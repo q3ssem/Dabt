@@ -1,0 +1,17 @@
+// The back of the body: two stiff bodies over a field of posts and stones, each turning about one of its sockets.
+// Where things stand, so that they can be moved to the place later:
+const S = 62, X0 = 60, Y0 = 62, BY = [[140, 540], [290, 540]], H = 566;
+import * as R from './rules.js'; import SAY from './text.js'; import { frame } from './hand.js'; import * as A from './pieces.js';
+const X = x => X0 + S * x, Y = y => Y0 + S * y, far = ([a, b], [x, y]) => Math.hypot(a - x, b - y);
+const pose = (st, s) => { const p = s.by !== undefined && st.loose ? { m: BY[s.by][0] } : {}; st.bodies.forEach((b, i) => { const [x, y] = R.pivot(st, s, i), k = s.b[i][3]; p[`${i}p${k}x`] = X(x); p[`${i}p${k}y`] = Y(y); p['~' + i] = s.b[i][2] * Math.PI / 2; }); return p; };
+const handles = (st, s) => [...st.bodies.flatMap((b, i) => { const C = R.cells(st, s, i), P = R.pivot(st, s, i), k = s.b[i][3], order = C.map((c, n) => n).sort((a, z) => far(C[z], P) - far(C[a], P)), hits = [1, -1].map(z => R.meets(st, s, i, z)); return order.map((n, r) => { const c = C[n], so = b.sockets.indexOf(n), to = far(c, P) ? [1, -1].map((z, q) => ({ m: [i, 0, z], x: X(P[0] - z * (c[1] - P[1])), y: Y(P[1] + z * (c[0] - P[0])), ...(hits[q] ? { bx: X(hits[q][0]), by: Y(hits[q][1]) } : {}) })) : []; return { id: i + '.' + n, x: X(c[0]), y: Y(c[1]), w: 48, h: 48, to, say: 'body', tap: so >= 0 && so !== k ? [i, 1, so] : null, mark: r === 0 || so >= 0 && so !== k && !R.why(st, s, [i, 1, so]), d: 26 }; }); }),
+  ...(st.loose ? [{ id: 'm', x: BY[s.by][0], y: BY[s.by][1] - 28, w: 46, h: 62, say: 'mate', d: 22, to: [{ m: ['by', 1 - s.by], x: BY[1 - s.by][0], y: BY[1 - s.by][1] - 28 }] }] : [])];
+const tells = st => [...st.stones.map(([x, y]) => [X(x), Y(y), 52, 52, 'stone']), ...st.posts.map(([x, y]) => [X(x), Y(y), 34, 34, 'peg']), ...(st.loose || []).map(([x, y], i) => [X(x), Y(y), 36, 36, 'soft', [BY[i][0], BY[i][1] - 20, 90, 60]]), ...R.cells(st, null, 0, st.goal).map(([x, y]) => [X(x), Y(y), 60, 60, 'goal'])];
+function scene(g, { st, c }) { for (let y = 0; y < st.H; y++) for (let x = 0; x < st.W; x++) A.ground(g, X(x), Y(y), S, c); g.save(); g.translate(X(st.goal[0]), Y(st.goal[1])); g.rotate(st.goal[2] * Math.PI / 2); A.body(g, st.bodies[0].cells, S, c, true, true); g.restore(); const f = R.cells(st, null, 0, st.goal).pop(); A.face(g, X(f[0]), Y(f[1]), c, true); for (const [x, y] of st.stones) A.stone(g, X(x), Y(y), S, c); for (const [x, y] of st.posts) A.post(g, X(x), Y(y), c); }
+function draw(g, { st, s, p, c, hold }) {
+  (st.loose || []).forEach(([x, y], i) => { A.soft(g, X(x), Y(y), i, s.by === i, c); A.place(g, ...BY[i], i, c, s.by === i); });
+  for (const i of [1, 0]) { const b = st.bodies[i], k = s.b[i][3], o = b.cells[b.sockets[k]]; g.save(); g.translate(p[`${i}p${k}x`], p[`${i}p${k}y`]); g.rotate(p['~' + i]); g.translate(-o[0] * S, -o[1] * S); A.body(g, b.cells, S, c, !i); if (!i) { const f = b.cells[b.cells.length - 1]; A.face(g, f[0] * S, f[1] * S, c); } b.sockets.forEach((n, q) => A.socket(g, b.cells[n][0] * S, b.cells[n][1] * S, q === k, c, R.held(st, s, ...R.cells(st, s, i)[n]), !i && st.latch?.[0] === q ? -st.latch[1] * Math.PI / 2 : undefined)); g.restore(); }
+  for (const [x, y] of st.posts) if (!hold && st.bodies.some((b, i) => R.cells(st, s, i).some(([u, v], n) => u === x && v === y && !b.sockets.includes(n)))) A.hint(g, X(x), Y(y));
+  if (st.loose) A.friend(g, p.m, BY[0][1], c);
+}
+export default frame({ R, SAY, H, pose, handles, tells, scene, draw, hear: ([, a]) => a === 0 ? 'creak' : 'hit' });
