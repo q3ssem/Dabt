@@ -1,0 +1,14 @@
+// boards for pin, second and third showing: node gen.mjs seed seconds show
+import * as R from './rules.js'; import { make, cp } from '../tools/lib.mjs';
+let d; const rnd = () => d.r(), ri = n => d.i(n), pick = l => d.of(l);
+const D = 4, cell = () => [ri(D), ri(4)], uniq = l => new Set(l.map(String)).size === l.length;
+const ok0 = st => st.pins.length > 1 && st.pins[0].teeth.length && st.pins.every((p, i) => p.teeth.length && p.walls.length && p.teeth.length <= 3 && uniq(p.teeth) && uniq(p.walls) && p.at[0] < R.top(st, i) && R.fits(st, i, ...p.at)) && st.ties.length <= 4 && st.ties.every(([i, d, f, j, k]) => i !== j && i < st.pins.length && j < st.pins.length && k >= 1 && k <= R.top(st, j) && d <= R.top(st, i) && R.fits(st, i, d, f)) && uniq(st.ties.map(t => [t[3], t[4]]));
+const tie = n => { const i = ri(n), j = (i + 1 + ri(n - 1)) % n; return [i, ri(D), ri(4), j, 1 + ri(D)]; };
+const pin = () => ({ teeth: Array.from({ length: 1 + ri(2) }, () => [ri(3), ri(4)]), walls: Array.from({ length: 4 }, cell), at: [ri(2), ri(4)] });
+function first0() { for (;;) { const st = { D, pins: [pin(), pin(), pin()], ties: [tie(3), tie(3)] }; if (ok0(st)) return st; } }
+function mut0(n) { const q = ri(10), p = pick(n.pins); if (q < 3) p.walls.push(cell()); else if (q < 5) p.walls.splice(ri(p.walls.length), 1); else if (q < 6) p.teeth[ri(p.teeth.length + 1)] = [ri(3), ri(4)]; else if (q < 7) p.teeth.splice(ri(p.teeth.length), 1); else if (q < 9) { if (n.ties.length < 4 && rnd() < .4) n.ties.push(tie(n.pins.length)); else n.ties[ri(n.ties.length || 1)] = tie(n.pins.length); } else p.at = [ri(3), ri(4)]; p.teeth = p.teeth.filter(Boolean); }
+const look = st => -.05 * st.pins.reduce((z, p) => z + p.walls.length, 0);
+const less = st => [...st.ties.map((_, i) => ({ ...st, ties: st.ties.filter((_, j) => j !== i) })), ...st.pins.flatMap((p, i) => ['teeth', 'walls'].flatMap(k => p[k].map((_, j) => { const n = cp(st); n.pins[i][k].splice(j, 1); return n; }))), ...st.pins.flatMap((_, i) => i && !st.ties.some(t => t[0] === i || t[3] === i) ? [{ ...cp(st), pins: st.pins.filter((_, j) => j !== i), ties: st.ties.map(t => [t[0] - (t[0] > i), t[1], t[2], t[3] - (t[3] > i), t[4]]) }] : [])];
+const loop = () => { const i = ri(3), j = (i + 1 + ri(2)) % 3; return [i, ri(D), j]; }, first = (q, show) => { d = q; const st = first0(); st.loop = loop(); if (show > 2) { st.ties = [tie(3), tie(3), tie(3)]; st.watch = [0, 1]; } return st; };
+const ok = st => ok0(st) && st.pins.length === 3 && st.loop[1] <= R.top(st, st.loop[0]) && (!st.watch || st.ties.length > Math.max(...st.watch) && st.watch[0] !== st.watch[1]), mut = (n, q) => { d = q; if (rnd() < .15) n.loop = loop(); else if (n.watch && rnd() < .1) n.watch = pick([[0, 1], [1, 2], [0, 2]]); else mut0(n); };
+await make({ R, first, mut, ok, less, turns: 600, cap: 6000, look });
