@@ -1,0 +1,16 @@
+// The pieces of this kind, drawn by code. Each is a function of its own, so that a painted one can take its place. x, y is the middle of a piece.
+import { mid, disc, line, path, badge, mate, arrow, LIT, INK, TAU } from './hand.js';
+const WHO = [0, 2];
+export const ground = (g, x, y, k, odd, c) => mid(g, x, y, k - 2, k - 2, 7, odd ? c.board2 : c.board, c.edge + '66', 1.2);
+export const wall = (g, x, y, k, c) => { mid(g, x, y, k - 6, k - 6, 8, c.stone2, c.ink, 2.6); for (const [a, b, w] of [[-14, -18, 32], [18, -18, 24], [-20, 1, 20], [8, 1, 32], [-14, 20, 32], [18, 20, 24]]) mid(g, x + a, y + b, w, 16, 4, c.stone, c.ink, 1.4); };
+export const home = (g, x, y, k, n, c, on) => { g.setLineDash([7, 5]); mid(g, x, y, k - 12, k - 12, 12, on ? c.gold + '66' : null, c.gold, 3.4); g.setLineDash([]); badge(g, WHO[n], x + k / 2 - 15, y + k / 2 - 15, 9, c, on); };
+/** where the one who carries the sign can be seen from */
+export const beam = (g, x, y, u, v, n, c, now) => { g.save(); g.globalAlpha *= .8; g.setLineDash([2, 12]); g.lineDashOffset = -now / 60; g.lineCap = 'round'; for (const [s, w] of [[c.ink, 7], [LIT, 4]]) { g.strokeStyle = s; g.lineWidth = w; g.beginPath(); g.moveTo(x + u * 32, y + v * 32); g.lineTo(x + u * (n + 22), y + v * (n + 22)); g.stroke(); } g.restore(); };
+/** a post: a ring on the ground and a lamp on a pole, lit when it was called. need: how many calls */
+export const post = (g, x, y, n, need, c) => { const on = n >= need; disc(g, x, y + 4, 28, null, c.ink, 7); disc(g, x, y + 4, 28, null, on ? LIT : c.metal, 3.6); mid(g, x - 25, y - 12, 5, 40, 2, c.wood2, c.ink, 1.6); disc(g, x - 25, y - 29, 9, on ? LIT : c.hole, c.ink, 2.2); if (on) for (let i = 0; i < 8; i++) { const q = i * TAU / 8; line(g, [[x - 25 + Math.cos(q) * 12, y - 29 + Math.sin(q) * 12], [x - 25 + Math.cos(q) * 15, y - 29 + Math.sin(q) * 15]], LIT, 2.4); } if (need > 1) for (const k of [0, 1]) disc(g, x + 8 + k * 15, y - 29, 5.5, n > k ? LIT : c.hole, c.ink, 1.8); };
+/** who called the post with two places last, crossed out */
+export const last = (g, x, y, n, c) => { badge(g, WHO[n], x + 25, y + 27, 9, c); line(g, [[x + 17, y + 35], [x + 33, y + 19]], c.coral, 3.4); };
+export const narrow = (g, x, y, k, c) => { for (const z of [-1, 1]) { mid(g, x + z * (k / 2 - 9), y, 14, k - 8, 5, c.stone2, c.ink, 2.2); mid(g, x + z * (k / 2 - 9), y - 8, 8, 10, 3, c.stone, c.ink, 1.2); } };
+export const walker = (g, x, y, n, c, on) => mate(g, x, y, WHO[n], c, { k: n ? .84 : 1.06, arm: on ? -1 : undefined });
+export const flag = (g, x, y, c) => { line(g, [[x, y + 14], [x, y - 14]], c.ink, 4); path(g, [[x, y - 14], [x + 19, y - 8], [x, y - 1]], LIT, c.ink, 2); };
+export const key = (g, x, y, kind, on, c) => { mid(g, x, y, 126, 60, 15, on ? c.gold : c.board2, c.ink, on ? 3 : 2); g.save(); if (!on) g.globalAlpha *= .5; if (kind === 'call') { flag(g, x - 32, y + 2, c); for (const r of [10, 18, 26]) { g.beginPath(); g.arc(x - 6, y, r, -.7, .7); g.strokeStyle = c.ink; g.lineWidth = 3.4; g.stroke(); } disc(g, x + 38, y, 10, LIT, c.ink, 2.4); } else { for (const z of [-1, 1]) { disc(g, x + z * 36, y - 9, 9, '#d9a679', c.ink, 2); mid(g, x + z * 36, y + 12, 22, 20, 6, z < 0 ? c.coral : c.leaf, c.ink, 2); } arrow(g, x - 20, y, x + 20, y, c.ink, 4, 8); } g.restore(); };
