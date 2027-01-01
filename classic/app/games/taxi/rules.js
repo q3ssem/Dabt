@@ -1,25 +1,40 @@
-// The taxi on the squares of the market. A shutter between two squares opens for good when its owner is home.
-// st: { n, m, s, w: blocks, e: walls [a, b], d: shutters [a, b, who], a: who waits where, b: their houses, cap, par }
-// or, where the streets are no squares, g: the places next to each place, in the stead of n, m, w and e
-const bits = x => { let c = 0; for (; x; x &= x - 1) c++; return c; };
-const links = new WeakMap();
-const table = st => { let t = links.get(st); if (!t) { const W = new Set(st.w), no = new Set((st.e || []).map(([a, b]) => Math.min(a, b) + '.' + Math.max(a, b))), door = new Map((st.d || []).map(([a, b, k]) => [Math.min(a, b) + '.' + Math.max(a, b), k])); t = st.g ? st.g.map((l, p) => l.map(q => { const id = Math.min(p, q) + '.' + Math.max(p, q); return [q, door.has(id) ? door.get(id) : -1]; })) : Array.from({ length: st.n * st.m }, (_, p) => { if (W.has(p)) return []; const x = p % st.n, y = (p / st.n) | 0, o = []; for (const [u, v] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) { const X = x + u, Y = y + v, q = Y * st.n + X; if (X < 0 || Y < 0 || X >= st.n || Y >= st.m || W.has(q)) continue; const id = Math.min(p, q) + '.' + Math.max(p, q); if (!no.has(id)) o.push([q, door.has(id) ? door.get(id) : -1]); } return o; }); links.set(st, t); } return t; };
-/** the squares that can be entered from p, when those in dn are home. free: as if every shutter were open */
-export const next = (st, p, dn, free) => table(st)[p].filter(([, k]) => k < 0 || free || (dn >> k) & 1).map(x => x[0]);
-/** the owner of a shut shutter between p and q, or -1 */
-export const shut = (st, p, q, dn) => { const l = table(st)[p].find(x => x[0] === q); return l && l[1] >= 0 && !((dn >> l[1]) & 1) ? l[1] : -1; };
-export function enter(st, p, on, dn) { const h = st.b.indexOf(p); if (h >= 0 && (on >> h) & 1) { on ^= 1 << h; dn |= 1 << h; } const u = st.a.indexOf(p); if (u >= 0 && !(((on | dn) >> u) & 1) && bits(on) < st.cap) on |= 1 << u; return [on, dn]; }
-export function read(st, s, k = s.length - 1) { let on = 0, dn = 0;[on, dn] = enter(st, s[0], 0, 0); for (let i = 1; i <= k; i++) [on, dn] = enter(st, s[i], on, dn); return { p: s[k], on, dn, left: st.par - k }; }
-export const all = st => (1 << st.a.length) - 1;
-export const fresh = st => [st.s];
-export const won = (st, s) => read(st, s).dn === all(st);
-export const apply = (st, s, q) => [...s, q];
-export const moves = (st, s) => { const r = read(st, s); return r.left > 0 ? next(st, r.p, r.dn).map(q => ({ m: q, s: [...s, q] })) : []; };
-export const key = s => s.join();
-/** the shortest way to bring everybody home from here, within the fuel; null if there is none */
-export function way(st, r, free) {
-  const id = (p, o, d) => (p * 64 + o) * 64 + d, from = new Map([[id(r.p, r.on, r.dn), null]]); let L = [[r.p, r.on, r.dn]]; if (r.dn === all(st)) return [];
-  for (let t = 1; t <= r.left; t++) { const N = []; for (const [p, o, d] of L) for (const q of next(st, p, d, free)) { const [x, y] = enter(st, q, o, d), k = id(q, x, y); if (from.has(k)) continue; from.set(k, id(p, o, d)); if (y === all(st)) { const W = []; let c = k; for (; from.get(c) !== null;) W.unshift((c / 4096) | 0), c = from.get(c); return W; } N.push([q, x, y]); } if (!N.length) return null; L = N; }
+// The taxi in the city. st: { s: where it starts, cap: seats, f: fuel at the start, tank, a: where each one waits, b: where each goes, box: which are goods, sz: seats they take, solo: who rides with nobody else, lim: steps from getting in to the door, d: barriers }
+// What was played is a list of places. The same place twice in a row: the tank is filled there. Each station fills it once.
+import CITY, { gas } from './city.js';
+const N = CITY.P.length, G = CITY.g, GAS = new Map(gas.map((p, i) => [p, i])), doors = new WeakMap(), key2 = (a, b) => Math.min(a, b) * 1000 + Math.max(a, b);
+const door = st => { let m = doors.get(st); if (!m) doors.set(st, m = new Map((st.d || []).map(([a, b, k]) => [key2(a, b), k]))); return m; };
+export const all = st => (1 << st.a.length) - 1, size = (st, i) => st.sz?.[i] || 1, load = (st, on) => st.a.reduce((n, _, i) => n + (on >> i & 1 ? size(st, i) : 0), 0);
+/** the owner of a shut barrier between p and q, or -1 */
+export const shut = (st, p, q, dn) => { const k = st.d ? door(st).get(key2(p, q)) : undefined; return k === undefined || dn >> k & 1 ? -1 : k; };
+export const next = (st, p, dn, free) => (st.d && !free ? G[p].filter(q => shut(st, p, q, dn) < 0) : G[p]);
+/** why somebody cannot get in now: full, or who will not share; null if they can */
+export const bars = (st, i, on) => (on && (st.solo?.[i] || st.a.some((_, j) => on >> j & 1 && st.solo?.[j])) ? 'solo' : load(st, on) + size(st, i) > st.cap ? 'full' : null);
+const settle = (st, r) => { st.b.forEach((p, i) => { if (p === r.p && r.on >> i & 1) { r.on ^= 1 << i; r.dn |= 1 << i; } }); st.a.forEach((p, i) => { if (p === r.p && !((r.on | r.dn) >> i & 1) && !bars(st, i, r.on)) { r.on |= 1 << i; r.t[i] = 0; } }); return r; };
+const begin = st => settle(st, { p: st.s, on: 0, dn: 0, left: st.f, used: 0, n: 0, t: st.a.map(() => 0), late: -1 });
+/** one step more; to stand still is to fill the tank */
+export const go = (st, r, q) => { if (q === r.p) return { ...r, left: st.tank, used: r.used | 1 << GAS.get(q) }; const o = { ...r, p: q, left: r.left - 1, n: r.n + 1, t: r.t.map((v, i) => (r.on >> i & 1 ? v + 1 : v)) }; settle(st, o); if (st.lim && o.late < 0) o.late = st.lim.findIndex((m, i) => m && o.on >> i & 1 && o.t[i] >= m); return o; };
+const seen = new WeakMap();
+export function read(st, s, k = s.length - 1) { let m = seen.get(s); if (!m) seen.set(s, m = []); if (m[k]) return m[k]; let r = begin(st); for (let i = 1; i <= k; i++) r = go(st, r, s[i]); return m[k] = r; }
+export const pump = (st, r) => GAS.has(r.p) && !(r.used >> GAS.get(r.p) & 1) && r.left < st.tank, spent = (r, p) => GAS.has(p) && !!(r.used >> GAS.get(p) & 1);
+export const fresh = st => [st.s], won = (st, s) => { const r = read(st, s); return r.dn === all(st) && r.late < 0; }, apply = (st, s, q) => [...s, q], key = s => s.join();
+export const moves = (st, s) => { const r = read(st, s); if (r.late >= 0) return []; const q = r.left > 0 ? next(st, r.p, r.dn) : []; return [...q, ...(pump(st, r) ? [r.p] : [])].map(m => ({ m, s: [...s, m] })); };
+/** the shortest open way to q; of two as short, the one that passes by fewer who would get in */
+export function route(st, r, q, free) {
+  if (r.p === q) return []; const by = new Set(st.a.filter((p, i) => p !== q && !((r.on | r.dn) >> i & 1) && !bars(st, i, r.on))), at = new Map([[r.p, [0, 0, -1]]]); let L = [r.p];
+  for (let d = 1; L.length && !at.has(q); d++) { const M = []; for (const p of L) for (const t of next(st, p, r.dn, free)) { const n = at.get(p)[1] + (by.has(t) ? 1 : 0), o = at.get(t); if (!o) { at.set(t, [d, n, p]); M.push(t); } else if (o[0] === d && n < o[1]) { o[1] = n; o[2] = p; } } L = M; }
+  if (!at.has(q)) return null; const W = []; for (let p = q; p !== r.p; p = at.get(p)[2]) W.unshift(p); return W;
+}
+const far = new Map(), dist = (a, b) => { let D = far.get(b); if (!D) { D = new Int16Array(N).fill(999); D[b] = 0; const L = [b]; for (const p of L) for (const q of G[p]) if (D[q] === 999) { D[q] = D[p] + 1; L.push(q); } far.set(b, D); } return D[a]; };
+/** a good way to bring everybody home from here, as a list of places: [] when all are home, null if there is none, undefined if it thought long enough. It thinks as a driver does: to one who waits, to a door, or to a station */
+export function way(st, r0, most = 6000) {
+  if (r0.late >= 0) return null; if (r0.dn === all(st)) return []; const rest = r => { let m = 0; st.a.forEach((a, i) => { if (r.dn >> i & 1) return; const d = r.on >> i & 1 ? dist(r.p, st.b[i]) : dist(r.p, a) + dist(a, st.b[i]); if (d > m) m = d; }); return m; };
+  const Q = [], add = o => { const f = o.f | 0; (Q[f] ||= []).push(o); }, best = new Map(); add({ r: r0, from: null, W: [], f: rest(r0) }); let done = 0;
+  for (let f = 0; f < 700; f++) for (; Q[f]?.length;) {
+    const o = Q[f].pop(), r = o.r; if (r.dn === all(st)) { const L = []; for (let x = o; x; x = x.from) L.unshift(...x.W); return L; } if (++done > most) return undefined;
+    const T = []; st.a.forEach((a, i) => { if (r.dn >> i & 1) return; if (r.on >> i & 1) T.push(st.b[i]); else if (!bars(st, i, r.on)) T.push(a); }); for (const p of gas) if (!spent(r, p) && (p !== r.p || pump(st, r))) T.push(p);
+    for (const q of new Set(T)) { if (dist(r.p, q) > r.left) continue; const W = route(st, r, q); if (!W || W.length > r.left) continue; let x = r; for (const p of W) x = go(st, x, p); if (x.late >= 0) continue; const V = W.slice(); if (GAS.has(q) && pump(st, x)) { x = go(st, x, q); V.push(q); } if (!V.length) continue;
+      const k = `${x.p}.${x.on}.${x.dn}.${x.used}`, had = best.get(k) || best.set(k, []).get(k), t = st.lim ? x.t.map((v, i) => (st.lim[i] && x.on >> i & 1 ? v : 0)) : [], n = x.n - r0.n; if (had.some(h => h.n <= n && h.l >= x.left && h.t.every((v, i) => v <= t[i]))) continue; had.push({ n, l: x.left, t }); add({ r: x, from: o, W: V, f: Math.max(f, n + rest(x)) }); }
+  }
   return null;
 }
-export function hint(st, s) { const W = way(st, read(st, s)); if (W) return { go: W[0], way: W }; let k = s.length - 2; for (; k > 0 && !way(st, read(st, s, k)); k--); return { back: s.length - 1 - k }; }
+export function hint(st, s) { if (s.length <= st.sol.length && s.every((p, i) => p === (i ? st.sol[i - 1] : st.s))) return { go: st.sol[s.length - 1], way: st.sol.slice(s.length - 1) }; const W = way(st, read(st, s)); if (W) return { go: W[0], way: W }; let k = s.length - 2; for (; k > 0 && !way(st, read(st, s, k)); k--); return { back: s.length - 1 - k }; }

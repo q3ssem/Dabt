@@ -132,10 +132,10 @@ function make(api) {
       if (show) cross(show, Math.min(1, show.t * 4));
       if (L && L.k < 3 && !trips.length) { const [x, y] = q[L.want[L.k]].at(0); halo(g, x, y, q[L.want[L.k]].dx ? 62 : 42, q[L.want[L.k]].dx ? 42 : 62, { a: .6 + .4 * Math.sin(now / 200) }); hand(g, x + 9, y + 9, now / 260); }
     },
-    gauge(g) {
-      const S = st(), s = api.s;
-      // the signals, from the right, on the strip with the keys: spent, burning, still to come. On the painted panel: how many are left, this one counted
-      const n = S.max, z = Math.min(33, 272 / n - 6), step_ = z + 7, Y = 22, more = n - s.n; ink.text(g, api.word('sig', more).replace(' واحدة', '').replace('هذه ', ''), 62, 22, 17, more ? '#2a1a12' : '#8e1c10'); for (let i = 1; i <= n; i++) { const x = 404 - z / 2 - (i - 1) * step_, cur = i === s.n, d = z * (cur ? 1.1 + flash * .25 : 1); if (cur) ink.glow(g, x, Y, z, .55, '#a8ff7a'); pic(g, i < s.n ? 'off' : cur ? 'on' : 'next', x, Y, d); if (cur) { g.beginPath(); g.arc(x, Y, d / 2 + 1.5, 0, 7); g.lineWidth = 2.6; g.strokeStyle = '#d9ffa8'; g.stroke(); } if (i < s.n) { const q = z * .22; g.beginPath(); g.moveTo(x - q, Y - q); g.lineTo(x + q, Y + q); g.moveTo(x + q, Y - q); g.lineTo(x - q, Y + q); g.lineWidth = 2.6; g.strokeStyle = '#1d1512'; g.stroke(); } }
+    gauge(g, now, w) {
+      // the signals, from the right: spent, burning, still to come; after them how many are left, this one not counted
+      const S = st(), s = api.s, n = S.max, z = Math.min(33, (w - 34) / n - 2.5), step_ = Math.min(z + 7, (w - 34) / n), Y = 22, more = n - s.n; for (let i = 1; i <= n; i++) { const x = w - z / 2 - 3 - (i - 1) * step_, cur = i === s.n, d = z * (cur ? 1.08 + flash * .25 : 1); if (cur) ink.glow(g, x, Y, z, .55, '#a8ff7a'); pic(g, i < s.n ? 'off' : cur ? 'on' : 'next', x, Y, d); if (cur) { g.beginPath(); g.arc(x, Y, d / 2 + 1, 0, 7); g.lineWidth = 2.4; g.strokeStyle = '#d9ffa8'; g.stroke(); } if (i < s.n) { const q = z * .22; g.beginPath(); g.moveTo(x - q, Y - q); g.lineTo(x + q, Y + q); g.moveTo(x + q, Y - q); g.lineTo(x - q, Y + q); g.lineWidth = 2.6; g.strokeStyle = '#1d1512'; g.stroke(); } }
+      ink.text(g, String(more), w - 6 - n * step_ - 13, Y + .5, 21, more ? '#fff6e0' : '#ffb09a', '#2a1a12');
     }
   };
 }
