@@ -1,0 +1,17 @@
+// The letters of the current: the pools with their floats, the bars that are dragged from post to post, the keys of the tide below.
+// Where things stand, so that they can be moved to the place later:
+const CELL = 88, GX = 39, GY = 20, KEY = [[62, 482], [368, 482]], GAUGE = [215, 428], H = 566, MATEY = 546;
+import * as R from './rules.js'; import SAY from './text.js'; import { frame } from './hand.js'; import * as A from './pieces.js';
+const n = st => st.at.length, pool = c => [GX + (c % 4 + .5) * CELL, GY + ((c >> 2) + .5) * CELL], post = (st, i) => { const [a, b] = st.posts[i].map(pool); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, a[1] === b[1] ? 1 : 0]; }, stand = k => [k ? 262 : 168, MATEY];
+const pose = (st, s) => { const p = { w: s[0] }; st.at.forEach((_, i) => { [p[`f${i}.x`], p[`f${i}.y`]] = pool(s[1 + i]); }); st.bars.forEach((_, i) => { const [x, y, up] = post(st, s[1 + n(st) + i]); p[`b${i}.x`] = x; p[`b${i}.y`] = y; p[`~b${i}`] = up ? Math.PI / 2 : 0; p[`l${i}`] = st.loose?.[0] === i && s[0] >= st.loose[1] ? 1 : 0; }); if (st.slit) p.m = stand(s.at(-1))[0]; return p; };
+const handles = (st, s) => [...st.bars.map((_, i) => { const q = s[1 + n(st) + i], [x, y] = post(st, q); return { id: 'b' + i, x, y, w: 46, h: 46, free: true, d: 19, r: post(st, q)[2] ? Math.PI / 2 : 0, say: st.loose?.[0] === i ? 'loose' : 'bar', to: st.posts.map((_, p) => p).filter(p => p !== q).map(p => { const [a, b] = post(st, p); return { m: [i, p], x: a, y: b, w: 40, h: 40, r: 44 }; }) }; }),
+  ...[1, -1].map((z, i) => ({ id: 'w' + z, x: KEY[i][0], y: KEY[i][1], w: 52, h: 52, tap: ['w', z] })), ...(st.slit ? [{ id: 'm', x: stand(s.at(-1))[0], y: MATEY - 26, w: 44, h: 60, d: 22, say: 'mate', to: [0, 1].filter(k => k !== s.at(-1)).map(k => ({ m: ['by', k], x: stand(k)[0], y: MATEY - 26 })) }] : [])];
+const tells = (st, s) => [...s.slice(1, 1 + n(st)).map(c => [...pool(c), 40, 40, 'float']), ...st.home.map(c => [...pool(c), 70, 70, 'home']), ...[...st.up].flatMap((t, c) => t === '#' ? [] : [[...pool(c), CELL, CELL, 'pool']]), ...st.posts.map((_, i) => { const [x, y] = post(st, i); return [x, y, 40, 40, st.slit?.includes(i) ? 'slitted' : 'post']; }), [...GAUGE, 130, 34, 'gauge']];
+function draw(g, { st, s, p, c, now, hold }) {
+  const N = n(st); [...st.up].forEach((t, i) => { if (t !== '#') A.pool(g, ...pool(i), CELL, c, now); });
+  st.home.forEach((h, i) => A.home(g, ...pool(h), CELL, i, c, s[1 + i] === h)); [...st.up].forEach((t, i) => { if (t === '#') return; const [x, y] = pool(i); for (const z of [1, -1]) { const t = R.leads(st, i, z); A.flow(g, x, y, t < 0 ? 0 : t - i, z > 0, c); } });
+  st.posts.forEach((_, i) => { const [x, y, up] = post(st, i), k = st.slit ? st.slit.indexOf(i) : -1; A.post(g, x, y, up, CELL, c, k >= 0); if (k >= 0) A.tag(g, x + (up ? 0 : 34), y + (up ? 34 : 0), k, s.at(-1) === k, c); });
+  st.at.forEach((_, i) => A.float(g, p[`f${i}.x`], p[`f${i}.y`], i, c)); const L = st.bars.map((_, i) => i).sort((a, b) => (hold === 'b' + a) - (hold === 'b' + b)); for (const i of L) A.bar(g, p[`b${i}.x`], p[`b${i}.y`], p['~b' + i], CELL, c, p['l' + i], st.loose?.[0] === i ? st.loose[1] : -1);
+  A.gauge(g, ...GAUGE, s[0], c); [1, -1].forEach((z, i) => A.key(g, ...KEY[i], z > 0, c, s[0] + z < 0 || s[0] + z > 3)); if (st.slit) { for (const k of [0, 1]) A.tag(g, stand(k)[0] + (k ? 30 : -30), MATEY - 14, k, s.at(-1) === k, c); A.friend(g, p.m, MATEY, c); }
+}
+export default frame({ R, SAY, H, pose, handles, tells, draw, hear: ([a]) => a === 'w' ? 'wave' : 'hit' });
