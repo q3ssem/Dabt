@@ -36,7 +36,7 @@
     "of": 30
   },
   "first": "/parts/port/",
-  "later": "parts/",
+  "later": ["parts/", "art/r", "art/w"],
   "limit": {
     "kb": 9000,
     "part": 1600,

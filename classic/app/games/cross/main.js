@@ -27,5 +27,5 @@ const ICON = {
   });
   real.on('settings', () => { if (!mode && el.classList.contains('night') !== dark()) paint(); });
   if (init.open?.mode) { enter(init.open.mode, init.open); return; }
-  paint(); await document.fonts?.load('700 16px T', 'ا').catch(() => {}); door.ready(); self.__modes = { enter, leave, get mode() { return mode; } };
+  paint(); await document.fonts?.load('700 16px T', 'ا').catch(() => {}); door.ready(); self.__game = self.__modes = { enter, leave, get mode() { return mode; } };
 })();
