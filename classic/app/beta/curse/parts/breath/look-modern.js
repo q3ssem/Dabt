@@ -25,7 +25,7 @@ function make(api) {
   /** what a thing means, said when it is touched, with a line round it. A touch where there is nothing says again how it is played */
   const tell = (word, ...pts) => { tip = { pts, t: 1 }; api.say(SAY[word], 4600); api.wake(); };
   const once = (word, ...pts) => { if (!seen[word]) { seen[word] = 1; tell(word, ...pts); } };
-  const mean = (x, y) => { const j = [0, 1, 2].find(j => Math.abs(x - PX(j)) < 60); if (Math.hypot(x - DRAIN[0], y - DRAIN[1]) < 40) return tell('waste', [DRAIN[0], DRAIN[1], 62, 60]); if (j !== undefined && y > 40 && y < 150) return tell('latch', [PX(j), 86, 110, 90]); if (j !== undefined && y > 165 && y < 316) return tell('bag', [PX(j), 246, 110, 132]); tell('help'); };
+  const mean = (x, y) => { const j = [0, 1, 2].find(j => Math.abs(x - PX(j)) < 60); if (Math.hypot(x - DRAIN[0], y - DRAIN[1]) < 40) return tell('waste', [DRAIN[0], DRAIN[1], 62, 60]); if (j !== undefined && y > 40 && y < 150) return tell('latch', [PX(j), 86, 110, 90]); if (j !== undefined && y > 165 && y < 316) return tell('bag', [PX(j), 246, 110, 132]); tell('play'); };
   const act = m => { if (m[0] === 'by') { api.commit(R.apply(st(), api.s, m)); snd.cut('hit', { len: .12, vol: .3 }); return; } if (m === 'p') { mv = { m, k: 0, len: .62 }; snd.cut('wave', { len: .55, vol: .5, rate: 1.5 }); snd.cut('creak', { len: .25, vol: .25, rate: 1.3 }); } else { mv = { m, k: 0, len: .34, a: an, by: wrap(aim(m) - an) }; snd.cut('creak', { len: .3, vol: .3 }); } api.wake(); };
   const done = () => { const { m } = mv, was = api.s; mv = null; sw = 0; api.commit(R.apply(st(), was, m)); an = aim(api.s[0]); if (m === 'p' && st().ports[was[0]][0] === 'out') { if (api.s[1] > was[1]) snd.seal(); else { const [, , k] = st().ports[was[0]], sum = live(st(), was).reduce((z, j) => z + was[2 + j], 0); bad = { x: DRAIN[0], y: DRAIN[1], t: .7, soft: 1 }; api.say(SAY[k !== was[1] ? 'turn' : sum > st().need[k] ? 'over' : 'less'], 3600); } } };
   const pump = () => { const w = R.why(st(), api.s, 'p'); glow = null; if (!w) return act('p'); const P = w === 'flap' ? [st().flap[1]] : st().ports[api.s[0]][1]; sw = .5; no(PX(P[0]), w === 'flap' ? 190 : BY, w); if (P.length > 1) bad.more = P.slice(1).map(j => [PX(j), BY]); };
@@ -68,4 +68,4 @@ function make(api) {
     }
   };
 }
-export default { load, sounds: ['creak', 'dull', 'hit', 'wave'], color: { day: '#5d2f14', night: '#14162a' }, top: 0, get bottom() { return H + more; }, scene, make };
+export default { load, sounds: ['creak', 'dull', 'hit', 'wave'], color: { day: '#5d2f14', night: '#14162a' }, top: -26, get bottom() { return H + more; }, scene, make };

@@ -29,7 +29,7 @@ function make(api) {
   /** what a thing means, said when it is touched, with a line round it. A touch where there is nothing says again how it is played */
   const tell = (word, ...pts) => { tip = { pts, t: 1 }; api.say(SAY[word], 4600); api.wake(); };
   /** an anchor or a tongue, touched outside the bores: the two that belong together are shown */
-  const mean = (x, y) => { const L = st().loop; if (L && (Math.hypot(x - 23, y - Y[L[2]] + 24) < 26 || Math.hypot(x - X(L[1]) + 22, y - Y[L[0]] + 42) < 22)) return tell('ring', [23, Y[L[2]] - 24, 30, 30], [X(L[1]) - 22, Y[L[0]], 30, 76]); const t = st().ties.findIndex(([i, d, , j, k]) => Math.abs(x - X(d) + 9) < 32 && Math.abs(y - ANCHOR(i)) < 24 || Math.hypot(x - EDGE(k), y - PIVOT(j)) < 22); if (t < 0) return tell('help'); const [i, d, , j, k] = st().ties[t]; tell('tie', [X(d) - 9, ANCHOR(i), 50, 26, 14], [EDGE(k), PIVOT(j), 24, 24, 13]); };
+  const mean = (x, y) => { const L = st().loop; if (L && (Math.hypot(x - 23, y - Y[L[2]] + 24) < 26 || Math.hypot(x - X(L[1]) + 22, y - Y[L[0]] + 42) < 22)) return tell('ring', [23, Y[L[2]] - 24, 30, 30], [X(L[1]) - 22, Y[L[0]], 30, 76]); const t = st().ties.findIndex(([i, d, , j, k]) => Math.abs(x - X(d) + 9) < 32 && Math.abs(y - ANCHOR(i)) < 24 || Math.hypot(x - EDGE(k), y - PIVOT(j)) < 22); if (t < 0) return tell('play'); const [i, d, , j, k] = st().ties[t]; tell('tie', [X(d) - 9, ANCHOR(i), 50, 26, 14], [EDGE(k), PIVOT(j), 24, 24, 13]); };
   /** the emptiest place along a pin, away from teeth, walls, tongues and both ends */
   const free4 = i => { const p = st().pins[i], a = X(D[i]), z = Math.min(a + 150, 378), full = [a - 22, a + 166, ...p.teeth.map(([o]) => a + o * S), ...p.walls.map(([q]) => X(q)), ...st().ties.filter(t => t[3] === i).map(t => EDGE(t[4]))]; let b = a, d = -1; for (let x = a + 20; x <= z; x += 3) { const e = Math.min(...full.map(v => Math.abs(v - x))); if (e > d) { d = e; b = x; } } return b; };
   const free = t => { if (R.kept(st(), api.s) === t) return true; const [i, d, f] = st().ties[t]; return api.s[2 * i] === d && api.s[2 * i + 1] === f; };
@@ -91,4 +91,4 @@ function make(api) {
     }
   };
 }
-export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#c98a45', night: '#1a2036' }, top: 0, get bottom() { return H + more; }, scene, make };
+export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#c98a45', night: '#1a2036' }, top: -26, get bottom() { return H + more; }, scene, make };

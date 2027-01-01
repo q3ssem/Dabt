@@ -37,7 +37,7 @@ function make(api) {
     sync(all) { mv = bad = glow = show = tapped = tip = null; beat = api.s[1]; if (all) { face = 1; seen = {}; } }, rush() { if (mv) done(); glow = null; },
     down(x, y) { if (mv) return; tip = null; if (st().post && Math.hypot(x - POST[0], y - POST[1]) < 34) { tapped = { h: 1 }; return; } const i = turns(st()).findIndex((_, i) => { const [u, v] = dial(st(), i); return Math.hypot(x - u, y - v) < 50; }); tapped = i >= 0 ? { i } : { c: at(x, y) }; }, move() {},
     up(x, y) {
-      const q = tapped; tapped = null; if (!q || mv) return; if (q.h) { glow = null; if (api.s[2]) return tell('post', [POST[0], POST[1], 46, 60]); snd.cut('hit', { len: .2, vol: .3, rate: .7 }); api.commit(R.apply(st(), api.s, 'h')); return; } if (q.i !== undefined) { show = { i: q.i, t: 1 }; return tell(st().land && q.i === dials(st()) - 1 ? 'land' : 'dial'); } const { c } = q, [me] = api.s, far = board(x, y); if (at(x, y) !== c) return; if (far >= 0 && !(st().gates[far].includes(me) && st().gates[far].includes(c)) && !(c !== null && Math.hypot(x - X(c), y - Y(c)) < 25)) { show = { i: far, t: 1 }; return tell('gate'); } if (c === null) return tell('help'); const m = c === me ? 'w' : c, w = R.why(st(), api.s, m); glow = null; if (!w) return act(m);
+      const q = tapped; tapped = null; if (!q || mv) return; if (q.h) { glow = null; if (api.s[2]) return tell('post', [POST[0], POST[1], 46, 60]); snd.cut('hit', { len: .2, vol: .3, rate: .7 }); api.commit(R.apply(st(), api.s, 'h')); return; } if (q.i !== undefined) { show = { i: q.i, t: 1 }; return tell(st().land && q.i === dials(st()) - 1 ? 'land' : 'dial'); } const { c } = q, [me] = api.s, far = board(x, y); if (at(x, y) !== c) return; if (far >= 0 && !(st().gates[far].includes(me) && st().gates[far].includes(c)) && !(c !== null && Math.hypot(x - X(c), y - Y(c)) < 25)) { show = { i: far, t: 1 }; return tell('gate'); } if (c === null) return tell('play'); const m = c === me ? 'w' : c, w = R.why(st(), api.s, m); glow = null; if (!w) return act(m);
       if (w === 'late') { mv = { a: me, b: c, k: 0, len: .36, no: true }; show = { i: dials(st()) - 1, t: 1 }; return no(X(c), Y(c), w); } if (w === 'shut') { const l = link([me, c]); mv = { a: me, b: c, k: 0, len: .36, no: true }; if (X(c) !== X(me)) face = Math.sign(X(c) - X(me)); show = { i: gate(me, c), t: 1 }; return no(l.x, l.y, w); } no(X(c), Y(c), w);
     },
     tick(dt) {
@@ -68,4 +68,4 @@ function make(api) {
     }
   };
 }
-export default { load: () => Promise.all([load(), loadHero([WHO])]), sounds: ['dull', 'hit'], color: { day: '#1f6f78', night: '#0b2230' }, top: 0, bottom: H, scene, make };
+export default { load: () => Promise.all([load(), loadHero([WHO])]), sounds: ['dull', 'hit'], color: { day: '#1f6f78', night: '#0b2230' }, top: -26, bottom: H, scene, make };

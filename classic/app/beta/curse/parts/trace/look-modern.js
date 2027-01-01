@@ -17,7 +17,7 @@ function make(api) {
   const no = (x, y, word) => { bad = { x: clamp(x, 20, 410), y, t: 1 }; snd.cut('dull', { len: .18, vol: .4, rate: .7 }); api.say(SAY[word], 2600); api.wake(); };
   /** what a thing means, said when it is touched, with a line round it. A touch where there is nothing says again how it is played */
   const tell = (word, ...pts) => { tip = { pts, t: 1 }; api.say(SAY[word], 4600); api.wake(); };
-  const mean = (x, y) => { const c = Math.floor((x - X0) / S), n = R.shown(st(), api.s)[c]; if (st().clip && y > H) return tell('clips', [215, MY - 22, 380, 62]); if (y < 218 || y > 292 || !n || n === '.') return tell('help'); tell('is' + n, [X(c), 254, 31, 66]); };
+  const mean = (x, y) => { const c = Math.floor((x - X0) / S), n = R.shown(st(), api.s)[c]; if (st().clip && y > H) return tell('clips', [215, MY - 22, 380, 62]); if (y < 218 || y > 292 || !n || n === '.') return tell('play'); tell('is' + n, [X(c), 254, 31, 66]); };
   /** how far a print goes one way, and what stops it */
   const run = (i, z) => { let p = api.s[i], x; while (!(x = R.jam(st(), api.s, i, p + z))) p += z; return { p, x }; };
   const block = (i, { p, x }, z) => { const y = Y(st().prints[i].row); if (x.by < 0) return no(z < 0 ? X0 + 2 : X0 + R.span(st()) * S - 2, y, 'end'); if (st().prints[x.by].row === st().prints[i].row) return no(X0 + (z > 0 ? p + len(i) : p) * S, y, 'row'); no(X(x.c), ARM, 'both'); };
@@ -66,4 +66,4 @@ function hidden(g, s, top, past, C, night) {
   box(g, 215, HID, 400, 32, 9, night ? '#1b2136' : '#5a3416', night ? '#76694a' : '#b98d45', 2); badge(g, top ? 1 : 7, 28, HID, 10, C); [...(top ? s.need : s.back)].forEach((n, c) => { if (n === '.') return; g.fillStyle = night ? '#0d1120' : INK; rr(g, X(c) - 11, HID - 11, 22, 22, 6); g.fill(); g.strokeStyle = CREAM; mark(g, n, X(c), HID, 7); });
   if (past) { const y = top ? HID : MARK; line(g, [[394, y], [400, y + 6], [410, y - 7]], INK, 8); line(g, [[394, y], [400, y + 6], [410, y - 7]], LIT, 4); }
 }
-export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#a8692e', night: '#1a1c30' }, top: 0, get bottom() { return H + more; }, scene, make };
+export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#a8692e', night: '#1a1c30' }, top: -26, get bottom() { return H + more; }, scene, make };

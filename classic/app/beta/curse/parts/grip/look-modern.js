@@ -16,7 +16,7 @@ function make(api) {
   const no = (x, y, word) => { bad = { x, y, t: 1 }; snd.cut('dull', { len: .18, vol: .4, rate: .7 }); api.say(SAY[word], 2400); api.wake(); };
   /** what a thing means, said when it is touched, with a line round it. A touch where there is nothing says again how it is played */
   const tell = (word, ...pts) => { tip = { pts, t: 1 }; api.say(SAY[word], 4600); api.wake(); };
-  const mean = (x, y) => { for (const i of [0, 1]) { const r = st().rails[i], s = api.s, o = ROW[i]; if ((x < 28 || x > 402) && Math.abs(y - o.bar) < 26 && r.bites.some(b => (x < 28 ? s[1 + 3 * i] + b < 0 : s[1 + 3 * i] + b > st().X))) return tell('out', [x < 28 ? 13 : 417, o.bar, 22, 40, 8]); for (const p of r.rests) if (Math.abs(x - px(p)) < 15 && Math.abs(y - (o.rest + o.star) / 2) < 26) return tell(p === r.goal ? 'goal' : 'rest', [px(p), o.rest, 34, 24]); } tell('help'); };
+  const mean = (x, y) => { for (const i of [0, 1]) { const r = st().rails[i], s = api.s, o = ROW[i]; if ((x < 28 || x > 402) && Math.abs(y - o.bar) < 26 && r.bites.some(b => (x < 28 ? s[1 + 3 * i] + b < 0 : s[1 + 3 * i] + b > st().X))) return tell('out', [x < 28 ? 13 : 417, o.bar, 22, 40, 8]); for (const p of r.rests) if (Math.abs(x - px(p)) < 15 && Math.abs(y - (o.rest + o.star) / 2) < 26) return tell(p === r.goal ? 'goal' : 'rest', [px(p), o.rest, 34, 24]); } tell('play'); };
   const spot = (a, b) => b ? [px(dc), ROW[a].jaw] : [px(st().rails[a].fix), ROW[a].fix], bite = (a, b) => [spot(a, b)[0], ROW[a].bar + (b === ROW[a].up ? 22 : -22)];
   /** how far the carriage may go, and what stops it */
   const span = () => { const s = api.s; let lo = 0, hi = st().P; for (let i = 0; i < st().rails.length; i++) { const [x, f, h] = s.slice(1 + 3 * i, 4 + 3 * i); if (f && h) return { lo: s[0], hi: s[0], both: i }; if (h && R.by(st(), s) === i) return { lo: s[0], hi: s[0], both: i, held: 1 }; if (h) { lo = Math.max(lo, s[0] - x); hi = Math.min(hi, s[0] + st().X - x); } } return { lo, hi }; };
@@ -83,4 +83,4 @@ function make(api) {
 }
 /** a jaw, open or shut. k: on its way (0 to 1 opening, 0 to -1 closing), or trying in vain */
 const jaw = (g, n, on, k, x, y, fy, night) => { const a = Math.abs(k); put(g, n + on, x, y, { night, fy, shade: 3 }); if (a > .02) put(g, n + (1 - on), x, y, { night, fy, a: Math.min(1, a) }); };
-export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#c98a45', night: '#1a2036' }, top: 0, get bottom() { return H + more; }, scene, make };
+export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#c98a45', night: '#1a2036' }, top: -26, get bottom() { return H + more; }, scene, make };

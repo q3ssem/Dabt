@@ -24,7 +24,7 @@ function make(api) {
   const no = (pts, word) => { bad = { pts, t: 1 }; snd.cut('dull', { len: .18, vol: .4, rate: .7 }); api.say(SAY[word], 2600); api.wake(); };
   /** what a thing means, said when it is touched, with a line round it. A touch where there is nothing says again how it is played */
   const tell = (word, ...pts) => { tip = { pts, t: 1 }; api.say(SAY[word], 4600); api.wake(); };
-  const mean = (x, y) => { const l = st().lids.findIndex((_, l) => y > P.row[l] + 2 && y < P.row[l] + 52); if (l < 0 || x < 128) return tell('help'); const X = st().tongues.flatMap(([a], t) => a === l ? [P.col[t]] : []), n = st().lids[l].steps.length, a = X[0] - 36, b = X[X.length - 1] + 24; if (x > b + 20) return tell('help'); tell('step', [(a + b) / 2, P.row[l] + 42 - (n - 1) * 7.25, b - a, n * 14.5 + 4]); };
+  const mean = (x, y) => { const l = st().lids.findIndex((_, l) => y > P.row[l] + 2 && y < P.row[l] + 52); if (l < 0 || x < 128) return tell('play'); const X = st().tongues.flatMap(([a], t) => a === l ? [P.col[t]] : []), n = st().lids[l].steps.length, a = X[0] - 36, b = X[X.length - 1] + 24; if (x > b + 20) return tell('play'); tell('step', [(a + b) / 2, P.row[l] + 42 - (n - 1) * 7.25, b - a, n * 14.5 + 4]); };
   const commit = m => { const was = api.s; api.commit(R.apply(st(), was, m)); const up = st().lids.some((_, l) => api.s[l] > was[l]), down = st().lids.some((_, l) => api.s[l] < was[l]); if (up) snd.cut('creak', { len: .5, vol: .4 }); if (down) snd.cut('dull', { len: .3, vol: .5, rate: .6, at: .18 }); if (!up && !down) snd.cut('hit', { len: .1, vol: .3 }); const calm = st().lids.findIndex((_, l) => rest(l) && was[l] !== api.s[l]); if (calm >= 0) snd.seal(); if (api.over || api.busy) return; if (down) { const l = st().lids.findIndex((_, l) => api.s[l] < was[l]); tell('drop', [LX, P.row[l] + 91, 86, 84]); } else if (calm >= 0) tell('set', [LX, P.row[calm] + 47, 86, 84]); };
   const pull = t => {
     const m = ['p', t], w = R.why(st(), api.s, m), l = st().tongues[t][0]; glow = null; press = { t, k: 1 }; if (!w) return commit(m);
@@ -81,4 +81,4 @@ function make(api) {
     }
   };
 }
-export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#5d2f14', night: '#14162a' }, top: 0, get bottom() { return H + more; }, scene, make };
+export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#5d2f14', night: '#14162a' }, top: -26, get bottom() { return H + more; }, scene, make };

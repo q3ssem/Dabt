@@ -1,6 +1,6 @@
 // The cushions of the gasket: six cushions in a ring, each with the scale of its own pressure, the clamp on one of them, and the four presses below.
 // Where things stand, so that they can be moved to the place later:
-const CX = 215, CY = 180, RX = 142, RY = 128, CARD = i => 62 + i * 102, CY2 = 464, H = 566;
+const CX = 215, CY = 184, RX = 142, RY = 128, CARD = i => 62 + i * 102, CY2 = 464, H = 566;
 import * as R from './rules.js'; import SAY from './text.js'; import { frame } from './hand.js'; import * as A from './pieces.js';
 const P = st => st.pads.length, pad = i => { const a = -Math.PI / 2 + i * Math.PI / 3; return [CX + Math.cos(a) * RX, CY + Math.sin(a) * RY]; };
 const pose = (st, s) => { const [x, y] = pad(st.clamp[s[P(st)]]); return { ...Object.fromEntries(st.pads.map((_, i) => ['v' + i, s[i]])), 'c.x': x, 'c.y': y - 32 }; };

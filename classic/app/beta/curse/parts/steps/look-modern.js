@@ -3,11 +3,11 @@ import * as R from './rules.js'; import SAY from './text.js'; import { stand, lo
 const C = 56, RH = 50, Z = 10, X0 = 19, Y0 = 152, BAR = { x: 84, y: 590, w: 262 }, col = c => c % R.W, row = c => c / R.W | 0;
 const SEA = { day: ['#4db9c4', '#8fe0df', '#ffffff'], night: ['#11424f', '#2b7480', '#bfe9ea'] }, WHO = [{ c: '#c2543a', d: '#7d2f1e', t: 72, w: 15 }, { c: '#e9a92b', d: '#8d5c0c', t: 56, w: 14 }, { c: '#6a5a8c', d: '#3c3157', t: 56, w: 14 }];
 const NAMES = ['riwaa', 'nabdh'], look = [1, 1, 1];
-let over = 92; // where the glass begins: higher when the later showings let somebody stand on high ground in the first row
+let over = 54; // where the glass begins: higher when the later showings let somebody stand on high ground in the first row
 const notch = i => BAR.x + BAR.w * i / 3;
-function scene(g, b, api) { const nt = api.night; over = api.st.latch ? 52 : 92; water(g, nt); g.fillRect(b.x, b.y, b.w, b.h); const q = g.createLinearGradient(0, b.y, 0, b.y + b.h); q.addColorStop(0, nt ? 'rgba(4,16,34,.35)' : 'rgba(255,248,214,.28)'); q.addColorStop(.5, 'rgba(0,60,80,0)'); q.addColorStop(1, 'rgba(0,40,66,.4)'); g.fillStyle = q; g.fillRect(b.x, b.y, b.w, b.h); g.save(); g.shadowColor = 'rgba(0,30,46,.75)'; g.shadowBlur = 16 * g.getTransform().a; g.shadowOffsetY = 5; g.fillStyle = '#0d5663'; g.fillRect(X0, Y0 - 8, R.W * C, R.H * RH + 8); g.restore(); }
+function scene(g, b, api) { const nt = api.night; over = api.st.latch ? 14 : 54; water(g, nt); g.fillRect(b.x, b.y, b.w, b.h); const q = g.createLinearGradient(0, b.y, 0, b.y + b.h); q.addColorStop(0, nt ? 'rgba(4,16,34,.35)' : 'rgba(255,248,214,.28)'); q.addColorStop(.5, 'rgba(0,60,80,0)'); q.addColorStop(1, 'rgba(0,40,66,.4)'); g.fillStyle = q; g.fillRect(b.x, b.y, b.w, b.h); g.save(); g.shadowColor = 'rgba(0,30,46,.75)'; g.shadowBlur = 16 * g.getTransform().a; g.shadowOffsetY = 5; g.fillStyle = '#0d5663'; g.fillRect(X0, Y0 - 8, R.W * C, R.H * RH + 8); g.restore(); }
 function make(api) {
-  const { snd } = api; over = api.st.latch ? 52 : 92; let lv = 0, spin = 0, mv = null, who = 0, glow = null, hold = null, bad = null, near = null, nearK = '', T = 0; const st = () => api.st;
+  const { snd } = api; over = api.st.latch ? 14 : 54; let lv = 0, spin = 0, mv = null, who = 0, glow = null, hold = null, bad = null, near = null, nearK = '', T = 0; const st = () => api.st;
   const h = (c, w = lv) => R.high(st(), c, w), top = c => Y0 + row(c) * RH - h(c) * Z, mid = c => [X0 + (col(c) + .5) * C, top(c) + RH * .43];
   const open = () => { const k = api.s.join() + '/' + who; if (k !== nearK) { nearK = k; near = R.reach(st(), api.s, who); } return near; };
   const no = (cells, word) => { bad = { cells, t: 1 }; snd.cut('dull', { len: .18, vol: .4, rate: .7 }); api.say(SAY[word], 2400); api.wake(); };
@@ -30,6 +30,14 @@ function make(api) {
     if (z) { const sy = y - up, a = clamp(d * 1.6, 0, 1); g.globalAlpha = a * clamp(.62 + .12 * (lv - H), .62, .95); { const d1 = (T * 5) % 172.8, d2 = Math.sin(T * .5) * 3; water(g, nt); g.save(); g.translate(d1, d2 - up); g.fillRect(x - .3 - d1, y - d2, C + .6, RH + (row(c) === R.H - 1 ? up : 0)); g.restore(); } g.globalAlpha = a * (nt ? .3 : .6); g.strokeStyle = sea[1]; g.lineWidth = 2; g.lineCap = 'round'; const q = Math.sin(T * 1.3 + c * 1.7) * 3; for (const [a1, b1] of [[12, 15], [32, 34]]) { g.beginPath(); g.moveTo(x + a1 + q, sy + b1); g.quadraticCurveTo(x + a1 + 7 + q, sy + b1 - 4, x + a1 + 14 + q, sy + b1); g.stroke(); }
       for (const k of [0, 1, 3]) { const e = n(k); if (e === null || s.land[e] === 'r' || +s.land[e] <= lv + .3) continue; g.strokeStyle = sea[2]; g.globalAlpha = a * .7; g.lineWidth = 2.4; g.beginPath(); if (k === 0) { g.moveTo(x, sy + 2); g.lineTo(x + C, sy + 2); } else { const X = k === 1 ? x + C - 1.5 : x + 1.5; g.moveTo(X, sy); g.lineTo(X, sy + RH); } g.stroke(); } g.globalAlpha = 1; }
     if (raft) { const ry = y - (lv + 1) * Z; g.fillStyle = 'rgba(0,30,40,.28)'; g.fillRect(x + 5, ry + 13, C - 6, RH - 4); g.fillStyle = nt ? '#4a3018' : '#7c4f25'; rr(g, x + 3, ry + 9, C - 6, RH - 9, 5); g.fill(); g.fillStyle = nt ? '#8a6233' : '#c98f4e'; rr(g, x + 3, ry + 2, C - 6, RH - 9, 5); g.fill(); g.strokeStyle = 'rgba(60,30,5,.5)'; g.lineWidth = 1.6; g.beginPath(); for (const i of [1, 2, 3]) { g.moveTo(x + 5, ry + 2 + i * 10.2); g.lineTo(x + C - 5, ry + 2 + i * 10.2); } g.stroke(); g.strokeStyle = nt ? '#c9b283' : '#f3e2b4'; g.lineWidth = 3; g.beginPath(); for (const i of [13, C - 13]) { g.moveTo(x + i, ry + 3); g.lineTo(x + i, ry + RH - 8); } g.stroke(); }
+  };
+  // The ground and the sea are costly to paint, so each row keeps a sheet of its own; one row is painted anew in a frame, and more while the sea rises. People and marks are drawn over them every frame
+  const sheets = [], HI = 60; let sheetKey = '', turn = 0;
+  const rows = (g, nt) => {
+    const t = g.getTransform(), a = t.a, key = [a, t.e, t.f, nt].join(), all = key !== sheetKey; sheetKey = key;
+    for (let r = 0; r < R.H; r++) { const o = sheets[r] ||= { c: document.createElement('canvas'), lv: -9 }; if (all) { o.x = Math.floor((X0 - 2) * a + t.e); o.y = Math.floor((Y0 + r * RH - HI) * a + t.f); o.c.width = Math.ceil((R.W * C + 4) * a) + 2; o.c.height = Math.ceil((RH + HI + 6) * a) + 2; }
+      const due = ((r - turn) % R.H + R.H) % R.H < (mv?.m[0] === 'w' ? 3 : 1); if (!all && !due && Math.abs(o.lv - lv) < .3) continue; o.lv = lv; const q = o.c.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, o.c.width, o.c.height); q.setTransform(a, 0, 0, a, t.e - o.x, t.f - o.y); for (let x = 0; x < R.W; x++) draw1(q, r * R.W + x, nt); }
+    turn = (turn + (mv?.m[0] === 'w' ? 3 : 1)) % R.H;
   };
   /** the second showing: the place that holds the latch, and the cell it opens, both with one sign; a line on the ground leads from the one to the other */
   const latch = (g, c, nt) => { const s = st(), [a, b] = s.latch, C = pal(nt), [x, y] = mid(c), i = api.s.indexOf(a, 1), on = i > 0; if (c === a) { rr(g, x - 20, y - 12, 40, 26, 7); g.fillStyle = on ? '#ffd84d' : C.metal; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 2.4; g.stroke(); badge(g, 5, x + 19, y - 15, 9, C, on); return; }
@@ -60,7 +68,7 @@ function make(api) {
     up() {
       const q = hold; hold = null; if (!q || mv) return; const s = api.s;
       if (q.n !== undefined) { if (q.n === s[0]) return; if (!R.manned(st(), s)) return no(st().wheels, 'wheel'); const w = R.wet(st(), s, q.n); if (w.length) return no(w.map(i => s[i + 1]), 'wet'); glow = null; return act(['w', q.n]); }
-      const pulled = q.to !== undefined, man = pulled ? -1 : q.i >= 0 ? q.i : q.c >= 0 ? s.indexOf(q.c, 1) - 1 : -1; if (man >= 0 && man !== who) { who = man; glow = null; snd.cut('hit', { len: .1, vol: .2, rate: 1.6 }); return; } const c = pulled ? q.to : q.c; if (c < 0) return; if (c === s[who + 1]) return pulled ? null : api.say(SAY.help, 4600);
+      const pulled = q.to !== undefined, man = pulled ? -1 : q.i >= 0 ? q.i : q.c >= 0 ? s.indexOf(q.c, 1) - 1 : -1; if (man >= 0 && man !== who) { who = man; glow = null; snd.cut('hit', { len: .1, vol: .2, rate: 1.6 }); return; } const c = pulled ? q.to : q.c; if (c < 0) return; if (c === s[who + 1]) return pulled ? null : api.say(SAY.play, 4600);
       if (c !== s[who + 1] && R.keeps(st(), s, who)) return no([st().latch[1]], 'keep'); if (open().has(c)) { if (s.indexOf(c, 1) > 0) return no([c], 'busy'); glow = null; return act([who, c]); }
       if (!R.dry(st(), c, s[0])) return no([c], 'deep'); if (st().narrow.includes(c) && who !== st().small) return no([c], 'slim'); if (st().latch && c === st().latch[1] && !R.open(st(), s, who)) return no(st().latch, 'latch');
       for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const u = col(c) + x, v = row(c) + y; if (u >= 0 && v >= 0 && u < R.W && v < R.H && open().has(v * R.W + u)) return no([c], 'steep'); } no([c], 'far');
@@ -73,9 +81,10 @@ function make(api) {
     },
     async play(m) { who = m[0] === 'w' ? who : m[0]; api.wake(); await new Promise(q => setTimeout(q, 160)); act(m); while (mv) await new Promise(q => setTimeout(q, 16)); }, glow(m) { glow = { m }; if (m[0] !== 'w') who = m[0]; },
     draw(g, now) {
-      const nt = api.night, s = st(), P = api.s.slice(1).map((_, i) => place(i)), foot = P.map((p, i) => { const r = mv && mv.m[0] === i ? Math.max(row(mv.p[Math.min(mv.p.length - 1, Math.floor(mv.k))]), row(mv.p[Math.min(mv.p.length - 1, Math.floor(mv.k) + 1)])) : row(api.s[i + 1]); return r; }), near = mv ? null : open(), up = hold?.n ?? null;
+      const nt = api.night, s = st(), P = api.s.slice(1).map((_, i) => place(i)), foot = P.map((p, i) => { const r = mv && mv.m[0] === i ? Math.max(row(mv.p[Math.min(mv.p.length - 1, Math.floor(mv.k))]), row(mv.p[Math.min(mv.p.length - 1, Math.floor(mv.k) + 1)])) : row(api.s[i + 1]); return r; }), near = mv ? null : open(), up = hold?.n ?? null; rows(g, nt);
       for (let r = 0; r < R.H; r++) {
-        for (let x = 0; x < R.W; x++) { const c = r * R.W + x; draw1(g, c, nt); marks(g, c, nt, now);
+        g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(sheets[r].c, sheets[r].x, sheets[r].y); g.restore();
+        for (let x = 0; x < R.W; x++) { const c = r * R.W + x; marks(g, c, nt, now);
           if (near && near.has(c) && !R.keeps(s, api.s, who) && s.goal.length && api.s.indexOf(c, 1) < 0 && !api.busy && !api.over) { const [mx, my] = mid(c); g.fillStyle = nt ? 'rgba(255,240,200,.62)' : 'rgba(255,255,255,.85)'; g.strokeStyle = WHO[who].d; g.lineWidth = 1.4; g.beginPath(); g.ellipse(mx, my + 13, 5, 3.6, 0, 0, 7); g.fill(); g.stroke(); }
           if (up !== null && up !== api.s[0] && s.land[c] !== 'r') { const a = R.dry(s, c, api.s[0]), b = R.dry(s, c, up); if (a !== b) { g.fillStyle = a ? 'rgba(20,110,140,.45)' : 'rgba(255,225,130,.5)'; g.fillRect(X0 + x * C, top(c), C, RH); } }
           if (bad?.cells.includes(c)) { g.globalAlpha = clamp(bad.t * 1.6, 0, 1); ring(g, c, '#e0402b', 4.5); g.globalAlpha = 1; }

@@ -18,7 +18,7 @@ async function enter(at) {
   if (now) return; now = true; const f = find(at); el.inert = true;
   try {
     const [rules, look] = await Promise.all([import(`${A}parts/${f.id}/rules.js`), import(`${A}parts/${f.id}/look-modern.js`)]);
-    now = await play({ rules, look: { ...look.default, sfx: A + 'sfx/' }, stage: f.b, at, name: f.name, text: { ...f.text, next: f.next ? f.word : 'إلى القائمة' }, half: B.half(at), onHalf: h => B.keep(at, h), onWin: v => { B.win(at, v.moves); }, onLeave: ({ won }) => { now = null; el.inert = false; list(); if (won && f.next) enter(f.next); } });
+    now = await play({ rules, look: Object.assign(Object.create(look.default), { sfx: A + 'sfx/' }), stage: f.b, at, name: f.name, text: { ...f.text, next: f.next ? f.word : 'إلى القائمة' }, half: B.half(at), onHalf: h => B.keep(at, h), onWin: v => { B.win(at, v.moves); }, onLeave: ({ won }) => { now = null; el.inert = false; list(); if (won && f.next) enter(f.next); } });
   } catch (e) { now = null; el.inert = false; throw e; }
 }
 door.on('settings', () => { if (now) el.classList.toggle('night', night()); else list(); }); list(); door.ready?.(); self.__try = { enter, get now() { return now; } };

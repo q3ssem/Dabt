@@ -17,7 +17,7 @@ function make(api) {
   const no = (x, y, word) => { bad = { x: clamp(x, 14, 416), y: clamp(y, 20, H - 20), t: 1 }; snd.cut('dull', { len: .18, vol: .4, rate: .7 }); api.say(SAY[word], 2600); api.wake(); };
   /** what a thing means, said when it is touched, with a line round it. A touch where there is nothing says again how it is played */
   const tell = (word, ...pts) => { tip = { pts, t: 1 }; api.say(SAY[word], 4600); api.wake(); };
-  const mean = (x, y) => { const on = c => Math.hypot(x - X(c), y - Y(c)) < 24; if (on(st().hole)) return tell('hole', [X(st().hole), Y(st().hole), 46, 46, 25]); if (st().slim && y > H) return tell('mates', [215, MY - 22, 380, 62]); const p = st().pegs.find(on); if (p !== undefined) return tell('wood', [X(p), Y(p), 40, 40, 22]); const r = st().rulers.find(r => r.rail.some(on)); if (r) return tell('rail', ...r.stops.map(k => [X(r.rail[k]), Y(r.rail[k]), 20, 20, 12])); tell('help'); };
+  const mean = (x, y) => { const on = c => Math.hypot(x - X(c), y - Y(c)) < 24; if (on(st().hole)) return tell('hole', [X(st().hole), Y(st().hole), 46, 46, 25]); if (st().slim && y > H) return tell('mates', [215, MY - 22, 380, 62]); const p = st().pegs.find(on); if (p !== undefined) return tell('wood', [X(p), Y(p), 40, 40, 22]); const r = st().rulers.find(r => r.rail.some(on)); if (r) return tell('rail', ...r.stops.map(k => [X(r.rail[k]), Y(r.rail[k]), 20, 20, 12])); tell('play'); };
   const block = (i, x) => { const [u, v] = x.c < 0 ? point(i, st().rulers[i].len * P) : [X(x.c), Y(x.c)]; no(u, v, ['peg', 'edge', 'bar'].includes(x.by) ? x.by : 'ruler'); };
   /** one step of a turn, from one way to the next, that way round and no other: null, or what stops it. The rules themselves only tell of both ways round together */
   const step = (i, k, w, v) => {
@@ -71,4 +71,4 @@ function make(api) {
     }
   };
 }
-export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#a8692e', night: '#1a1c30' }, top: 0, get bottom() { return H + more; }, scene, make };
+export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#a8692e', night: '#1a1c30' }, top: -26, get bottom() { return H + more; }, scene, make };
