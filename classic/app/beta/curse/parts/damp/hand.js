@@ -3,7 +3,7 @@
 //   pose(st, s): numbers by name, all that is drawn and may move; a name that begins with ~ is an angle. They glide to the next state by themselves
 //   handles(st, s): what a finger can take: { id, x, y, w, h, to: [{ m, x, y, bx, by }], tap: m, free, say }. to: where each move lets go, allowed or not; free: the thing follows the finger, as pose[id + '.x'] and pose[id + '.y']; bx, by: where it would touch
 //   tells(st, s): [x, y, w, h, word, …more boxes that belong to it], said when it is touched
-//   draw(g, { st, s, p, c, night, now, hold }): hold is the id in the hand · scene(g, { st, c, night }): what never moves · hear(m): its sound
+//   draw(g, { st, s, p, c, night, now, hold }): hold is the id in the hand, pull { m, f } the move that is being pulled and how far · scene(g, { st, c, night }): what never moves · hear(m): its sound
 import { rr, clamp } from '../../../../engines/lab/3/kit.js';
 export { rr, clamp };
 export const INK = '#33241a', LIT = '#ffe14d', CREAM = '#fff1d2', TAU = Math.PI * 2;
@@ -56,7 +56,7 @@ const tap = (g, x, y) => { disc(g, x, y, 9, null, INK, 6.4); disc(g, x, y, 9, nu
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), turned = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 export const frame = K => ({ sounds: ['creak', 'dull', 'hit', 'wave'], color: { day: DAY.ground, night: NIGHT.ground }, top: 0, bottom: K.H || 566, wait: 1000, make: api => make(K, api), scene(g, b, api) { K.back ? K.back(g, b, api.night) : back(g, b, api.night, 6, (K.H || 566) - 6); K.scene?.(g, { st: api.st, c: pal(api.night), night: api.night }); } });
 function make(K, api) {
-  const { R, SAY } = K, { snd } = api; let P = {}, hold = null, bad = null, nudge = null, glow = null, tip = null, off = null, slow = 0, kept = null, of = null, was = null;
+  const { R, SAY } = K, { snd } = api; let P = {}, hold = null, bad = null, nudge = null, glow = null, tip = null, off = null, slow = 0, kept = null, pull = null, of = null, was = null;
   const hs = () => { if (of !== api.s || was !== api.st) { of = api.s; was = api.st; kept = K.handles(api.st, api.s).map(h => ({ w: 44, h: 44, to: [], tap: null, ...h })); } return kept; };
   const can = m => !R.why(api.st, api.s, m), rest = () => K.pose(api.st, api.s), blend = (m, f) => { const a = rest(), b = K.pose(api.st, R.apply(api.st, api.s, m)); for (const k in a) if (k in b) a[k] += (k[0] === '~' ? turned(a[k], b[k]) : b[k] - a[k]) * f; return a; };
   const no = (m, x, y) => { const w = R.why(api.st, api.s, m); if (!w || w === 'same') return; bad = { x, y, t: 1 }; nudge = { m, t: 0 }; snd.cut('dull', { len: .18, vol: .4, rate: .7 }); api.say(SAY[w] || SAY.help, 2900); api.wake(); };
@@ -76,13 +76,13 @@ function make(K, api) {
       const a = aim(); hold = null; if (!a) return; if (h.free ? a.q < Math.min(a.t.r || 60, Math.hypot(q.dx, q.dy)) : a.raw >= .5) { if (q.told !== a.t) act(a.t.m, h, a.t); }
     },
     tick(dt) {
-      let T = null, live = !!glow; const held = hold?.on ? hold : null; if (held && !held.h.free && held.a) T = blend(held.a.t.m, can(held.a.t.m) ? held.a.f : Math.min(held.a.f, .18)); else if (nudge) { nudge.t += dt * 3.4; live = true; if (nudge.t >= 1) nudge = null; else T = blend(nudge.m, Math.sin(nudge.t * Math.PI) * .16); } T ||= rest();
+      let T = null, live = !!glow; pull = null; const held = hold?.on ? hold : null; if (held && !held.h.free && held.a) { const f = can(held.a.t.m) ? held.a.f : Math.min(held.a.f, .18); T = blend(held.a.t.m, f); pull = { m: held.a.t.m, f }; } else if (nudge) { nudge.t += dt * 3.4; live = true; if (nudge.t >= 1) nudge = null; else { const f = Math.sin(nudge.t * Math.PI) * .16; T = blend(nudge.m, f); pull = { m: nudge.m, f }; } } T ||= rest();
       const k = 1 - Math.exp(-dt * (slow || (held ? 30 : 13))); for (const n in P) if (!(n in T)) delete P[n]; for (const n in T) { if (!(n in P)) { P[n] = T[n]; continue; } const d = n[0] === '~' ? turned(P[n], T[n]) : T[n] - P[n]; if (Math.abs(d) < .004) P[n] = T[n]; else { P[n] += d * k; live = true; } }
       if (held?.h.free) { P[held.h.id + '.x'] = held.px + held.dx; P[held.h.id + '.y'] = held.py + held.dy; live = true; } if (tip) { tip.t -= dt * .3; live = true; if (tip.t <= 0) tip = null; } if (bad) { bad.t -= dt * .8; live = true; if (bad.t <= 0) bad = null; } return live || !!K.alive;
     },
     async play(m) { const W = t => new Promise(q => setTimeout(q, t)), h = hs().find(h => same(h.tap, m) || h.to.some(t => same(t.m, m))); act(m, h || { x: 215, y: 280 }); slow = 7; api.wake(); await W(620); slow = 0; }, glow(m) { glow = m; },
     draw(g, now) {
-      const { night, st, s } = api; g.save(); K.draw(g, { st, s, p: P, c: pal(night), night, now: api.calm.matches ? 0 : now, hold: hold?.on ? hold.h.id : null, over: api.over }); g.restore();
+      const { night, st, s } = api; g.save(); K.draw(g, { st, s, p: P, c: pal(night), night, now: api.calm.matches ? 0 : now, hold: hold?.on ? hold.h.id : null, pull, over: api.over }); g.restore();
       if (hold?.on && hold.h.free) { const a = aim(); if (a && a.q < (a.t.r || 60)) ring(g, a.t.x, a.t.y, a.t.w || 40, a.t.h || 40, 0, 20); }
       if (api.count === 0 && !hold && !glow && !tip && !api.busy && !bad) for (const h of hs()) { if (h.mark === false) continue; const x = h.x + (h.ax || 0), y = h.y + (h.ay || 0); if (h.tap) tap(g, x, y); else if (h.to.length) { const r = h.free ? h.r ?? 0 : Math.atan2(h.to[0].y - h.y, h.to[0].x - h.x), two = h.free || h.to.some(t => Math.cos(Math.atan2(t.y - h.y, t.x - h.x) - r) < -.5); ways(g, x, y, r, h.d ?? 11, two ? [-1, 1] : [1]); } }
       if (glow) { const h = hs().find(h => same(h.tap, glow) || h.to.some(t => same(t.m, glow))); if (h) { ring(g, h.x, h.y, h.w, h.h, now); const t = h.to.find(t => same(t.m, glow)); if (t && !same(h.tap, glow)) { const r = Math.atan2(t.y - h.y, t.x - h.x), d = Math.hypot(t.x - h.x, t.y - h.y), a = Math.min(d * .3, 20); for (const [c, w, k] of [[INK, 9, 12], [LIT, 5, 9]]) arrow(g, h.x + Math.cos(r) * a, h.y + Math.sin(r) * a, t.x, t.y, c, w, k); } } }
