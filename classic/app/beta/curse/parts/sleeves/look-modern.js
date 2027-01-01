@@ -1,0 +1,16 @@
+// The sleeves of the tide: three shelves with four rests each, rings between them, the clamps, and the keys of the tide at the side.
+// Where things stand, so that they can be moved to the place later:
+const X = r => 56 + (r & 3) * 84, Y = r => 92 + (r >> 2) * 158, KEY = [[388, 222], [388, 290]], LEVEL = w => 500 - w * 158, FOOT = 553, H = 566;
+import * as R from './rules.js'; import SAY from './text.js'; import { frame } from './hand.js'; import * as A from './pieces.js';
+const used = st => [...new Set(st.ways.flatMap(w => [w[0], w[1]]))], stand = (st, i) => [X(st.slit[i]) + 34, Y(st.slit[i]) + 62], half = ([a, b]) => [(X(a) + X(b)) / 2, (Y(a) + Y(b)) / 2];
+const pose = (st, s) => ({ w: LEVEL(s[0]), ...Object.fromEntries(st.at.flatMap((_, i) => [[i + '.x', X(s[3 + 2 * i])], [i + '.y', Y(s[3 + 2 * i])], ['n' + i, s[4 + 2 * i]]])), ...(st.lid ? { lx: X(s[1]), ly: Y(s[1]) } : {}), ...(st.slit ? { mx: stand(st, s[2])[0], my: stand(st, s[2])[1], o0: s[2] ? 0 : 1, o1: s[2] } : {}) });
+const handles = (st, s) => [...[1, -1].map((z, i) => ({ id: 'w' + z, x: KEY[i][0], y: KEY[i][1], w: 48, h: 48, tap: ['w', z] })), ...st.at.map((_, i) => { const r = s[3 + 2 * i]; return { id: String(i), x: X(r), y: Y(r), w: 54, h: 40, free: true, d: 26, say: 'sleeve', to: used(st).filter(q => q !== r).map(q => { const k = st.ways.find(([a, b]) => a === r && b === q || a === q && b === r), h = k && half(k); return { m: ['go', i, q], x: X(q), y: Y(q), ...(h ? { bx: h[0], by: h[1] } : {}) }; }) }; }),
+  ...(st.lid ? [{ id: 'lid', x: X(s[1]), y: Y(s[1]) - 29, w: 50, h: 30, say: 'lid', d: 14, to: st.lid.filter(r => r !== s[1]).map(r => ({ m: ['lid', r], x: X(r), y: Y(r) - 29 })) }] : []), ...(st.slit ? [{ id: 'm', x: stand(st, s[2])[0], y: stand(st, s[2])[1] - 20, w: 36, h: 46, d: 16, say: 'mate', to: [{ m: ['by', 1 - s[2]], x: stand(st, 1 - s[2])[0], y: stand(st, 1 - s[2])[1] - 20 }] }] : [])];
+const tells = st => [...st.clamps.map(([r]) => [X(r), Y(r) + 8, 64, 74, 'clamp']), ...st.ways.map(k => [...half(k), 30, 56, 'hoop']), ...used(st).map(r => [X(r), Y(r) + 6, 64, 50, 'rest'])];
+function scene(g, { st, c }) { for (const [a, b] of st.ways) { const up = b - a === 4; A.way(g, X(a), Y(a) + (up ? 24 : 0), X(b), Y(b) - (up ? 24 : 0), c); } for (const r of used(st)) A.rest(g, X(r), Y(r), c); for (const k of st.ways) A.hoop(g, ...half(k), k[2], k[1] - k[0] === 4, c); }
+function draw(g, { st, s, p, c, now, hold }) {
+  A.water(g, 11, p.w, 342, 558 - p.w, c, now); for (const r of st.lid || []) A.stop(g, X(r), Y(r), c); st.clamps.forEach(([r, w]) => A.clamp(g, X(r), Y(r), w, st.at.some((_, i) => s[3 + 2 * i] === r && s[4 + 2 * i] === w), c));
+  const L = st.at.map((_, i) => i).sort((a, b) => (String(a) === hold) - (String(b) === hold)); for (const i of L) A.sleeve(g, p[i + '.x'], p[i + '.y'], p['n' + i], c, String(i) === hold); if (st.lid) A.cover(g, p.lx, p.ly, c);
+  if (st.slit) { st.slit.forEach((r, i) => A.slit(g, X(r), Y(r), p['o' + i], c)); A.friend(g, p.mx, p.my, c); } [1, -1].forEach((z, i) => A.key(g, ...KEY[i], z > 0, c, s[0] + z < 0 || s[0] + z > 3));
+}
+export default frame({ R, SAY, H, pose, handles, tells, scene, draw, hear: ([a]) => a === 'w' ? 'wave' : a === 'lid' ? 'creak' : 'hit' });
