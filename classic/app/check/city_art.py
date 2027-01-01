@@ -1,5 +1,5 @@
 """The strips between the towns, the roads over them and the small picture of the whole city.   python3 check/city_art.py <folder of Gebti's R70> [pictures to look at]
-The roads and the houses are his (ROADS, PLACES); the ground of the strips is put together from his towns until GAP is complete.
+The roads and the houses are his (ROADS, PLACES); the ground of the strips is his GAP, over the edges of the two towns.
 """
 import json,random,subprocess,sys
 from pathlib import Path
@@ -20,42 +20,17 @@ def blob(w,h,f):  # a soft-edged mask
 def put(im,src,x,y,m):  # across the seam of a strip that repeats
     for Y in(y,y-3600,y+3600):
         if -src.height<Y<3600:im.paste(src,(x,Y),m)
-# clean ground, x y w h in a town, and single trees with their radius
-SAND=(1,[(40,6800,520,380),(620,6800,520,380),(860,6800,520,380)])
-TREE={'port':[(0,595,4073,60),(0,1200,4103,58)],'leaf':[(2,160,2460,112),(2,275,2945,125),(2,432,2860,118),(2,900,2540,100),(2,375,3440,100),(2,1240,2838,112),(2,1305,3210,120)],'pine':[(3,1345,7050,120),(3,310,7065,110),(3,985,7060,105)],'palm':[(5,75,250,70),(5,75,250,62)]}
-def tree(d,t,x,y,r):
-    w=r*2;im=town(t,d).crop((x-r,y-r,x+r,y+r));return im,blob(w,w,max(5,r//11))
 def ground(k,d):
-    rnd=random.Random(70+k);im=Image.new('RGB',(GAP,3600))
-    if k in(0,1):
-        s=town(1,d).crop((20,6790,20+GAP,7150));ys=range(0,3600,360)
-        for j,y in enumerate(ys):im.paste(s.transpose(Image.FLIP_LEFT_RIGHT) if j%2 else s,(0,y))
-        # the joints of the slabs run on; a few loose patches hide that the ground repeats
-        for _ in range(26):
-            x0=rnd.randrange(20,1100);p=town(1,d).crop((x0,6820,x0+260,7040));put(im,p,rnd.randrange(-60,360),rnd.randrange(0,3600),blob(260,220,34))
-        kinds,n=('port' if k==0 else 'leaf',20)
-    elif k==4:
-        s=town(0,d).crop((690,4010,1050,4150));
-        for y in range(0,3600,125):
-            for x in range(0,GAP,330):im.paste(s,(x,y))
-        for _ in range(70):
-            p=town(0,d).crop((700,4012,960,4150));put(im,p,rnd.randrange(-80,420),rnd.randrange(0,3600),blob(260,138,28))
-        kinds,n='palm',30
-    else:
-        a=town(2,d);im.paste(a.resize((1,1),box=(1010,3110,1140,3260)).resize((GAP,3600)),(0,0))
-        for _ in range(1500):
-            x,y,w,h=rnd.choice([(465,2985,150,150),(465,3020,150,140),(1010,3110,130,150)]);p=a.crop((x,y,x+w,y+h));
-            if rnd.random()<.5:p=p.transpose(Image.FLIP_LEFT_RIGHT)
-            put(im,p,rnd.randrange(-80,GAP),rnd.randrange(0,3600),blob(w,h,24))
-        kinds,n=('leaf' if k==2 else 'pine'),34
-    # trees, away from the roads (600, 1800, 3000) and from the two quiet places (1200, 2400)
-    done=[]
-    for _ in range(4000):
-        if len(done)>=n:break
-        t,x,y,r=rnd.choice(TREE[kinds]+(TREE['leaf'] if kinds=='pine' else []));X,Y=rnd.randrange(r-30,GAP-r+30),rnd.randrange(0,3600)
-        if min(abs(Y-h) for h in(600,1800,3000))<r+112 or any(abs(Y-h)<230+r*.6 and abs(X-280)<170+r for h in(1200,2400)) or any((X-a)**2+min(abs(Y-b),3600-abs(Y-b))**2<(r+c)**2*.92 for a,b,c in done):continue
-        done.append((X,Y,r));i,m=tree(d,t,x,y,r);put(im,i,X-r,Y-r,m)
-    return im
+    """his strip, whole and not stretched. Its edge is ragged, and under it the grounds of the two towns go on, so that neither ends in a straight line"""
+    im=Image.new('RGB',(GAP,7200));w=110
+    for side,t in(('l',k),('r',k+1)):
+        a=town(t,d).crop((TW-w,0,TW,7200) if side=='l' else (0,0,w,7200)).transpose(Image.FLIP_LEFT_RIGHT);im.paste(a,(0 if side=='l' else GAP-w,0))
+    g=_(f'GAP_{k+1}_{d}');a=np.asarray(g).astype(float);rgb,al=a[...,:3],a[...,3:]
+    # the colour of its bare ground is led half the way to that of the towns beside it; trees and flowers, which are far from it, keep theirs
+    spot=rgb[1000:1400,160:400].reshape(-1,3);own=np.median(spot,0);to=np.mean([np.median(np.asarray(town(*t[0]).crop(t[1])).reshape(-1,3),0) for t in NEXT(k,d)],0);far=np.sqrt((((rgb-own)/np.array([1,1,1]))**2).sum(-1,keepdims=True));near=np.exp(-(far/95)**2);rgb=np.clip(rgb+(to-own)*PULL[k]*near,0,255)
+    g=Image.fromarray(np.dstack([rgb,al]).astype('uint8'),'RGBA');[im.paste(g,(0,y),g) for y in(0,3600)];return im
+NEXT=lambda k,d:{0:[((1,d),(300,6800,900,7100)),((0,d),(700,4010,860,4140))],1:[((1,d),(300,6800,900,7100)),((1,d),(300,6800,900,7100)),((2,d),(1010,3110,1140,3260))],2:[((2,d),(1010,3110,1140,3260)),((3,d),(900,5050,1050,5200))],3:[((3,d),(900,5050,1050,5200)),((4,d),(300,6940,700,7100))],4:[((0,d),(700,4010,860,4140)),((5,d),(600,2900,700,2990))]}[k]
+PULL={0:.8,1:.75,2:.55,3:.5,4:.5}
 def stroke(size,lines,w,o,flare=()):
     m=Image.new('L',(size[0]*2,size[1]*2),0);g=ImageDraw.Draw(m)
     for l in lines:
@@ -108,7 +83,7 @@ if __name__=='__main__':
     for d in('day','night'):
         big=Image.new('RGB',(6*COL-GAP,7200));over=[]
         for k in range(5):
-            p=T/f'parts/gap{k+1}/art';p.mkdir(parents=True,exist_ok=True);im=ground(k,d);im.save(p/f'gap_{d}.webp',quality=82,method=6);big.paste(im,(k*COL+TW,0));big.paste(im,(k*COL+TW,3600))
+            p=T/f'parts/gap{k+1}/art';p.mkdir(parents=True,exist_ok=True);im=ground(k,d);[im.crop((0,h*3600,GAP,h*3600+3600)).save(p/f'gap_{c}_{d}.webp',quality=82,method=6) for h,c in enumerate('ab')];big.paste(im,(k*COL+TW,0))
             for i,o in enumerate(C['links']):
                 if o['k']!=k:continue
                 l,(x,y)=link(i,d);l.save(p/f'l{i}_{d}.webp',quality=84,method=6);over.append((l,x,y))

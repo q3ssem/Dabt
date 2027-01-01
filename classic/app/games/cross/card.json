@@ -4,7 +4,7 @@
   "brief": "هدوء تفكر فيه، وزحمة تسابقها، ومراحل رمضان",
   "world": "city",
   "order": 11,
-  "ver": "1.6.0",
+  "ver": "1.7.0",
   "tags": [
     "منطق",
     "سيارات",
@@ -34,12 +34,12 @@
   "save": 1,
   "label": {
     "count": "done",
-    "of": 90
+    "of": 100
   },
   "first": "/parts/p1/",
   "later": ["parts/", "sfx/ramadan", "art/ramadan"],
   "limit": {
-    "kb": 14000,
+    "kb": 18000,
     "part": 1600,
     "openMs": 2500
   }

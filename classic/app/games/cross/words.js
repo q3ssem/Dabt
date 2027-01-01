@@ -1,4 +1,5 @@
 // the words of the first screen, where the way of playing is chosen
+export const TWO = ['حي النهر', 'سوق الذهب'];
 export const RAMADAN = ['حي الفوانيس', 'سوق الإفطار', 'ساحة المسجد', 'حارة القرقيعان', 'ليلة العيد'];
 export default {
   ram: ['رمضان', 'عشرون مرحلة صعبة في خمسة أحياء مزيّنة، ومعها موسيقى'],

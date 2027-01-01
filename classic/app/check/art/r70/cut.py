@@ -26,3 +26,12 @@ for n in range(1,6):
 for d,s in(('day',''),('night','-n')):op(f'RAM_COVER_{d}').convert('RGB').resize((1056,800),Image.LANCZOS).save(R/f'games/cross/art/ramadan{s}.webp',quality=80,method=6)
 D=clean(op('RAM_DECO'));L=[D.crop((x-116,96,x+116,328)) for x in(146,438,729,1021)];sheet(L,4,84,84,'games/cross/art/lanterns.webp',88)
 L=grid(clean(op('LOADS')),3,2);L=[c.crop((46,46,466,466)) for c in L];sheet(L,6,144,144,'games/taxi/art/loads.webp',88)
+# two crossings, and the postcards
+road2=np.maximum(np.clip(np.minimum(X-741,1117-X)/5,0,1),np.maximum(np.clip(np.minimum(Y-616,944-Y)/5,0,1),np.clip(np.minimum(Y-1654,1982-Y)/5,0,1)))[...,None]
+for n in(1,2):
+    (R/f'games/cross/parts/t{n}/art').mkdir(parents=True,exist_ok=True)
+    for d in('day','night'):
+        a=np.asarray(op(f'TWO_{n}_{d}').convert('RGB')).astype(float)
+        if d=='night':g=a.mean(-1,keepdims=True);m=g[1000:1600,800:1060].mean();a=a*(1-road2)+np.clip((g-m)*1.1+np.array([39,36,42.]),0,255)*road2
+        Image.fromarray(a.astype('uint8')).resize((1290,1939),Image.LANCZOS).save(R/f'games/cross/parts/t{n}/art/t{n}_{d}.webp',quality=82,method=6)
+for k,q in[(f'RAM_{n}',f'r{n}') for n in range(1,6)]+[('TWO_1','t1'),('TWO_2','t2')]:op(f'CARD_{k}').convert('RGB').resize((900,600),Image.LANCZOS).save(R/f'games/cross/parts/{q}/art/card.webp',quality=82,method=6)

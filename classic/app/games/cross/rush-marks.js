@@ -2,7 +2,7 @@
 import { art, tint } from '../../engines/ink/2.js'; import { AHEAD, RIGHT, DIR } from './rush-sim.js';
 const INK = '#2a1a12', Q = Math.PI / 2;
 // the colours are those of the place: painted wood and enamel, not lamps
-const PALE = '#fff3d6', FACE = { plain: null, still: null, go: '#4fa04a', no: '#c4412c', rush: '#f2b62e', turn: '#2c6d94' };
+const PALE = '#fff3d6', FACE = { plain: null, still: null, go: '#4fa04a', no: '#c4412c', rush: '#f2b62e', turn: '#2c6d94', /* leaves by the other crossing */ far: '#8b2f86' };
 /** an arrow that is painted with one stroke, for a car that looks up. t: 0 straight on, 1 to the right, -1 to the left */
 function arrow(q, t, col, edge, k = 1, wide = 2.6) {
   q.save(); q.scale((t < 0 ? -1 : 1) * k, k); q.lineCap = q.lineJoin = 'round'; const stem = () => { q.beginPath(); if (t) { q.moveTo(-3.5, 5.6); q.lineTo(-3.5, .8); q.quadraticCurveTo(-3.5, -2.2, -.4, -2.2); q.lineTo(1.2, -2.2); } else { q.moveTo(0, 5.8); q.lineTo(0, -1); } }, head = () => { q.beginPath(); if (t) { q.moveTo(1, -6.6); q.quadraticCurveTo(4.6, -4.8, 6.9, -2.2); q.quadraticCurveTo(4.6, .4, 1, 2.2); } else { q.moveTo(-4.7, -.9); q.quadraticCurveTo(-2.6, -4.4, 0, -6.8); q.quadraticCurveTo(2.6, -4.4, 4.7, -.9); } q.closePath(); };
