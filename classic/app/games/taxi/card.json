@@ -4,7 +4,7 @@
   "brief": "أوصل الجميع قبل أن ينفد الوقود",
   "world": "city",
   "order": 10,
-  "ver": "2.3.0",
+  "ver": "3.0.0",
   "tags": [
     "منطق",
     "تاكسي",
@@ -33,13 +33,17 @@
   "save": 1,
   "label": {
     "count": "done",
-    "of": 30
+    "of": 35
   },
-  "first": "/parts/port/",
-  "later": ["parts/", "art/r", "art/w"],
+  "first": "/parts/(frame|port|coast)/",
+  "later": [
+    "parts/",
+    "art/r",
+    "art/w"
+  ],
   "limit": {
-    "kb": 17000,
-    "part": 1600,
+    "kb": 20000,
+    "part": 4700,
     "openMs": 2500
   }
 }

@@ -1,6 +1,6 @@
 // Quiet life round the streets: a cat that sleeps, a cloth in the wind, a boat on its rope, a dove that sits on a roof and now and then flies over to another roof of its own block; and once in a while a flock that crosses the sky. Never more than three in sight, never over a street.
 // The crossing (both modes) and the taxi share it. With less motion asked for, everything lies still. Also here: the car that belongs to a place, and the officer.
-import MAP from './1/extra.js'; import { WHO, FOLK, TOWNS } from './1/folk.js'; import { art, tint } from '../ink/2.js'; import { gone } from '../lab/4/art.js';
+import MAP from './1/extra.js'; import { WHO, FOLK } from './1/folk.js'; import { art, tint } from '../ink/2.js'; import { gone } from '../lab/4/art.js';
 let wait = null; gone.add(() => { wait = null; });
 const cells = (file, name, cols, n, s) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { for (let k = 0; k < n; k++) { const c = document.createElement('canvas'); c.width = c.height = s; c.getContext('2d').drawImage(i, k % cols * s, Math.floor(k / cols) * s, s, s, 0, 0, s, s); art[name + k] = c; } ok(); }; i.onerror = () => no(Error(file)); i.src = new URL(`./1/${file}.webp`, import.meta.url).href; });
 export const load = () => wait ||= Promise.all([cells('folk', 'folk', 4, 16, 128), cells('birds', 'bird', 4, 16, 104), extra()]).catch(e => { wait = null; throw e; });
@@ -18,15 +18,7 @@ export const CROSS = {
   // two crossings: by the river, and the gold market
   t1: [['cat', 296, 336, .3], ['dove', 336, 300, 32, 46]], t2: [['cat', 302, 90, .2], ['dove', 100, 300, 34, 46]],
 };
-export const TALL = {
-  port: [['boat', 27, 300, .05, 0], ['cat', 245, 190, .3], ['dove', 245, 330, 64, 30], ['boat', 24, 905, -.05, 2], ['dove', 225, 890, 50, 60], ['cat', 225, 1880, -.4], ['dove', 300, 1720, 40, 40]],
-  works: [['cat', 270, 400, .4], ['dove', 205, 400, 66, 50], ['cat', 190, 1298, 1.57], ['dove', 220, 1290, 70, 40], ['cat', 205, 1862, .2]],
-  farms: [['cat', 268, 268, .2], ['dove', 262, 250, 40, 70], ['dove', 190, 1300, 50, 40], ['dove', 240, 1665, 26, 40]],
-  woods: [['cat', 180, 240, .3], ['dove', 212, 230, 70, 46], ['boat', 250, 640, .7, 2], ['cat', 235, 1900, -.3], ['dove', 245, 1900, 50, 32]],
-  towers: [['cat', 280, 232, .2], ['dove', 212, 245, 70, 50], ['cat', 212, 815, 0], ['dove', 212, 800, 66, 60], ['awning', 283, 1252, .27], ['dove', 200, 1440, 60, 60], ['dove', 212, 1930, 66, 50]],
-  coast: [['boat', 400, 300, .1, 0], ['cat', 130, 215, .2], ['dove', 178, 282, 40, 52], ['boat', 400, 1480, -.1, 1], ['dove', 165, 870, 30, 70], ['cat', 228, 1950, .3], ['dove', 165, 1855, 30, 50]],
-};
-for (const k in FOLK) CROSS[k].folk = FOLK[k]; for (const k in TOWNS) TALL[k].folk = TOWNS[k];
+for (const k in FOLK) CROSS[k].folk = FOLK[k];
 const SIZE = { cat: [10, 12], awning: [46, 54], boat: [30.8, 35], dove: [15.5, 18.5], folk: [32, 38] }, INK = '20,12,8', Q = Math.PI / 2, ROUND = 19, FLY = 3.6, TAU = Math.PI * 2; // a dove has its wings as wide as a quarter of a car
 const set = (g, n, x, y, w, r, far, night, a = .36) => { const i = art[n], h = w * i.height / i.width, put = (p, X, Y, al) => { g.save(); g.globalAlpha *= al; g.translate(X, Y); g.rotate(r); g.drawImage(p, -w / 2, -h / 2, w, h); g.restore(); }; put(tint(n, 1, INK), x + far * .6, y + far, a); put(night ? tint(n, .3, '16,20,66') : i, x, y, 1); };
 /** one after another, slowly. now: milliseconds; still: nothing moves; big: the measure of the taxi; from, to: what is in sight */
@@ -62,3 +54,5 @@ export function pulse(wake) { let h = 0; return ms => { if (ms === 0) return tru
 export const officer = (g, pose, x, y, w, night) => { if (art.o_stand) set(g, 'o_' + pose, x, y, w, Q * 2.5, 1.8, night, .4); };
 /** the small bus of every other place is here the van that belongs to it: its picture's name */
 export const van = place => 'v' + (typeof place === 'string' ? place.slice(1) : place || 1);
+/** rain over the glass: thin slanting strokes and rings where drops fall. x, y, w, h: what of the glass */
+export function rain(g, now, x, y, w, h, night, still) { const t = still ? 0 : now / 1000; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = night ? 'rgba(20,26,60,.2)' : 'rgba(52,70,104,.2)'; g.fillRect(x, y, w, h); g.lineCap = 'round'; g.strokeStyle = night ? 'rgba(190,206,255,.34)' : 'rgba(236,244,255,.5)'; const f = (i, k) => { const v = Math.sin(i * 91.7 + k * 47.3) * 43758.5; return v - Math.floor(v); }; for (const [n, l, sp, lw] of [[34, 15, 620, 1.1], [18, 24, 860, 1.6]]) { g.lineWidth = lw; g.beginPath(); for (let i = 0; i < n; i++) { const H = h + 60, Y = (f(i, n) * H + t * sp * (.85 + .3 * f(i, 2))) % H - 30, turn = Math.floor((f(i, n) * H + t * sp * (.85 + .3 * f(i, 2))) / H), X = (f(i + turn * 7, 3) * (w + 60) - Y * .16 + w) % (w + 60) - 20; g.moveTo(x + X, y + Y); g.lineTo(x + X - l * .18, y + Y + l); } g.stroke(); } g.lineWidth = 1.2; for (let i = 0; i < 14; i++) { const q = t * 1.5 + f(i, 5), k = Math.floor(q), a = q - k; g.globalAlpha = (1 - a) * .7; g.beginPath(); g.ellipse(x + f(i, k + 9) * w, y + f(i, k + 21) * h, 1 + a * 7, .6 + a * 4.6, 0, 0, 7); g.stroke(); } g.restore(); }

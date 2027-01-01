@@ -36,8 +36,8 @@ export default [
   {place: 5, seed: 275, start: [5,3,3,6], flow: 16, gap: 1.45, streets: [1.3,1,1,1.3], waves: [[5.19,0,12,0.63],[13.62,2,7,0.63],[22.05,1,7,0.63],[30.47,3,12,0.63]], turns: 0.45, kinds: [2,2,1,2], rush: 4, amb: [[6,1],[16.3,0],[26.6,3]], gates: [[9,'shut',1,6.5]]},
   // the clock tower: the bell, and all the others
   {place: 6, seed: 286, start: [4,3,3,4], flow: 17, gap: 1.36, streets: [1.3,1,1,1.3], waves: [[5.64,0,14,0.54],[14.61,2,9,0.54],[23.58,3,14,0.54]], turns: 0.45, kinds: [2,2,1,2], rush: 4, bells: [14], toll: 2, long: 9},
-  {place: 6, seed: 297, start: [5,2,2,4], flow: 17, gap: 1.4, streets: [1.3,1,1,1.3], waves: [[5.52,0,13,0.55],[14.34,3,13,0.55],[23.17,1,8,0.55]], turns: 0.45, kinds: [2,2,1,2], rush: 3, bells: [14], toll: 2, gates: [[7,'walk',3,4.4]]},
+  {place: 6, wet: 1, seed: 297, start: [5,2,2,4], flow: 17, gap: 1.4, streets: [1.3,1,1,1.3], waves: [[5.52,0,13,0.55],[14.34,3,13,0.55],[23.17,1,8,0.55]], turns: 0.45, kinds: [2,2,1,2], rush: 3, bells: [14], toll: 2, gates: [[7,'walk',3,4.4]]},
   {place: 6, seed: 308, start: [4,3,3,5], flow: 16, gap: 1.47, streets: [1.3,1,1,1.3], waves: [[5.52,2,7,0.58],[14.34,1,7,0.58],[23.17,3,12,0.58]], turns: 0.45, kinds: [2,2,1,2], rush: 3, bells: [13,30], toll: 2, gates: [[9,'shut',3,6.5]], long: 9},
-  {place: 6, seed: 319, start: [5,2,3,4], flow: 16, gap: 1.52, streets: [1.3,1,1,1.3], waves: [[5.4,0,12,0.6],[14.08,3,12,0.6],[22.76,2,8,0.6]], turns: 0.45, kinds: [2,2,1,2], rush: 3, bells: [13,30], toll: 2, amb: [[6,0]], gates: [[7,'walk',3,4.4]]},
+  {place: 6, wet: 1, seed: 319, start: [5,2,3,4], flow: 16, gap: 1.52, streets: [1.3,1,1,1.3], waves: [[5.4,0,12,0.6],[14.08,3,12,0.6],[22.76,2,8,0.6]], turns: 0.45, kinds: [2,2,1,2], rush: 3, bells: [13,30], toll: 2, amb: [[6,0]], gates: [[7,'walk',3,4.4]]},
   {place: 6, seed: 330, start: [5,3,3,5], flow: 15, gap: 1.55, streets: [1.3,1,1,1.3], waves: [[5.22,1,6,0.74],[13.68,0,8,0.74],[22.15,2,6,0.74],[30.61,3,8,0.74]], turns: 0.45, kinds: [2,2,1,2], rush: 4, bells: [13,30], toll: 3, amb: [[6,1]], gates: [[9,'shut',1,6.5]], long: 9}
 ];

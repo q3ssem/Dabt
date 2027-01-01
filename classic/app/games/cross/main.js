@@ -1,7 +1,7 @@
 // One card, two ways of playing: the quiet one and the rush. Here one is chosen; the way home from either leads back to this choice. Each keeps its own progress, side by side in the one save of the game.
 import T, { TWO, RAMADAN } from './words.js'; import { album } from '../../engines/lab/4/album.js'; import { voices } from '../../engines/street/1/credits.js'; import { drop } from '../../engines/lab/4/art.js';
 import { start as quiet } from './quiet.js'; import { start as rush } from './rush-game.js'; import { start as ramadan } from './ramadan.js'; import { icon } from './icons.js';
-const door = self.door, real = { on: door.on, save: door.save, take: door.take, exit: door.exit, ready: door.ready }, OF = { cross: 50, rush: 30, ram: 20 }, SUM = OF.cross + OF.rush + OF.ram, SIGN = { cross: 'q', rush: 'r', ram: 'm' }, OPEN = { cross: quiet, rush, ram: ramadan };
+const door = self.door, real = { on: door.on, save: door.save, take: door.take, exit: door.exit, ready: door.ready }, OF = { cross: 60, rush: 30, ram: 20 }, SUM = OF.cross + OF.rush + OF.ram, SIGN = { cross: 'q', rush: 'r', ram: 'm' }, OPEN = { cross: quiet, rush, ram: ramadan };
 const today = () => { const t = new Date(); return t.getFullYear() * 1e4 + (t.getMonth() + 1) * 100 + t.getDate(); };
 (async () => {
   const init = await door.init, sv = init.save && typeof init.save === 'object' ? init.save : {}; sv.set = 1; sv.done ||= {}; sv.cards ||= {}; if (sv.birds === false) door.settings.birds = false;

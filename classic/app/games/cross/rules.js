@@ -13,7 +13,8 @@ export function squares(map, a, b) {
   else { const down = low(b); w = [...turn(A, down ? 'S' : 'N').map(q => (down ? 'u' : 'l') + q), down ? 'down' : 'up', ...turn(down ? 'N' : 'S', B).map(q => (down ? 'l' : 'u') + q), 'out' + b]; }
   ways.set(id, w); return w;
 }
-export const touch = (st, [a, b], [c, d]) => a === c || squares(st.map, a, b).some(q => squares(st.map, c, d).includes(q));
+/* mud: a street under mud. Who leaves it goes slowly, and so has a signal alone */
+export const touch = (st, [a, b], [c, d]) => a === c || (st.mud !== undefined && (a === st.mud || c === st.mud)) || squares(st.map, a, b).some(q => squares(st.map, c, d).includes(q));
 export const fresh = st => ({ p: st.in.map(() => 0), g: [], n: 1 });
 export const exit = (st, s, i) => st.in[i]?.[s.p[i]] ?? -1;
 /* pair: [[street, place in its row], [street, place]]: two cars of one wedding. They go together, at one touch, in one signal, and only when both stand first. amb: [street, place, signal]: an ambulance that must be gone in that signal at the latest */

@@ -18,11 +18,3 @@ export const FOLK = {
   t2: [['elder', 340, 290, 0], ['sweeps', 70, 556, 0]],
   r5: [['kids', 122, 452, 0], ['elder', 330, 590, 0]]
 };
-export const TOWNS = {
-  port: [['angler', 62, 560, -Q], ['kids', 268, 606, 0], ['joiner', 300, 1512, 0], ['greens', 250, 1206, 0]],
-  works: [['mends', 322, 812, 0], ['kids', 306, 1836, 0], ['mends', 128, 1606, 0], ['sweeps', 212, 2058, 0]],
-  farms: [['farmer', 216, 384, 0], ['farmer', 206, 1676, 0], ['waters', 206, 1590, 0], ['kids', 190, 690, 0], ['greens', 222, 1000, 0]],
-  woods: [['elder', 246, 1446, -Q], ['angler', 306, 536, Math.PI], ['joiner', 236, 1246, 0], ['waters', 284, 1858, 0]],
-  towers: [['kids', 212, 300, 0], ['sweeps', 244, 842, 0], ['waters', 130, 820, 0]],
-  coast: [['elder', 352, 640, Q], ['kids', 352, 820, 0], ['nets', 186, 1790, 0], ['greens', 182, 850, 0], ['angler', 352, 1340, Q]]
-};
