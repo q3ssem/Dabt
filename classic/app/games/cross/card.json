@@ -4,7 +4,7 @@
   "brief": "وضعان: هدوء تفكر فيه، وزحمة تسابقها",
   "world": "city",
   "order": 11,
-  "ver": "1.2.0",
+  "ver": "1.3.0",
   "tags": [
     "منطق",
     "سيارات",
@@ -34,7 +34,7 @@
   "save": 1,
   "label": {
     "count": "done",
-    "of": 60
+    "of": 70
   },
   "first": "/parts/p1/",
   "later": "parts/",

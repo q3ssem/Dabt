@@ -18,10 +18,10 @@ export function roads(g, night) {
 }
 /** the picture stands still, so it is painted once on a sheet of its own */
 export function scene(g, v, night) {
-  const c = night ? '45,48,104' : '196,138,92', i = art.place; g.fillStyle = `rgb(${c})`; g.fillRect(v.x, v.y, v.w, v.h); g.save(); g.beginPath(); g.rect(v.x, Math.max(0, v.top), v.w, PH); g.clip();
-  for (let u = Math.floor(v.x / PW); u * PW < v.x + v.w; u++) { const m = u & 1; g.save(); g.translate((u + (m ? 1 : 0)) * PW, 0); g.scale(m ? -1 : 1, 1); g.drawImage(i, 0, 0, PW + .3, PH + .3); g.restore(); } roads(g, night);
-  const fade = (x0, x1, x, w) => { if (w <= 0) return; const q = g.createLinearGradient(x0, 0, x1, 0); q.addColorStop(0, `rgba(${c},.35)`); q.addColorStop(1, `rgba(${c},.97)`); g.fillStyle = q; g.fillRect(x, 0, w, PH); }, R = v.x + v.w; fade(0, -50, v.x, -v.x); fade(PW, PW + 50, PW, R - PW); corners(g, night); g.restore();
-  g.fillStyle = night ? 'rgba(255,214,140,.55)' : 'rgba(58,40,30,.75)'; g.fillRect(v.x, v.top - 1, v.w, 1.6); if (PH < v.y + v.h) g.fillRect(v.x, PH - .6, v.w, 1.6);
+  const c = night ? '45,48,104' : '196,138,92', i = art.place; g.fillStyle = `rgb(${c})`; g.fillRect(v.x, v.y, v.w, v.h); g.save(); g.beginPath(); g.rect(v.x, Math.max(0, v.top), v.w, PH * 2); g.clip(); // on a tall glass the picture goes on below as its mirror
+  for (let u = Math.floor(v.x / PW); u * PW < v.x + v.w; u++) { const m = u & 1; g.save(); g.translate((u + (m ? 1 : 0)) * PW, 0); g.scale(m ? -1 : 1, 1); g.drawImage(i, 0, 0, PW + .3, PH + .3); if (v.y + v.h > PH) { g.translate(0, PH * 2); g.scale(1, -1); g.drawImage(i, 0, 0, PW + .3, PH + .3); } g.restore(); } roads(g, night);
+  const fade = (x0, x1, x, w) => { if (w <= 0) return; const q = g.createLinearGradient(x0, 0, x1, 0); q.addColorStop(0, `rgba(${c},.35)`); q.addColorStop(1, `rgba(${c},.97)`); g.fillStyle = q; g.fillRect(x, 0, w, PH * 2); }, R = v.x + v.w; fade(0, -50, v.x, -v.x); fade(PW, PW + 50, PW, R - PW); corners(g, night); g.restore();
+  g.fillStyle = night ? 'rgba(255,214,140,.55)' : 'rgba(58,40,30,.75)'; g.fillRect(v.x, v.top - 1, v.w, 1.6);
 }
 /* ---------- cars ---------- */
 const Q = Math.PI / 2, K = 37 / (409 * .42), INKED = '20,12,8';
@@ -91,20 +91,20 @@ export function draw(g, v, R, F, now, { night, calm }) {
   const blind = !!R.st.blind;
   const beat = calm ? .5 : .5 + .5 * Math.sin(now / 210), can = [null, null, null, null], fronts = new Map();
   for (let i = 0; i < 8; i++) { const c = R.front(i >> 1, i & 1); if (!c) continue; const k = blind ? 'turn' : R.arm[i] > 0 || R.clear[i] ? 'go' : 'no'; fronts.set(c, k); if (!R.end && !blind) can[i >> 1] = k === 'go' || can[i >> 1] === 'go' ? 'go' : 'no'; }
-  g.save(); g.beginPath(); g.rect(v.x, Math.max(0, v.top), v.w, PH - Math.max(0, v.top)); g.clip();
+  g.save(); g.beginPath(); g.rect(v.x, Math.max(0, v.top), v.w, PH * 2); g.clip();
   life.draw(g, life.CROSS[here], now, { night, still: calm }); life.officer(g, R.end?.why === 'won' ? 'salute' : R.gates.some(q => q.kind === 'walk' && q.on) ? 'raise' : 'stand', BX1 + 47, BY0 - 23, 26.2, night);
   // the lanes of a street that is nearly full glow red under its cars
   for (let a = 0; a < 4; a++) { const h = R.end?.why === 'full' && R.end.a === a ? .55 : F.full[a] >= .8 ? .16 + .2 * beat + (R.over[a] ? .12 : 0) : 0; if (!h) continue; const q = strip(a), W = q.dx ? (S.BOX.y1 - S.BOX.y0) * 2 / 3 : (S.BOX.x1 - S.BOX.x0) * 2 / 3; g.fillStyle = `rgba(226,48,24,${h})`; if (q.dx) g.fillRect(q.dx > 0 ? q.x - 6 : -60, a === 1 ? S.BOX.y1 - W : S.BOX.y0, q.dx > 0 ? 500 : q.x + q.w + 66, W); else g.fillRect(a === 0 ? S.BOX.x0 : S.BOX.x1 - W, q.dy > 0 ? q.y - 6 : -20, W, q.dy > 0 ? PH : q.y + q.h + 26); }
   for (const c of R.cars) if (c.st === 'go' && c.s < c.w.free && c.age < 1.2) trail(g, c, c.rush ? '#ffd23c' : '#d6f7bf', Math.min(.85, (1.2 - c.age) * 2));
   gauges(g, R, F, now, calm);
   for (const q of R.gates) { q.id ??= Math.floor(q.len * 7 + R.t); if (q.kind === 'shut') barrier(g, q, now, night); }
-  const L = [...R.cars].sort((p, q) => p.y - q.y), folk = R.gates.filter(q => q.kind === 'walk').flatMap(q => people(q, now, calm)).sort((p, q) => p.y - q.y); if (night) { const h = lamps(); for (const c of L) if (c.st !== 'bump') g.drawImage(h, c.x + Math.cos(c.h) * 27 - 17, c.y + Math.sin(c.h) * 27 - 17, 34, 34); }
+  const L = [...R.cars].sort((p, q) => p.y - q.y), folk = R.gates.filter(q => q.kind === 'walk').flatMap(q => people(q, now, calm)).sort((p, q) => p.y - q.y); if (night) { const h = lamps(); for (const c of L) if (c.st !== 'bump' && c.y < 656) g.drawImage(h, c.x + Math.cos(c.h) * 27 - 17, c.y + Math.sin(c.h) * 27 - 17, 34, 34); }
   for (const c of L) if (c.rush && c.st !== 'bump' && !c.paid) dashes(g, c, '#ffd23c', now, calm);
   for (const c of L) {
     while (folk.length && folk[0].y < c.y + 12) person(g, folk.shift(), night);
     if (c.st === 'bump') { const t = c.age, e = Math.min(1, t * 7), out = Math.max(0, (t - S.FREEZE + .34) / .34), p = { ...c, x: c.x + c.px * 5 * e, y: c.y + c.py * 5 * e }; if (c.tail) p.tail = { ...c.tail, x: c.tail.x + c.px * 5 * e, y: c.tail.y + c.py * 5 * e }; car(g, p, { night, up: out * 16, a: 1 - out * .999, big: 1 + out * .16, wob: calm ? 0 : Math.sin(t * 34) * .1 * Math.max(0, 1 - t * 2.4) }); continue; }
     const k = c.rush ? 'rush' : fronts.get(c) || 'plain', warned = c.st === 'in' && c.warned && !R.end && fronts.has(c), line = c.held ? '#fffaf0' : warned || c.auto && !c.paid && c.st === 'go' ? '#f59a2c' : c.rush && !c.paid ? '#ffd23c' : null, left = warned ? Math.max(0, Math.min(1, R.waits(c) / S.HINT)) : -1;
-    car(g, c, { night, kind: blind && k === 'plain' ? 'still' : R.end && c.st === 'in' ? 'plain' : k, r: fronts.has(c) || c.rush ? 8.8 : 7.2, wob: c.st === 'in' ? shiver(c, now, calm) : 0, left, line }); if (c.st === 'in' && !R.end) { flash(g, c, now, calm); toot(g, c, now, calm); }
+    car(g, c, { night, a: Math.max(0, Math.min(1, (668 - c.y) / 24)), kind: blind && k === 'plain' ? 'still' : R.end && c.st === 'in' ? 'plain' : k, r: fronts.has(c) || c.rush ? 8.8 : 7.2, wob: c.st === 'in' ? shiver(c, now, calm) : 0, left, line }); if (c.st === 'in' && !R.end) { flash(g, c, now, calm); toot(g, c, now, calm); }
     if (c.held) { g.beginPath(); g.arc(c.x, c.y - 30, 11, 0, 7); g.fillStyle = '#d23a26'; g.fill(); g.lineWidth = 2.4; g.strokeStyle = '#fff6e0'; g.stroke(); g.fillStyle = '#fff'; g.fillRect(c.x - 4.6, c.y - 35, 3.2, 10); g.fillRect(c.x + 1.4, c.y - 35, 3.2, 10); }
   }
   while (folk.length) person(g, folk.shift(), night);
