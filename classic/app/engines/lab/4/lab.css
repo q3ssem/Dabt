@@ -33,3 +33,13 @@ body{margin:0}
 .lab .how{display:block;width:100%;min-height:54px;margin-top:14px;border-radius:16px;background:var(--sea);color:var(--on);font-size:18px}
 /* five keys in the header: they stand closer, and the plate of the title gives them room */
 .lab.five .hd{gap:2px;inset-inline:6px}.lab.five .hd button{width:44px;height:46px}.lab.five .hd div{padding-inline:9px;flex:1 1 0;max-width:176px}
+
+/* the deck: one thin row above, and below one wooden board with the strip of the game and its keys. All between them is the game */
+.lab.deck .hd{inset:max(var(--sat,0px),4px) 5px auto;gap:1px}.lab.deck .hd button{width:44px;height:42px}.lab.deck .hd .key{width:39px;margin:auto}.lab.deck .hd .plate{height:40px;padding:0 9px;display:flex;align-items:center;max-width:none;flex:1 1 0;margin-inline-end:5px;border-image-width:11px}.lab.deck .hd .plate span{font-size:16px;line-height:1.2}.lab.deck .hd .plate small{display:none}
+.lab.deck .ft{inset:auto 0 0;width:auto;max-width:none;margin:0;padding:6px 8px max(var(--sab,0px),9px);display:block;background:#8a4a24 var(--tray) center top/max(170%,760px) calc(100% + 12px);border-top:2px solid #3a1c0c;box-shadow:0 -4px 12px #1a0a0466}
+.lab .gauge{max-width:500px;height:50px;margin:0 auto;padding:3px 7px;border:0 solid;border-image:var(--title) 46 fill/12px}.lab .gauge canvas{position:static;display:block;width:100%;height:100%;touch-action:manipulation}
+.lab .tools{display:flex;justify-content:space-around;max-width:440px;margin:3px auto 0}.lab.deck .tools button{width:78px;height:62px;display:grid;justify-items:center;align-content:center;gap:1px}.lab.deck .tools .key{width:42px}
+.lab.deck .tools span{color:#fff1d2!important;text-shadow:0 1px 2px #2a1208;font-weight:700;font-size:14px;line-height:1.15;white-space:nowrap}
+.lab.deck .say{inset:auto 14px calc(var(--ft,120px) + 8px)}.lab.deck .coach{inset:auto 10px calc(var(--ft,120px) + 8px)}
+:root[data-big] .lab.deck .hd button{min-width:46px;height:46px}:root[data-big] .lab.deck .hd .key{width:43px}:root[data-big] .lab.deck .tools button{height:74px}:root[data-big] .lab.deck .tools .key{width:52px}:root[data-big] .lab.deck .ft{height:auto}:root[data-left] .lab.deck .tools{flex-direction:row-reverse}
+@media (max-width:420px){.lab.deck .hd{gap:0}.lab.deck .hd button{width:42px}.lab.deck .hd .key{width:38px}.lab.deck .hd .plate{padding:0 9px;margin-inline-end:3px}.lab.deck .hd .plate span{font-size:14.5px}}
