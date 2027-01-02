@@ -1,6 +1,6 @@
 // The trace of what happened, painted: grooves with prints that slide in them, a row of arms above, and over the arms the track of the finder.
 // A tooth of brass on a print pushes up the arm that stands over it, a hook pulls it down, whichever groove it is in. Over every arm is a mark: how it must stand for the finder to pass. Where the arm was torn away, nothing may touch it.
-import * as R from './rules.js'; import SAY from './text.js'; import { load, put, back, spark, ring, ways, H } from './pieces.js'; import { clamp, rr } from '../../../../engines/lab/3/kit.js'; import { mate, badge, lock, line, mid as box, pal } from './hand.js';
+import * as R from './rules.js'; import SAY from './text.js'; import { load, put, back, spark, ring, ways, H } from './pieces.js'; import { clamp, rr } from '../../../../engines/lab/3/kit.js'; import { mate, badge, lock, line, mid as box, pal, folds } from './hand.js';
 const INK = '#3a2414', LIT = '#ffd84d', CREAM = '#fff1d2', S = 33.9, X0 = 29, X = c => X0 + (c + .5) * S, Y = r => 320.5 + r * 60, ARM = 266, MARK = 233, TRACK = 207, CART = 184, FX = f => X0 + f * S - 3;
 // the second showing: where the letters of the layer behind the screen stand, and the third: where the mate stands
 const HID = 553, MX = k => k ? 300 : 130, MY = H + 58; let more = 0;
@@ -51,6 +51,7 @@ function make(api) {
         if (n === 'x') { put(g, 'torn', x, ARM + 6, { ...o, w: 32, shade: 2 }); } else put(g, now_ === 'u' ? 'up' : now_ === 'd' ? 'down' : 'flat', x + (now_ === 'u' ? 4.5 : 5), ARM + (now_ === 'u' ? -3.5 : 3), { ...o, w: now_ === 'u' ? 36 : now_ === 'd' ? 38 : 39, shade: 2 });
         g.fillStyle = good ? LIT : night ? '#141a2c' : INK; g.strokeStyle = good ? INK : night ? '#9c8f6c' : '#f3dca6'; g.lineWidth = 1.8; rr(g, x - 12, MARK - 11, 24, 22, 7); g.fill(); g.stroke(); g.strokeStyle = good ? INK : CREAM; mark(g, n, x, MARK, 8);
       });
+      if (hold?.i >= 0) threads(g, s, live, hold.i, api.s, hold.go ? pos[hold.i] - api.s[hold.i] : 0);
       if (s.back) { badge(g, top ? 7 : 1, 15, MARK, 10, C, true); const k = 1 - Math.abs(2 * sh - 1); if (k > .01) { const w = 381 * k, a = top ? X0 - 4 + 381 - w : X0 - 4; g.fillStyle = C.wood2; g.strokeStyle = INK; g.lineWidth = 2; rr(g, a, 219, w, 72, 6); g.fill(); g.stroke(); } }
       if (s.clip) { s.clip.forEach((i, k) => { const on = api.s.at(-1) === k, x = X0 + pos[i] * S + 2, y = Y(s.prints[i].row) - 19; badge(g, k ? 5 : 4, x + 4, y, 10, C, on); if (!on) lock(g, x + 25, y, 10, C, C.coral); badge(g, k ? 5 : 4, MX(k) + 36, MY - 24, 12, C, on); box(g, MX(k), MY + 4, 70, 12, 6, C.wood, C.ink, 2); }); mate(g, mx, MY, 4, C); }
       put(g, 'end', 411, TRACK - 17, { ...o, shade: 2 }); const x = clamp(FX(fx), 22, 396); put(g, 'cart', x, CART, { ...o, shade: 3 });
@@ -61,9 +62,15 @@ function make(api) {
     }
   };
 }
+/** while a print is under the finger: a thread from each of its teeth to the arm it moves, and in red the arm where the next step would push and pull at once */
+function threads(g, s, live, i, at, off) {
+  const p = s.prints[i], one = (c, y0, t, bad) => { const x = X(c), y1 = ARM + 20; for (const [k, w] of [[INK, 7], [bad ? '#ff5a3c' : LIT, 3.6]]) { g.strokeStyle = k; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y1); const z = t === 'u' ? 1 : -1, y = t === 'u' ? y1 : y1 + 9; g.moveTo(x - 6, y + z * 6); g.lineTo(x, y); g.lineTo(x + 6, y + z * 6); g.stroke(); } };
+  [...p.teeth].forEach((t, j) => { if (t !== '.') { const c = live[i] + j; one(c, Y(p.row) - 17, t); for (const [k, w] of [[INK, 5], [LIT, 2.6]]) { g.strokeStyle = k; g.lineWidth = w; rr(g, X(c) - 16, ARM - 17, 32, 34, 8); g.stroke(); } } });
+  const z = Math.sign(off); if (!z) return; const e = R.jam(s, at, i, live[i] + z); if (!e || e.by < 0 || s.prints[e.by].row === p.row) return; const o = s.prints[e.by]; one(e.c, Y(p.row) - 17, p.teeth[e.c - live[i] - z], true); one(e.c, Y(o.row) - 17, o.teeth[e.c - live[e.by]], true); g.strokeStyle = INK; g.lineWidth = 7; rr(g, X(e.c) - 16, ARM - 17, 32, 34, 8); g.stroke(); g.strokeStyle = '#ff5a3c'; g.lineWidth = 4; g.stroke();
+}
 /** the letters of the layer that the screen hides now, and whether the first was passed */
 function hidden(g, s, top, past, C, night) {
   box(g, 215, HID, 400, 32, 9, night ? '#1b2136' : '#5a3416', night ? '#76694a' : '#b98d45', 2); badge(g, top ? 1 : 7, 28, HID, 10, C); [...(top ? s.need : s.back)].forEach((n, c) => { if (n === '.') return; g.fillStyle = night ? '#0d1120' : INK; rr(g, X(c) - 11, HID - 11, 22, 22, 6); g.fill(); g.strokeStyle = CREAM; mark(g, n, X(c), HID, 7); });
   if (past) { const y = top ? HID : MARK; line(g, [[394, y], [400, y + 6], [410, y - 7]], INK, 8); line(g, [[394, y], [400, y + 6], [410, y - 7]], LIT, 4); }
 }
-export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#a8692e', night: '#1a1c30' }, top: -26, get bottom() { return H + more; }, scene, make };
+export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#a8692e', night: '#1a1c30' }, top: -26, get bottom() { return H + more; }, scene, make: api => folds(make(api)) };
