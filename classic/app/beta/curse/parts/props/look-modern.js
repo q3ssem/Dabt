@@ -16,10 +16,17 @@ function handles(st, s) {
     ...(st.hands ? [{ id: 'm', x: p['m.x'], y: p['m.y'] - 22, w: 42, h: 56, free: true, r: -Math.PI / 2, d: 32, say: 'mate', to: [-1, 0, 1].filter(k => k !== s.at(-1)).map(k => { const [x, y] = man(st, [...s.slice(0, -1), k]); return { m: ['by', k], x, y: y - 22, w: 44, h: 56, r: 60 }; }) }] : [])];
 }
 const tells = st => [...st.hooks.map(([l, x]) => [X(x), Y(l) + 14, 30, 30, 'hook']), ...st.beams.flatMap((b, i) => b[1].map((_, k) => [...mid(st, i, k), wide(st, i), 28, 'berth'])), [(X(st.way[0]) + X(st.way[1])) / 2, (Y(st.way[2]) + GROUND) / 2, X(st.way[1]) - X(st.way[0]), GROUND - Y(st.way[2]) + 30, 'way']];
-function draw(g, { st, s, p, c, hold }) {
+/** for every end of a beam what bears it after this: [x, from, to, whether it holds] */
+function weights(st, q) {
+  const ok = R.safe(st, q), n = N(st), g = R.beside(st, q, q.at(-2)), o = []; st.beams.forEach((_, i) => { for (const e of [2 * i, 2 * i + 1]) { const [l, x] = R.end(st, q, e); if (!l || st.hands && q.at(-1) >= 0 && st.hands[q.at(-1)] === i) continue; if (st.hooks.some(h => h[0] === l && h[1] === x)) { o.push([X(x), Y(l), Y(l) + 16, true]); continue; }
+    const [j, d] = R.lands(st, q, e), firm = j < 0 || !!(ok >> j & 1), pole = e === q.at(-2) || g >= 0 && e === g || st.poles.some(([k], r) => q[n + r] === e && d <= k), on = d === 1 && j >= 0 || pole; o.push([X(x), Y(l), on ? l - d < 0 ? GROUND : Y(l - d) - 12 : Y(l) + 40, on && firm]); } }); return o;
+}
+function draw(g, { st, s, p, c, hold, aim }) {
   const n = N(st), bad = R.inWay(st, s); A.wall(g, X(0) - 34, Y(3) - 34, X(6) + 34, GROUND, c); A.way(g, X(st.way[0]), X(st.way[1]), Y(st.way[2]) - 24, GROUND, !bad.length, c); for (const [l, x] of st.hooks) A.hook(g, X(x), Y(l) + 11, c); st.beams.forEach((b, i) => b[1].forEach((_, k) => { if (k !== s[i]) A.berth(g, ...mid(st, i, k), wide(st, i), c); })); A.ground(g, GROUND, c);
   st.poles.forEach(([k], i) => A.rack(g, ...RACK[i], c)); if (st.fork) A.rack(g, ...fork(st), c); st.poles.forEach(([k], i) => A.pole(g, p[`p${i}.x`], p[`p${i}.y`], hold === 'p' + i ? 0 : p[`p${i}h`], k, c)); if (st.fork) A.fork(g, p['f.x'], p['f.y'], hold === 'f' ? 0 : p.fh, c);
   if (st.hands) { if (s.at(-1) >= 0 && hold !== 'm') A.ladder(g, p['m.x'], p['m.y'], GROUND, c); A.friend(g, p['m.x'], p['m.y'], c, s.at(-1) >= 0); } const L = st.beams.map((_, i) => i).sort((a, b) => (hold === 'b' + a) - (hold === 'b' + b)); for (const i of L) A.beam(g, p[`b${i}.x`], p[`b${i}.y`], wide(st, i), i, c, { way: bad.includes(i), hand: st.hands?.includes(i) });
   const ends = {}; st.beams.forEach((b, i) => b[1].forEach((_, k) => { if (k === s[i]) return; const [x, y] = mid(st, i, k), u = x - wide(st, i) / 2 + 9, q = Math.round(u) + '/' + y, o = ends[q] = (ends[q] ?? -1) + 1; A.name(g, u + o * 18, y - 12, i, c); }));
+  // what will still be borne, before the finger lets go: with the thing where it would lie now, or taken away while it is over nothing
+  if (hold) { const k = +hold.slice(1), m = aim || (hold[0] === 'p' ? [1, k, -1] : hold === 'f' ? [2, -1] : hold === 'm' ? ['by', -1] : null), q = m ? R.apply(st, s, m) : s; for (const w of weights(st, q)) A.load(g, ...w, c); }
 }
 export default frame({ R, SAY, H, pose, handles, tells, draw, hear: ([a]) => a === 0 ? 'creak' : 'hit' });
