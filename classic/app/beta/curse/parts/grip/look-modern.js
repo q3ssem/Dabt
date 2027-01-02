@@ -1,6 +1,6 @@
 // The gripper of two rails, painted. Each rail from its outer side inwards: the rests, the painted rail, the fixed jaw, the bar with its teeth, the sliding jaw; and one carriage between the two.
 // A bite of the rules is a tooth of iron on the bar, the same above and below, for one jaw closes on it from each side. The place of a load is its brass pin, and a pin lies in the hollow of a rest.
-import * as R from './rules.js'; import SAY from './text.js'; import { load, size, put, back, spark, ring, ways, tap, H } from './pieces.js'; import { clamp } from '../../../../engines/lab/3/kit.js'; import { mate, badge, line as rope, mid as box, pal } from './hand.js';
+import * as R from './rules.js'; import SAY from './text.js'; import { load, size, put, back, spark, ring, ways, tap, H } from './pieces.js'; import { clamp } from '../../../../engines/lab/3/kit.js'; import { mate, badge, line as rope, mid as box, pal, folds } from './hand.js';
 const X0 = 50, S = 27.5, L = 25, E = 405, INK = '#3a2414', px = p => X0 + p * S;
 // up: the fixed jaw hangs above its bar. The heights of: the rest, the pin, the fixed jaw, the bar, the sliding jaw, the star
 const ROW = [{ up: 1, rest: 63.5, pin: 57, fix: 118.5, bar: 156, jaw: 193, star: 86 }, { up: 0, rest: 412.5, pin: 406, fix: 343.5, bar: 305, jaw: 267, star: 380 }], CAR = 223, CAP = 34;
@@ -83,4 +83,4 @@ function make(api) {
 }
 /** a jaw, open or shut. k: on its way (0 to 1 opening, 0 to -1 closing), or trying in vain */
 const jaw = (g, n, on, k, x, y, fy, night) => { const a = Math.abs(k); put(g, n + on, x, y, { night, fy, shade: 3 }); if (a > .02) put(g, n + (1 - on), x, y, { night, fy, a: Math.min(1, a) }); };
-export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#c98a45', night: '#1a2036' }, top: -26, get bottom() { return H + more; }, scene, make };
+export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#c98a45', night: '#1a2036' }, top: -26, get bottom() { return H + more; }, scene, make: api => folds(make(api)) };

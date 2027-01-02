@@ -1,6 +1,6 @@
 // The breath of the window, painted: the latches above, the pockets under them, and the round shutter below with its roads on both its sides. Every road wears a small map of what is above it: the pockets it fills, or the pockets it empties and the latch they go to.
 // The road where the shutter stands is seen in pipes. A row of points says how much a pocket can hold and how much it holds, and how much a latch wants: exactly that.
-import * as R from './rules.js'; import SAY from './text.js'; import { load, put, back, spark, ring, tap, H } from './pieces.js'; import { clamp, rr, wrap } from '../../../../engines/lab/3/kit.js'; import { mate, badge, mid as box, lock, pal } from './hand.js';
+import * as R from './rules.js'; import SAY from './text.js'; import { load, put, back, spark, ring, tap, H } from './pieces.js'; import { clamp, rr, wrap } from '../../../../engines/lab/3/kit.js'; import { mate, badge, mid as box, lock, pal, folds } from './hand.js';
 const INK = '#3a2414', CREAM = '#fff1d2', LIT = '#ffd84d', PX = j => 85 + j * 130, LY = 105, BY = 247, LOW = 331, HIGH = 163, CX = 215, CY = 445, HOLE = Math.atan2(-30, -42), PUMP = [205, 551], DRAIN = [332, 556];
 /** the third showing: where the mate stands for each pocket, and where he rests */
 const MX = j => 60 + ((j + 4) % 4) * 103, MY = H + 58, live = (st, s) => st.ports[s[0]][1].filter(j => j !== R.held(st, s));
@@ -68,4 +68,4 @@ function make(api) {
     }
   };
 }
-export default { load, sounds: ['creak', 'dull', 'hit', 'wave'], color: { day: '#5d2f14', night: '#14162a' }, top: -26, get bottom() { return H + more; }, scene, make };
+export default { load, sounds: ['creak', 'dull', 'hit', 'wave'], color: { day: '#5d2f14', night: '#14162a' }, top: -26, get bottom() { return H + more; }, scene, make: api => folds(make(api)) };

@@ -1,6 +1,6 @@
 // The rulers of the map, painted: a net of points on the table, and on it rulers, each on a holder that slides along its rail. A finger on the holder slides it, a finger on the ruler turns it about its holder.
 // A rail has a ring wherever the holder may rest. The tips meet in the hollow with the small sail.
-import * as R from './rules.js'; import SAY from './text.js'; import { load, size, put, back, spark, ring, ways, H } from './pieces.js'; import { clamp, wrap } from '../../../../engines/lab/3/kit.js'; import { mate, badge, lock, line, mid as box, disc, pal } from './hand.js';
+import * as R from './rules.js'; import SAY from './text.js'; import { load, size, put, back, spark, ring, ways, H } from './pieces.js'; import { clamp, wrap } from '../../../../engines/lab/3/kit.js'; import { mate, badge, lock, line, mid as box, disc, pal, folds } from './hand.js';
 const INK = '#3a2414', LIT = '#ffd84d', P = 56, RH = P * Math.sqrt(3) / 2, X = c => 33 + (c % R.W + (c / R.W & 1) / 2) * P, Y = c => 92 + (c / R.W | 0) * RH, SIX = Math.PI / 3, mod = v => (v % 6 + 6) % 6, BASE = 8;
 // the third showing: where the mate stands; the glass grows downward for him
 const MX = k => k ? 300 : 130, MY = H + 58; let more = 0;
@@ -71,4 +71,4 @@ function make(api) {
     }
   };
 }
-export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#a8692e', night: '#1a1c30' }, top: -26, get bottom() { return H + more; }, scene, make };
+export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#a8692e', night: '#1a1c30' }, top: -26, get bottom() { return H + more; }, scene, make: api => folds(make(api)) };

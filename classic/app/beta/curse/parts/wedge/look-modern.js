@@ -1,6 +1,6 @@
 // Tongue and wedge, painted. Every lid has a row: the lid itself over what it hides, and beside it its tongues, each over its notch. Above the tongues lie the steps of the lid, the first one lowest: a stud over every tongue that must be pressed for that step.
 // A lid that lies under another has its row inside the row of that one, behind bars while the other is shut. A touch pulls a tongue; a finger carries a wedge.
-import * as R from './rules.js'; import SAY from './text.js'; import { load, size, put, back, spark, ring, ways, tap, H } from './pieces.js'; import { clamp, rr } from '../../../../engines/lab/3/kit.js'; import { mate, badge, disc, mid as box, lock, pal } from './hand.js';
+import * as R from './rules.js'; import SAY from './text.js'; import { load, size, put, back, spark, ring, ways, tap, H } from './pieces.js'; import { clamp, rr } from '../../../../engines/lab/3/kit.js'; import { mate, badge, disc, mid as box, lock, pal, folds } from './hand.js';
 const INK = '#3a2414', LIT = '#ffd84d', TOP = 20, RH = 143, LX = 68, CX = j => 170 + j * 68, SHELF = 512, MX = i => 130 + i * 170, MY = H + 58, TRAY = w => 107 + w * 108, RISE = 44;
 // the bars stand between the notches, and on both sides of what is shown on the lid: none of them crosses a shape or a stud
 const BARS = [40, 96, 204, 272, 340, 398];
@@ -81,4 +81,4 @@ function make(api) {
     }
   };
 }
-export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#5d2f14', night: '#14162a' }, top: -26, get bottom() { return H + more; }, scene, make };
+export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#5d2f14', night: '#14162a' }, top: -26, get bottom() { return H + more; }, scene, make: api => folds(make(api)) };

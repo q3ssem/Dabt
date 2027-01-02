@@ -1,5 +1,5 @@
 // The ladder of the tide, painted: terraces seen from above and a little in front, and a sea that rises and falls between them.
-import * as R from './rules.js'; import SAY from './text.js'; import { stand, loadHero } from '../crew/crew.js'; import { loadBoard, ground, water, wall, piece, wheel } from './art.js'; import { clamp, rr } from '../../../../engines/lab/3/kit.js'; import { mate, badge, lock, line, disc, pal } from './hand.js';
+import * as R from './rules.js'; import SAY from './text.js'; import { stand, loadHero } from '../crew/crew.js'; import { loadBoard, ground, water, wall, piece, wheel } from './art.js'; import { clamp, rr } from '../../../../engines/lab/3/kit.js'; import { mate, badge, lock, line, disc, pal, folds } from './hand.js';
 const C = 56, RH = 50, Z = 10, X0 = 19, Y0 = 152, BAR = { x: 84, y: 590, w: 262 }, col = c => c % R.W, row = c => c / R.W | 0;
 const SEA = { day: ['#4db9c4', '#8fe0df', '#ffffff'], night: ['#11424f', '#2b7480', '#bfe9ea'] }, WHO = [{ c: '#c2543a', d: '#7d2f1e', t: 72, w: 15 }, { c: '#e9a92b', d: '#8d5c0c', t: 56, w: 14 }, { c: '#6a5a8c', d: '#3c3157', t: 56, w: 14 }];
 const NAMES = ['riwaa', 'nabdh'], look = [1, 1, 1];
@@ -95,4 +95,4 @@ function make(api) {
     }
   };
 }
-export default { load: () => Promise.all([loadHero(NAMES), loadBoard()]), sounds: ['creak', 'dull', 'hit', 'wave'], color: { day: '#8fd4d6', night: '#0b2a35' }, get top() { return over; }, bottom: 638, scene, make };
+export default { load: () => Promise.all([loadHero(NAMES), loadBoard()]), sounds: ['creak', 'dull', 'hit', 'wave'], color: { day: '#8fd4d6', night: '#0b2a35' }, get top() { return over; }, bottom: 638, scene, make: api => folds(make(api)) };

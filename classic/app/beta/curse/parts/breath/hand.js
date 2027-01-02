@@ -3,7 +3,7 @@
 //   pose(st, s): numbers by name, all that is drawn and may move; a name that begins with ~ is an angle. They glide to the next state by themselves
 //   handles(st, s): what a finger can take: { id, x, y, w, h, to: [{ m, x, y, bx, by }], tap: m, free, say, also, touch }. touch: where a tapped one meets what stops it; to: where each move lets go, allowed or not; free: the thing follows the finger, as pose[id + '.x'] and pose[id + '.y']; bx, by: where it would touch
 //   tells(st, s): [x, y, w, h, word, …more boxes that belong to it], said when it is touched
-//   draw(g, { st, s, p, c, night, now, hold }): hold is the id in the hand, pull { m, f } the move that is being pulled and how far · scene(g, { st, c, night }): what never moves · hear(m): its sound
+//   draw(g, { st, s, p, c, night, now, hold, grab, aim }): hold is the id in the hand, grab the one under the finger before it is pulled too, aim the move that would be made by letting go here, pull { m, f } the move that is being pulled and how far · scene(g, { st, c, night }): what never moves · hear(m): its sound
 import { rr, clamp } from '../../../../engines/lab/3/kit.js';
 export { rr, clamp };
 export const INK = '#33241a', LIT = '#ffe14d', CREAM = '#fff1d2', TAU = Math.PI * 2;
@@ -50,6 +50,9 @@ export const mate = (g, x, y, n, c, { k = 1, on, arm } = {}) => {
 export const sea = (g, x, y, w, h, c, now = 0, a = .8) => { g.save(); g.globalAlpha *= a; g.fillStyle = c.sea; g.beginPath(); g.moveTo(x, y + h); for (let i = 0; i <= w; i += 6) g.lineTo(x + Math.min(i, w), y + Math.sin(i / 17 + now / 700) * 1.6); g.lineTo(x + w, y); g.lineTo(x + w, y + h); g.closePath(); g.fill(); g.restore(); g.strokeStyle = c.pale; g.globalAlpha *= .8; g.lineWidth = 2; g.beginPath(); for (let i = 0; i <= w; i += 6) { const u = x + Math.min(i, w), v = y + Math.sin(i / 17 + now / 700) * 1.6; i ? g.lineTo(u, v) : g.moveTo(u, v); } g.stroke(); g.globalAlpha /= .8; };
 /** the two keys of the tide. up, down: where they stand; off: which of them is at its end */
 export const tideKey = (g, x, y, up, c, off) => { g.save(); if (off) g.globalAlpha *= .4; disc(g, x, y, 23, c.sea2, c.ink, 2.6); const z = up ? -1 : 1; path(g, [[x, y + z * 13], [x - 10, y], [x + 10, y]], c.pale); line(g, [[x - 11, y - z * 8], [x - 5, y - z * 5], [x + 1, y - z * 8], [x + 7, y - z * 5], [x + 11, y - z * 7]], c.pale, 2.6); g.restore(); };
+/** the sentence above folds away as soon as the finger pulls, or touches something else; what is refused on the way is said after that */
+const hush = () => { const e = globalThis.document?.querySelector?.('.lab .say'); if (e) e.style.opacity = 0; };
+export const folds = V => { const { down, move, up } = V; let at = null; V.down = (x, y) => { at = [x, y]; down(x, y); }; V.move = (x, y) => { if (at && Math.hypot(x - at[0], y - at[1]) > 8) { at = null; hush(); } move(x, y); }; V.up = (x, y) => { if (at) { at = null; hush(); } up(x, y); }; return V; };
 /* ---------- marks of the finger ---------- */
 const spark = (g, x, y, t) => { const a = Math.min(1, t * 2.2), k = 1 + (1 - t) * .35; g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(k, k); g.lineCap = 'round'; for (const [c, w] of [['#fff6e0', 7], ['#c8281a', 3.6]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.arc(0, 0, 7, 0, 7); for (let i = 0; i < 6; i++) { const q = i * Math.PI / 3 + .3; g.moveTo(Math.cos(q) * 12, Math.sin(q) * 12); g.lineTo(Math.cos(q) * 17, Math.sin(q) * 17); } g.stroke(); } g.restore(); };
 const ring = (g, x, y, w, h, now, r = 12) => { const p = 2 + Math.sin(now / 170) * 2; for (const [c, l] of [['rgba(40,16,0,.75)', 7], [LIT, 3.6]]) { g.strokeStyle = c; g.lineWidth = l; rr(g, x - w / 2 - p, y - h / 2 - p, w + p * 2, h + p * 2, r); g.stroke(); } };
@@ -57,7 +60,7 @@ const ways = (g, x, y, r, d, on) => { g.save(); g.translate(x, y); g.rotate(r); 
 /** a touch, not a pull: a ring, and the tip of a finger that comes down on it */
 const tap = (g, x, y) => { disc(g, x, y, 9, null, INK, 6.4); disc(g, x, y, 9, null, LIT, 3); g.save(); g.translate(x, y); g.rotate(-.5); box(g, -4, -3, 8, 19, 4, CREAM, INK, 1.8); line(g, [[-1.6, .4], [1.6, .4]], INK, 1.2); g.restore(); };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), turned = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
-export const frame = K => ({ sounds: ['creak', 'dull', 'hit', 'wave'], color: { day: DAY.ground, night: NIGHT.ground }, top: -32, bottom: K.H || 566, wait: 1000, make: api => make(K, api), scene(g, b, api) { K.back ? K.back(g, b, api.night) : back(g, b, api.night, 6, (K.H || 566) - 6); K.scene?.(g, { st: api.st, c: pal(api.night), night: api.night }); } });
+export const frame = K => ({ sounds: ['creak', 'dull', 'hit', 'wave'], color: { day: DAY.ground, night: NIGHT.ground }, top: -32, bottom: K.H || 566, wait: 1000, make: api => folds(make(K, api)), scene(g, b, api) { K.back ? K.back(g, b, api.night) : back(g, b, api.night, 6, (K.H || 566) - 6); K.scene?.(g, { st: api.st, c: pal(api.night), night: api.night }); } });
 function make(K, api) {
   const { R, SAY } = K, { snd } = api; let P = {}, hold = null, bad = null, nudge = null, glow = null, tip = null, off = null, slow = 0, kept = null, pull = null, of = null, was = null;
   const hs = () => { if (of !== api.s || was !== api.st) { of = api.s; was = api.st; kept = K.handles(api.st, api.s).map(h => ({ w: 44, h: 44, to: [], tap: null, ...h })); } return kept; };
@@ -85,7 +88,7 @@ function make(K, api) {
     },
     async play(m) { const W = t => new Promise(q => setTimeout(q, t)), h = hs().find(h => same(h.tap, m) || h.to.some(t => same(t.m, m))); act(m, h || { x: 215, y: 280 }); slow = 7; api.wake(); await W(620); slow = 0; }, glow(m) { glow = m; },
     draw(g, now) {
-      const { night, st, s } = api; g.save(); K.draw(g, { st, s, p: P, c: pal(night), night, now: api.calm.matches ? 0 : now, hold: hold?.on ? hold.h.id : null, pull, over: api.over }); g.restore();
+      const { night, st, s } = api; g.save(); K.draw(g, { st, s, p: P, c: pal(night), night, now: api.calm.matches ? 0 : now, hold: hold?.on ? hold.h.id : null, grab: hold?.h.id ?? null, aim: hold?.on && hold.h.free ? (a => a && a.q < (a.t.r || 60) ? a.t.m : null)(aim()) : null, pull, over: api.over }); g.restore();
       if (hold?.on && hold.h.free) { const a = aim(); if (a && a.q < (a.t.r || 60)) ring(g, a.t.x, a.t.y, a.t.w || 40, a.t.h || 40, 0, 20); }
       if (api.count === 0 && !hold && !glow && !tip && !api.busy && !bad) for (const h of hs()) { if (h.mark === false) continue; const x = h.x + (h.ax || 0), y = h.y + (h.ay || 0); if (h.tap) tap(g, x, y); else if (h.to.length) { const r = h.free ? h.r ?? 0 : Math.atan2(h.to[0].y - h.y, h.to[0].x - h.x), two = h.free || h.to.some(t => Math.cos(Math.atan2(t.y - h.y, t.x - h.x) - r) < -.5); ways(g, x, y, r, h.d ?? 11, two ? [-1, 1] : [1]); } }
       if (glow) { const h = hs().find(h => same(h.tap, glow) || h.to.some(t => same(t.m, glow))); if (h) { ring(g, h.x, h.y, h.w, h.h, now); const t = h.to.find(t => same(t.m, glow)); if (t && !same(h.tap, glow)) { const r = Math.atan2(t.y - h.y, t.x - h.x), d = Math.hypot(t.x - h.x, t.y - h.y), a = Math.min(d * .3, 20); for (const [c, w, k] of [[INK, 9, 12], [LIT, 5, 9]]) arrow(g, h.x + Math.cos(r) * a, h.y + Math.sin(r) * a, t.x, t.y, c, w, k); } } }
