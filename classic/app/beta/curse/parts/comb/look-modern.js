@@ -10,7 +10,7 @@ const handles = (st, s) => [{ id: 'c', x: MID, y: FOOT + 14, w: 340, h: 30, free
 const tells = () => [...PY.map(y => [MID, y, 350, 74, 'print']), ...X.map(x => [x, FOOT - 32, 32, 62, 'tooth'])];
 function draw(g, { st, s, p, c, pull }) {
   const k = s[N]; st.want.forEach((w, i) => A.print(g, X, PY[i], w, U, i === k, i < k, c)); for (const x of X) A.guide(g, x, FOOT + 28, Y(st.jaws.length - 1), c);
-  const dx = p['c.x'] - MID, y = p['c.y']; X.forEach((x, i) => A.tooth(g, x + dx, y, p['t' + i], U, k < st.want.length && st.want[k][i] === s[i], c)); A.bar(g, X[0] - 30 + dx, X[5] + 30 + dx, y, c);
+  const dx = p['c.x'] - MID, y = p['c.y']; const next = (i, front) => k < st.want.length && A.shade(g, X[i] + dx, y, st.want[k][i], U, st.want[k][i] === s[i], front, c); X.forEach((x, i) => { next(i); A.tooth(g, x + dx, y, p['t' + i], U, k < st.want.length && st.want[k][i] === s[i], c); if (k < st.want.length && st.want[k][i] < s[i]) next(i, true); }); A.bar(g, X[0] - 30 + dx, X[5] + 30 + dx, y, c);
   st.jaws.forEach((t, j) => { const held = st.by && st.by[s[N + 1]] === j, off = pull?.m[0] === j ? -pull.m[1] * pull.f * 13 : 0; A.jaw(g, X, Y(j) + off, t, held, c); if (st.by) st.by.forEach((q, n) => { if (q === j) A.mark(g, n, SIDE, Y(j), c, s[N + 1] === n); }); });
   if (st.by) { PY.forEach((y, n) => A.mark(g, n, 366, y - 32, c, s[N + 1] === n)); A.friend(g, SIDE, p.m, c); }
 }
