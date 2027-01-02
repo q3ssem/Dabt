@@ -2,7 +2,7 @@
 // A tooth wears the mark of the side it points to, and a wall that of the side it stands on: the same mark on both means that they meet.
 // The four faces have four marks: an arrow up, a point for what comes towards us, an arrow down, a cross for what goes away. The foot of a pin wears the mark of its face; a wall wears the mark of the side it stands on.
 // A tongue hangs over a bore, and the anchor with its sign lies under the bore of the pin that lifts it, with the mark of the face that is wanted there.
-import * as R from './rules.js'; import SAY from './text.js'; import { load, put, back, spark, ring, ways, H } from './pieces.js'; import { clamp, rr } from '../../../../engines/lab/3/kit.js'; import { mate, badge as token, disc, mid as box, pal } from './hand.js';
+import * as R from './rules.js'; import SAY from './text.js'; import { load, put, back, spark, ring, ways, H } from './pieces.js'; import { clamp, rr } from '../../../../engines/lab/3/kit.js'; import { mate, badge as token, disc, mid as box, pal, folds } from './hand.js';
 const INK = '#3a2414', CREAM = '#fff1d2', LIT = '#ffd84d', X0 = 51, S = 66.4, Y = [138.5, 281.5, 423], TURN = 40, X = p => X0 + (p + .5) * S, EDGE = k => X0 + k * S, FACE = [['up', .703], ['near', .454], ['down', .295], ['far', .59]], mod = v => (v % 4 + 4) % 4;
 const PIVOT = i => Y[i] - 53, ANCHOR = i => Y[i] + 54, MX = i => 130 + i * 170, MY = H + 58;
 const plate = (g, x, y, w, h, night, on) => { g.fillStyle = on ? LIT : night ? '#141a2c' : INK; g.strokeStyle = on ? INK : night ? '#9c8f6c' : '#f3dca6'; g.lineWidth = 1.8; rr(g, x - w / 2, y - h / 2, w, h, Math.min(w, h) / 2); g.fill(); g.stroke(); };
@@ -13,6 +13,8 @@ const mark = (g, f, x, y, r) => { g.save(); g.translate(x, y); g.lineWidth = r *
 const badge = (g, f, x, y, r, night, on) => { plate(g, x, y, r * 2, r * 2, night, on); g.fillStyle = g.strokeStyle = on ? INK : CREAM; mark(g, f, x, y, r * .62); };
 const star = (g, x, y, r, fill) => { g.beginPath(); for (let i = 0; i < 8; i++) { const q = i * Math.PI / 4, k = i % 2 ? r * .42 : r; g.lineTo(x + Math.sin(q) * k, y - Math.cos(q) * k); } g.closePath(); g.lineJoin = 'round'; g.strokeStyle = INK; g.lineWidth = 3; g.stroke(); g.fillStyle = fill; g.fill(); };
 const wall = (g, f, x, y, night) => { if (f === 0) put(g, 'wall', x, y - 17, { night, fy: -1, shade: 2 }); else if (f === 2) put(g, 'wall', x, y + 17, { night, shade: 2 }); else put(g, 'wall', x, y + (f === 1 ? 5 : 0), { night, w: 46, h: f === 1 ? 36 : 54, shade: f === 1 ? 4 : 0 }); badge(g, f, x, y + (f === 0 ? -22 : f === 1 ? 14 : 22), 7.5, night); };
+/** cut into the metal at the head of a pin: an arrow that goes round it, up and down */
+const round = (g, x, y, night) => { g.lineCap = g.lineJoin = 'round'; for (const [k, w] of [[INK, 6.4], [night ? '#ffe7b0' : CREAM, 2.8]]) { g.strokeStyle = k; g.lineWidth = w; g.beginPath(); g.ellipse(x, y, 9, 21, 0, -1.25, 1.25); g.stroke(); for (const z of [-1, 1]) { const u = x + 2.8, v = y + z * 20; g.beginPath(); g.moveTo(u + 8, v + z * 1); g.lineTo(u - 2, v); g.lineTo(u + 3, v - z * 9); g.stroke(); } } };
 function scene(g, b, api) {
   const { st, night } = api; back(g, b, night);
   st.pins.forEach((p, i) => {
@@ -76,6 +78,7 @@ function make(api) {
         for (const [q, f] of p.walls) if (f === 1) wall(g, f, X(q), y, night);
         for (const [o, t] of p.teeth) badge(g, mod(Math.round(F[i] + t)), x + o * S, y - 1, 7.5, night);
       });
+      s.pins.forEach((_, i) => { if (!tied(i)) round(g, Math.min(X(D[i]) + 173, 400), Y[i], night); });
       s.ties.forEach(([i, d, f, j, k], t) => {
         const on = free(t) && !hold?.on, x = EDGE(k), y = PIVOT(j), l = lift[t], r = Math.PI / 2 * (1 - l) - .2 * l; put(g, 'base', x + 11, y + 8, { night, shade: 2 }); g.save(); g.translate(x, y); g.rotate(r); put(g, 'arm', 26, 0, { night, shade: 2 }); g.restore(); plate(g, x, y, 21, 21, night, on); g.fillStyle = on ? INK : CREAM; sign(g, t, x, y, 6);
         const ax = X(d), ay = ANCHOR(i); g.strokeStyle = on ? LIT : night ? '#9c8f6c' : INK; g.lineWidth = 3; g.beginPath(); g.moveTo(ax - 23, ay - 22); g.lineTo(ax - 23, ay - 10); g.stroke(); plate(g, ax - 9, ay, 48, 24, night, on); g.fillStyle = g.strokeStyle = on ? INK : CREAM; mark(g, f, ax - 21, ay, 6.4); sign(g, t, ax + 3, ay, 7);
@@ -91,4 +94,4 @@ function make(api) {
     }
   };
 }
-export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#c98a45', night: '#1a2036' }, top: -26, get bottom() { return H + more; }, scene, make };
+export default { load, sounds: ['creak', 'dull', 'hit'], color: { day: '#c98a45', night: '#1a2036' }, top: -26, get bottom() { return H + more; }, scene, make: api => folds(make(api)) };
