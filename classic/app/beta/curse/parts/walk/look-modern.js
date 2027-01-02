@@ -1,6 +1,6 @@
 // The gaps between the passers-by, painted: gaps of stone in the water, the paths between them, and the crossings of wood. Every crossing has a sign, and a ring of its own below with the same sign:
 // the beats when it may be entered are red, and the hand stands on the beat that is now. One who stands beside a seat waits by a touch on himself.
-import * as R from './rules.js'; import SAY from './text.js'; import { load, put, back, spark, ring, H } from './pieces.js'; import { stand, loadHero } from '../crew/crew.js'; import { rr } from '../../../../engines/lab/3/kit.js'; import { mate, pal, mid as box } from './hand.js';
+import * as R from './rules.js'; import SAY from './text.js'; import { load, put, back, spark, ring, H } from './pieces.js'; import { stand, loadHero } from '../crew/crew.js'; import { rr } from '../../../../engines/lab/3/kit.js'; import { mate, pal, mid as box, folds } from './hand.js';
 const INK = '#3a2414', WHO = 'riwaa', TALL = 60, X = c => 61 + c % R.W * 77, Y = c => 62 + (c / R.W | 0) * 75, D = 537, TAU = Math.PI * 2, DOT = '#fff1d2';
 const dials = st => st.gates.length + (st.land ? 1 : 0), dial = (st, i) => [215 + (i - (dials(st) - 1) / 2) * 97, D], link = ([a, b]) => ({ x: (X(a) + X(b)) / 2, y: (Y(a) + Y(b)) / 2, r: Math.atan2(Y(b) - Y(a), X(b) - X(a)), up: a % R.W === b % R.W });
 /** every ring below: one for a crossing, and the last one for the gap that is shut to those who come at the wrong beat. POST: where the mate stands */
@@ -9,6 +9,11 @@ const turns = st => [...st.gates, ...(st.land ? [[st.land[0], st.land[0], st.lan
 const sign = (g, i, x, y, r) => { g.beginPath(); if (i === 0) { g.moveTo(x, y - r); g.lineTo(x + r, y + r * .8); g.lineTo(x - r, y + r * .8); g.closePath(); } else if (i === 1) g.arc(x, y, r * .92, 0, 7); else if (i === 2) g.rect(x - r * .84, y - r * .84, r * 1.68, r * 1.68); else { const k = r * .36; for (const [u, v] of [[-k, -r], [k, -r], [k, -k], [r, -k], [r, k], [k, k], [k, r], [-k, r], [-k, k], [-r, k], [-r, -k], [-k, -k]]) g.lineTo(x + u, y + v); g.closePath(); } g.fill(); };
 const star = (g, x, y, r, fill) => { g.beginPath(); for (let i = 0; i < 8; i++) { const q = i * Math.PI / 4, k = i % 2 ? r * .42 : r; g.lineTo(x + Math.sin(q) * k, y - Math.cos(q) * k); } g.closePath(); g.lineJoin = 'round'; g.strokeStyle = INK; g.lineWidth = 3; g.stroke(); g.fillStyle = fill; g.fill(); };
 const plate = (g, x, y, w, h, night) => { g.fillStyle = night ? '#141a2c' : INK; g.strokeStyle = night ? '#9c8f6c' : '#f3dca6'; g.lineWidth = 1.8; rr(g, x - w / 2, y - h / 2, w, h, Math.min(w, h) / 2); g.fill(); g.stroke(); };
+/** the seal of a crossing, the same at its boards and on its ring: a shield of the shape of its sign, in its own colour, and the way it is drawn */
+const TONE = ['#7cc4f2', '#a9d767', '#dcb0ff', '#ffc27a'];
+const seal = (g, i, x, y, l, night, q = 1) => { const up = l?.up, W = l ? up ? 28 : 46 : 28, V = l ? up ? 46 * q : 28 : 28, ax = l ? Math.cos(l.r) : 0, ay = l ? Math.sin(l.r) : 0; g.fillStyle = INK; rr(g, x - W / 2 - 3, y - V / 2 - 3, W + 6, V + 6, 12); g.fill(); g.fillStyle = night ? '#141a2c' : '#4a2e1a'; g.strokeStyle = TONE[i]; g.lineWidth = 3; rr(g, x - W / 2, y - V / 2, W, V, 10); g.fill(); g.stroke(); g.fillStyle = TONE[i]; sign(g, i, x - ax * 9, y - ay * 9 * q, 8.6 * q); if (!l) return; g.save(); g.translate(x + ax * 11, y + ay * 11 * q); g.rotate(l.r); g.strokeStyle = DOT; g.lineWidth = 3.2; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(-3.5, -5.5); g.lineTo(3, 0); g.lineTo(-3.5, 5.5); g.stroke(); g.restore(); };
+/** its colour round its ring, and along its boards */
+const rim = (g, i, x, y, r) => { for (const [k, w] of [[INK, 6], [TONE[i], 3.2]]) { g.strokeStyle = k; g.lineWidth = w; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); } };
 function scene(g, b, api) {
   const st = api.st, night = api.night, o = { night }; back(g, b, night); const all = new Set([...st.ways, ...st.gates].flatMap(w => w.slice(0, 2)));
   for (const w of st.ways) { const { x, y, r } = link(w); put(g, 'way', x, y, { ...o, r: r % Math.PI, w: w[0] % R.W === w[1] % R.W ? 52 : 54, h: 25, shade: 3 }); }
@@ -17,7 +22,7 @@ function scene(g, b, api) {
   turns(st).forEach((w, i) => {
     const [x, y] = dial(st, i); put(g, 'dial', x, y, { ...o, shade: 3 }); g.save(); g.translate(x, y); g.fillStyle = night ? '#8a7565' : '#eec68a'; g.beginPath(); g.arc(0, 0, 36.6, 0, 7); g.arc(0, 0, 25, 0, 7, true); g.fill(); const a = TAU / st.L;
     for (let t = 0; t < st.L; t++) { g.save(); g.rotate(t * a); if (R.open(w, t, st.L)) put(g, 'beat', 0, -31, { ...o, w: 31 * a + 1.4, h: 14 }); g.rotate(a / 2); g.strokeStyle = night ? '#2a2018' : '#8a5f33'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(0, -25); g.lineTo(0, -36.6); g.stroke(); g.restore(); } g.restore();
-    plate(g, x, y - 45, 26, 26, night); g.fillStyle = DOT; sign(g, i, x, y - 45, 7.5);
+    rim(g, i, x, y, 42); const l = i < st.gates.length ? link(w) : null; seal(g, i, x, y - (l?.up ? 53 : 48), l, night, .86);
   });
 }
 function make(api) {
@@ -48,13 +53,13 @@ function make(api) {
     draw(g, now) {
       const s = st(), night = api.night, [me, t] = api.s, o = { night };
       const C = pal(night), hand = (x, y) => { const h = 38; g.save(); g.translate(x, y); g.rotate(beat * TAU / s.L); const a = Math.PI / s.L; for (const [c, u] of [[INK, 6], ['#fff8dc', 2.8]]) { g.strokeStyle = c; g.lineWidth = u; g.lineJoin = 'round'; g.beginPath(); g.arc(0, 0, 38, -Math.PI / 2 - a, -Math.PI / 2 + a); g.arc(0, 0, 24, -Math.PI / 2 + a, -Math.PI / 2 - a, true); g.closePath(); g.stroke(); } put(g, 'hand', 0, -.346 * h, { ...o, w: 13, h, shade: 1.5 }); g.restore(); };
-      if (s.land) { const i = dials(s) - 1, [x, y] = dial(s, i), u = X(s.land[0]), v = Y(s.land[0]), on = R.lands(s, s.land[0], t, s.post && api.s[2]); hand(x, y); for (const [c, w] of [[INK, 8], [on ? '#ffd84d' : '#d2553c', 4.4]]) { g.strokeStyle = c; g.lineWidth = w; for (const a of [.5, 3.64]) { g.beginPath(); g.arc(u, v, 29, a, a + 2.14); g.stroke(); } } plate(g, u - 24, v + 23, 23, 23, night); g.fillStyle = DOT; sign(g, i, u - 24, v + 23, 6.5); if (show?.i === i) { g.globalAlpha = Math.min(1, show.t * 3); ring(g, x, y - 5, 92, 100, now, 46); ring(g, u, v, 62, 62, now, 31); g.globalAlpha = 1; } }
+      if (s.land) { const i = dials(s) - 1, [x, y] = dial(s, i), u = X(s.land[0]), v = Y(s.land[0]), on = R.lands(s, s.land[0], t, s.post && api.s[2]); hand(x, y); for (const [c, w] of [[INK, 8], [on ? '#ffd84d' : '#d2553c', 4.4]]) { g.strokeStyle = c; g.lineWidth = w; for (const a of [.5, 3.64]) { g.beginPath(); g.arc(u, v, 29, a, a + 2.14); g.stroke(); } } seal(g, i, u - 25, v + 24, null, night); if (show?.i === i) { g.globalAlpha = Math.min(1, show.t * 3); ring(g, x, y - 5, 92, 100, now, 46); ring(g, u, v, 62, 62, now, 31); g.globalAlpha = 1; } }
       if (s.post) { const on = !!api.s[2]; box(g, POST[0], POST[1] + 30, 40, 10, 5, C.wood, C.ink, 2); mate(g, POST[0], POST[1] + 26, 4, C, { on, arm: on ? -2.4 : undefined }); if (on) { plate(g, POST[0] - 8, POST[1] - 42, 30, 22, false); g.fillStyle = '#ffe14d'; for (const z of [-5, 3]) g.fillRect(POST[0] - 9 + z, POST[1] - 48, 4, 12); } }
       s.gates.forEach((w, i) => {
         // whoever stands at its end finds it open: back against the arrow is always free
         const l = link(w), on = R.open(w, t, s.L) || !mv && me === w[1]; put(g, on ? 'gate0' : 'gate1', l.x, l.y, { ...o, r: l.up ? Math.PI / 2 : 0, w: 62, h: 32, shade: 3 });
         // its sign, and the way it is drawn
-        const px = l.up ? l.x + 27 : l.x, py = l.up ? l.y : l.y - 27, W = l.up ? 21 : 38; plate(g, px, py, W, l.up ? 38 : 21, night); g.fillStyle = DOT; const ax = Math.cos(l.r), ay = Math.sin(l.r); sign(g, i, px - ax * 8.5, py - ay * 8.5, 6); g.save(); g.translate(px + ax * 8, py + ay * 8); g.rotate(l.r); g.strokeStyle = '#ffd84d'; g.lineWidth = 3; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(-3.5, -5.5); g.lineTo(3, 0); g.lineTo(-3.5, 5.5); g.stroke(); g.restore();
+        seal(g, i, l.up ? l.x + 30 : l.x, l.up ? l.y : l.y - 30, l, night);
         const [x, y] = dial(s, i), h = 38; g.save(); g.translate(x, y); g.rotate(beat * TAU / s.L); const a = Math.PI / s.L; for (const [c, u] of [[INK, 6], ['#fff8dc', 2.8]]) { g.strokeStyle = c; g.lineWidth = u; g.lineJoin = 'round'; g.beginPath(); g.arc(0, 0, 38, -Math.PI / 2 - a, -Math.PI / 2 + a); g.arc(0, 0, 24, -Math.PI / 2 + a, -Math.PI / 2 - a, true); g.closePath(); g.stroke(); } put(g, 'hand', 0, -.346 * h, { ...o, w: 13, h, shade: 1.5 }); g.restore();
         if (show?.i === i) { g.globalAlpha = Math.min(1, show.t * 3); ring(g, x, y - 5, 92, 100, now, 46); ring(g, l.x, l.y, l.up ? 34 : 64, l.up ? 64 : 34, now); g.globalAlpha = 1; }
       });
@@ -68,4 +73,4 @@ function make(api) {
     }
   };
 }
-export default { load: () => Promise.all([load(), loadHero([WHO])]), sounds: ['dull', 'hit'], color: { day: '#1f6f78', night: '#0b2230' }, top: -26, bottom: H, scene, make };
+export default { load: () => Promise.all([load(), loadHero([WHO])]), sounds: ['dull', 'hit'], color: { day: '#1f6f78', night: '#0b2230' }, top: -26, bottom: H, scene, make: api => folds(make(api)) };
