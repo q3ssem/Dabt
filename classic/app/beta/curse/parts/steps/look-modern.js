@@ -68,7 +68,7 @@ function make(api) {
     up() {
       const q = hold; hold = null; if (!q || mv) return; const s = api.s;
       if (q.n !== undefined) { if (q.n === s[0]) return; if (!R.manned(st(), s)) return no(st().wheels, 'wheel'); const w = R.wet(st(), s, q.n); if (w.length) return no(w.map(i => s[i + 1]), 'wet'); glow = null; return act(['w', q.n]); }
-      const pulled = q.to !== undefined, man = pulled ? -1 : q.i >= 0 ? q.i : q.c >= 0 ? s.indexOf(q.c, 1) - 1 : -1; if (man >= 0 && man !== who) { who = man; glow = null; snd.cut('hit', { len: .1, vol: .2, rate: 1.6 }); return; } const c = pulled ? q.to : q.c; if (c < 0) return; if (c === s[who + 1]) return pulled ? null : api.say(SAY.play, 4600);
+      const pulled = q.to !== undefined, man = pulled ? -1 : q.i >= 0 ? q.i : q.c >= 0 ? s.indexOf(q.c, 1) - 1 : -1; if (man >= 0 && man !== who) { who = man; glow = null; snd.cut('hit', { len: .1, vol: .2, rate: 1.6 }); return; } const c = pulled ? q.to : q.c; if (c < 0) return pulled ? null : api.say(SAY.play, 4600); if (c === s[who + 1]) return pulled ? null : api.say(SAY.play, 4600);
       if (c !== s[who + 1] && R.keeps(st(), s, who)) return no([st().latch[1]], 'keep'); if (open().has(c)) { if (s.indexOf(c, 1) > 0) return no([c], 'busy'); glow = null; return act([who, c]); }
       if (!R.dry(st(), c, s[0])) return no([c], 'deep'); if (st().narrow.includes(c) && who !== st().small) return no([c], 'slim'); if (st().latch && c === st().latch[1] && !R.open(st(), s, who)) return no(st().latch, 'latch');
       for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const u = col(c) + x, v = row(c) + y; if (u >= 0 && v >= 0 && u < R.W && v < R.H && open().has(v * R.W + u)) return no([c], 'steep'); } no([c], 'far');
