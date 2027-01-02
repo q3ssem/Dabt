@@ -14,5 +14,6 @@ function draw(g, { st, s, p, c, hold }) {
   st.load.forEach((l, i) => { const x = WIN + p['d' + i] * W; A.spring(g, x + W / 2 + 4, 408, ROW(i), c); A.plunger(g, x, ROW(i), W, l, s[i], c, held(i)); A.window(g, WIN, ROW(i), W, c); }); st.bolts.forEach(([i, k, t]) => A.bolt(g, WIN + (p['d' + i] - k + .5) * W, ROW(i), t, R.loaded(st, s, t), c));
   for (const t of [0, 1, 2, 3]) A.tongue(g, TONGUE(t), TY - p['t' + t] * 12, t, load(st, s, t), c);
   if (st.side) { st.side.forEach((k, j) => A.tag(g, SIDE + 34, GAP(k), j, s.at(-1) === j, c)); A.friend(g, SIDE, p.m, c); } const L = st.props.map((_, i) => i).sort((a, b) => (hold === 'q' + a) - (hold === 'q' + b)); for (const i of L) A.prop(g, p[`q${i}.x`], p[`q${i}.y`], c);
+  const shoe = (x, y, k, far) => { for (const i of [k - 1, k]) if (i >= 0 && i < N) A.shoe(g, x, y + (i < k ? -23 : 23), far ? WIN + p['d' + i] * W - W * 3.5 : 0, i < k, c); }; st.props.forEach((_, i) => { const k = s[N + i]; if (hold !== 'q' + i && Math.abs(p[`q${i}.y`] - GAP(k)) < 3) shoe(PROP, GAP(k), k, true); }); if (st.side && hold !== 'm') { const k = st.side[s.at(-1)]; if (Math.abs(p.m - feet(k)) < 3) for (const i of [k - 1, k]) if (i >= 0 && i < N) A.shoe(g, SIDE, GAP(k) + (i < k ? -23 : 23), 0, i < k, c); }
 }
 export default frame({ R, SAY, H, pose, handles, tells, draw, hear: ([a]) => a === 0 ? 'creak' : 'hit' });
